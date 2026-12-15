@@ -506,6 +506,19 @@ class ScreenshotRuleTest {
     }
 
     @Test
+    fun `WHEN record mode AND exactness is zero THEN the capture is recorded`() {
+        every { TestInstrumentationRegistry.isRecordMode } returns true
+
+        initSubject(configuration = TestifyConfiguration(exactness = 0f)).test()
+
+        verify(exactly = 0) { loadBaselineBitmapForComparison(any(), any(), any()) }
+        verify { mockDestination.finalize() }
+        verify(exactly = 0) { deleteBitmap(any()) }
+        verify { mockReporter.pass() }
+        verifyReporter()
+    }
+
+    @Test
     fun `WHEN exactness is zero THEN it takes precedence over compareMethod`() {
         every { TestInstrumentationRegistry.isRecordMode } returns false
         var isCompareMethodCalled = false

@@ -62,7 +62,7 @@ The Compose extension's `ComposableScreenshotRule` and `ComposableScreenshotScen
 
 Hardware-accelerated rendering can make the same UI produce slightly different pixel values on different machines. Anti-aliasing, shadows and alpha blending are the usual causes. The [_Accounting for platform differences_](../../blog/platform-differences) blog post explains why. `exactness` lets a test tolerate differences too small to see.
 
-`exactness` is a number from `0.0` to `1.0`. When it's set, Testify measures the difference between each pair of pixels with the CIEDE2000 [Delta E](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) formula. Delta E is a measure of color difference designed to match human perception, where `0` means identical and black against white measures about `100`. A pixel matches when:
+`exactness` is a number from `0.0` to `1.0`. When it's set above `0.0`, Testify measures the difference between each pair of pixels with the CIEDE2000 [Delta E](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) formula. Delta E is a measure of color difference designed to match human perception, where `0` means identical and black against white measures about `100`. A pixel matches when:
 
 ```
 Delta E ≤ 100 × (1 − exactness)
@@ -78,7 +78,7 @@ The test passes only if every pixel matches.
 | `0.9` | 10 | Noticeable color changes |
 | `0.8` | 20 | Large color changes |
 
-Exactness only tolerates differences in _color_. If an element moves, changes size, or its text changes, the pixels it covers change completely, and the test still fails. Start high, around `0.95` or above, and lower it only as far as you need.
+Exactness only tolerates differences in _color_. If an element moves, changes size, or its text changes, the pixels it covers change completely, and the test still fails, unless `exactness` is `0.0`, which turns the comparison off. Start high, around `0.95` or above, and lower it only as far as you need.
 
 To adjust the tolerance, configure the `exactness` value on the rule or use the `@BitmapComparisonExactness` annotation.
 
