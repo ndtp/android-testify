@@ -476,8 +476,10 @@ open class ScreenshotScenarioRule @JvmOverloads constructor(
      * Cannot be called from the main thread.
      *
      * @throws ScenarioRequiredException if the scenario is not provided
-     * @throws ScreenshotBaselineNotDefinedException if the baseline image is not defined and the test is not in record mode
-     * @throws ScreenshotIsDifferentException if the screenshot is different from the baseline
+     * @throws ScreenshotBaselineNotDefinedException if the baseline image is not defined, unless the test is in record
+     *     mode or exactness is 0.0
+     * @throws ScreenshotIsDifferentException if the screenshot is different from the baseline, unless the test is in
+     *     record mode or exactness is 0.0
      *
      * Example:
      *

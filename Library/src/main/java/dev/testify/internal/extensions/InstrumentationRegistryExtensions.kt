@@ -35,7 +35,7 @@ object TestInstrumentationRegistry {
 
     /**
      * Returns true if the current test run is in record mode.
-     * When in record mode, differences will be reported, but ignored.
+     * When in record mode, the baseline is neither loaded nor compared.
      * Tests will not fail and all baselines will be updated.
      */
     val isRecordMode: Boolean
