@@ -76,7 +76,9 @@ data class TestifyConfiguration(
 
     /**
      * Set the exactness of the bitmap comparison. The exactness is a value between 0.0 and 1.0, where 0.0 is the least
-     * exact and 1.0 is the most exact. The default value is 0.0.
+     * exact and 1.0 is the most exact. The default value is null, which compares exactly.
+     *
+     * An exactness of 0.0 accepts any capture, so no comparison is performed and the baseline is not loaded.
      */
     @field:FloatRange(from = 0.0, to = 1.0) var exactness: Float? = null,
 
@@ -283,39 +285,20 @@ data class TestifyConfiguration(
     private fun hasExclusionRect() = exclusionRects.isNotEmpty()
 
     /**
-     * Get the CaptureMethod that should be used to capture the bitmap.
+     * Get the [CompareMethod] that should be used to compare the captured bitmap to the baseline.
+     *
+     * Returns null when there is nothing to compare, and the comparison should be skipped entirely:
+     *  - In record mode, the capture is always written as the new baseline.
+     *  - With an [exactness] of 0.0, every capture is accepted.
+     *
+     * @param isRecordMode - true if the test is recording a new baseline
      */
-    fun getBitmapCompare(): CompareMethod {
+    fun getBitmapCompare(isRecordMode: Boolean = this.isRecordMode): CompareMethod? {
         return when {
-            this.compareMethod != null -> this.compareMethod!!
+            isRecordMode -> null
+            this.exactness == 0f -> null
+            this.compareMethod != null -> this.compareMethod
             this.hasExclusionRect() || this.hasExactness -> FuzzyCompare(this)::compareBitmaps
-            else -> ::sameAsCompare
-        }
-    }
-
-    /**
-     * Get the [CompareMethod] used to decide whether a recording run needs to rewrite the baseline.
-     *
-     * This is [getBitmapCompare] with [exactness] removed. The distinction matters because the two
-     * kinds of leniency a test can configure mean different things while recording:
-     *
-     *  - **[exactness] is a tolerance.** It says a difference this small should not fail the build.
-     *    Honouring it while recording meant a capture that had genuinely drifted was treated as a
-     *    match and discarded, so the baseline could never be refreshed — which is what a forced
-     *    record mode was asked for.
-     *  - **[exclusionRects] and [compareMethod] are statements about what the test is testing.** The
-     *    author has said those pixels, or that notion of sameness, are not part of the test.
-     *    Rewriting the baseline because of them would churn a file on every recording run over
-     *    content the test does not care about — a status bar clock inside an excluded region, for
-     *    instance.
-     *
-     * So recording compares exactly, outside the excluded regions, deferring to a custom
-     * [compareMethod] where one is supplied.
-     */
-    internal fun getRecordModeCompare(): CompareMethod {
-        return when {
-            this.compareMethod != null -> this.compareMethod!!
-            this.hasExclusionRect() -> FuzzyCompare(this.copy(exactness = null))::compareBitmaps
             else -> ::sameAsCompare
         }
     }

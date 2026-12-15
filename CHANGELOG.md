@@ -22,23 +22,17 @@
 - Fix `RootViewWithoutFocusException` being intermittently thrown by `Espresso.closeSoftKeyboard()`
     - **Breaking:** `dev.testify.internal.helpers.closeSoftKeyboard()` now requires an `Activity` parameter
 - Fix `ClassCastException` when passing `-PshardCount` and `-PshardIndex` to `screenshotTest` or `screenshotRecord`
-- Record mode now ignores `exactness` when deciding whether to rewrite a baseline, so a capture that
-  had drifted within the configured tolerance is recorded rather than discarded. Previously such a
-  baseline could never be refreshed
-    - Exclusion rects and a custom `compareMethod` are still honoured while recording. Those state
-      what a test is testing, rather than how much difference is tolerable, so recording does not
-      rewrite a baseline over content the test excludes
-    - Expect a test that sets `exactness` on content that renders differently run to run to be
-      rewritten on every recording run. Narrow a run with `-PtestClass` / `-PtestName`
-- Record mode no longer compares against the baseline before writing. A recording run now rewrites
-  every baseline it covers rather than only those that changed, which makes `screenshotRecord`
-  independent of the configured `exactness`
+- Record mode no longer compares against the baseline. The baseline is not loaded, and every test
+  writes its capture, so `screenshotRecord` refreshes every baseline it covers regardless of `exactness`
     - Previously a capture that differed from the baseline but fell inside the `exactness` tolerance
-      was treated as a match and discarded, so the baseline could never be refreshed. This is what
-      a forced record mode was asked for
-    - `screenshotPull` after a recording run now returns the whole suite, so expect version control
-      to show unchanged images as rewritten. Narrow a run with `-PtestClass` / `-PtestName`
+      was treated as a match and discarded, so the baseline could never be refreshed
+    - `screenshotPull` after a recording run now returns every image the run covered. Narrow a run
+      with `-PtestClass` / `-PtestName`
     - `GenerateDiffs` no longer produces diffs during a recording run, since there is no comparison
+- An `exactness` of `0.0` now skips the comparison as well. Every capture is accepted, so the baseline
+  is not loaded and the test passes even when no baseline has been recorded
+    - **Breaking:** `TestifyConfiguration.getBitmapCompare()` now returns `CompareMethod?`, and is
+      `null` when the comparison is skipped. It takes an optional `isRecordMode` parameter
 - Fix the `./gradlew app::screenshotPull` double colon in failure messages. `getModuleName()` appended
   a `:` to the name read from the `moduleName` instrumentation argument, while every message that
   consumes it adds its own separator. Runs started from Android Studio were unaffected, because the
