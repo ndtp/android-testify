@@ -461,24 +461,30 @@ class ScreenshotScenarioRuleTest {
     }
 
     @Test
-    fun `WHEN compareBitmap fails AND record mode THEN pass`() {
+    fun `WHEN record mode argument THEN the baseline is not loaded or compared`() {
         every { TestInstrumentationRegistry.isRecordMode } returns true
-        every { compareBitmaps(any(), any(), any()) } returns false
 
         subject.test()
+
+        verify(exactly = 0) { loadBaselineBitmapForComparison(any(), any(), any()) }
+        verify(exactly = 0) { compareBitmaps(any(), any(), any()) }
+        verify { mockDestination.finalize() }
         verify { mockReporter.pass() }
         verifyReporter()
     }
 
     @Test
-    fun `WHEN configuration isRecordMode is true THEN pass`() {
-        every { compareBitmaps(any(), any(), any()) } returns false
+    fun `WHEN configuration isRecordMode is true THEN the baseline is not loaded or compared`() {
         subject
             .withScenario(mockScenario)
             .configure {
                 isRecordMode = true
             }
             .test()
+
+        verify(exactly = 0) { loadBaselineBitmapForComparison(any(), any(), any()) }
+        verify(exactly = 0) { compareBitmaps(any(), any(), any()) }
+        verify { mockDestination.finalize() }
         verify { mockReporter.pass() }
         verifyReporter()
     }

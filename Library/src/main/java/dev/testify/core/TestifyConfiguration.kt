@@ -78,7 +78,8 @@ data class TestifyConfiguration(
      * Set the exactness of the bitmap comparison. The exactness is a value between 0.0 and 1.0, where 0.0 is the least
      * exact and 1.0 is the most exact. The default value is null, which compares exactly.
      *
-     * An exactness of 0.0 accepts any capture, so no comparison is performed and the baseline is not loaded.
+     * An exactness of 0.0 skips the comparison entirely: the baseline is not loaded, and the test passes whatever was
+     * captured. This takes precedence over [compareMethod].
      */
     @field:FloatRange(from = 0.0, to = 1.0) var exactness: Float? = null,
 
@@ -285,19 +286,11 @@ data class TestifyConfiguration(
     private fun hasExclusionRect() = exclusionRects.isNotEmpty()
 
     /**
-     * Get the [CompareMethod] that should be used to compare the captured bitmap to the baseline.
-     *
-     * Returns null when there is nothing to compare, and the comparison should be skipped entirely:
-     *  - In record mode, the capture is always written as the new baseline.
-     *  - With an [exactness] of 0.0, every capture is accepted.
-     *
-     * @param isRecordMode - true if the test is recording a new baseline
+     * Get the CaptureMethod that should be used to capture the bitmap.
      */
-    fun getBitmapCompare(isRecordMode: Boolean = this.isRecordMode): CompareMethod? {
+    fun getBitmapCompare(): CompareMethod {
         return when {
-            isRecordMode -> null
-            this.exactness == 0f -> null
-            this.compareMethod != null -> this.compareMethod
+            this.compareMethod != null -> this.compareMethod!!
             this.hasExclusionRect() || this.hasExactness -> FuzzyCompare(this)::compareBitmaps
             else -> ::sameAsCompare
         }

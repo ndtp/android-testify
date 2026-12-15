@@ -35,7 +35,9 @@ Every time `assertSame()` runs, Testify captures a screenshot and compares it wi
 4. If they match, the test passes and the captured image is deleted from the device.
 5. If they don't match, the captured image is kept on the device, and so is a diff image if [diffs are enabled](#diagnosing-differences). The test fails with `ScreenshotIsDifferentException`. Run `./gradlew app:screenshotPull` to copy the images to your project.
 
-Unless you provide your own [`compareMethod`](#writing-your-own-comparison), two images of different sizes never match, whatever other settings you use.
+Steps 2 and 3 are skipped in two cases. In [record mode](5-update-baseline.md), the captured image is always kept as the new baseline. With an `exactness` of `0.0`, the test passes whatever was captured, and the captured image is deleted.
+
+Unless you provide your own [`compareMethod`](#writing-your-own-comparison) or set `exactness` to `0.0`, two images of different sizes never match, whatever other settings you use.
 
 ## Test failures
 
@@ -47,7 +49,8 @@ Testify chooses the comparison from your test's configuration:
 |---|---|
 | Nothing set | **Strict.** Every pixel must be identical. |
 | `exactness` set, or exclusion regions defined, or both | **Pixel by pixel.** Excluded pixels are ignored. The remaining pixels are allowed a color difference set by `exactness`, or must match exactly if `exactness` isn't set. |
-| `compareMethod` set | **Your function.** `exactness` and exclusion regions are ignored for deciding pass or fail. |
+| `compareMethod` set | **Your function.** `exactness` and exclusion regions are ignored for deciding pass or fail, unless `exactness` is `0.0`. |
+| `exactness` set to `0.0` | **None.** The baseline isn't loaded and the test passes. This overrides `compareMethod`. |
 
 :::note
 

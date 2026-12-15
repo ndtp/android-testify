@@ -11,7 +11,9 @@ By providing a value less than 1 to `exactness`, a test will be more tolerant to
 
 :::note
 
-An `exactness` of `0.0` accepts any capture. Testify skips the comparison entirely and doesn't load the baseline, so the test passes even when no baseline has been recorded.
+An `exactness` of `0.0` turns the comparison off. Testify doesn't load the baseline or compare anything, and the test passes whatever was captured: a change of size or color, or a missing baseline, doesn't fail it. It overrides a custom `compareMethod`, and the test logs "Skipping comparison" instead.
+
+The test still fails with `UnexpectedDeviceException` if a baseline exists for another device but not for this one. Use a value above `0.0` if you want a lenient comparison rather than none.
 
 :::
 

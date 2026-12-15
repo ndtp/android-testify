@@ -148,22 +148,26 @@ internal fun <TActivity : Activity> assertSame(
 
         val destination = getDestination(activity, outputFileName)
 
-        val bitmapCompare = configuration.getBitmapCompare(isRecordMode)
-        if (bitmapCompare == null) {
-            if (isRecordMode) {
-                TestInstrumentationRegistry.instrumentationPrintln(
-                    "\n\t✓ " + "Recording baseline for ${description.name}".cyan()
-                )
-                if (!destination.finalize()) {
-                    throw FinalizeDestinationException(destination.description)
-                }
-            } else {
-                // An exactness of 0.0 accepts any capture, so there is nothing to compare.
-                Assert.assertTrue(
-                    "Could not delete cached bitmap ${description.name}",
-                    deleteBitmap(destination)
-                )
+        if (isRecordMode) {
+            // Record mode always writes the capture, so the baseline is neither loaded nor compared.
+            TestInstrumentationRegistry.instrumentationPrintln(
+                "\n\t✓ " + "Recording baseline for ${description.name}".cyan()
+            )
+            if (!destination.finalize()) {
+                throw FinalizeDestinationException(destination.description)
             }
+            return
+        }
+
+        if (configuration.exactness == 0f) {
+            // An exactness of 0.0 skips the comparison, so the baseline is neither loaded nor compared.
+            TestInstrumentationRegistry.instrumentationPrintln(
+                "\n\t✓ " + "Skipping comparison for ${description.name}: exactness is 0.0".cyan()
+            )
+            Assert.assertTrue(
+                "Could not delete cached bitmap ${description.name}",
+                deleteBitmap(destination)
+            )
             return
         }
 
@@ -184,7 +188,7 @@ internal fun <TActivity : Activity> assertSame(
             )
         )
 
-        if (compareBitmaps(baselineBitmap, currentBitmap, bitmapCompare)) {
+        if (compareBitmaps(baselineBitmap, currentBitmap, configuration.getBitmapCompare())) {
             Assert.assertTrue(
                 "Could not delete cached bitmap ${description.name}",
                 deleteBitmap(destination)

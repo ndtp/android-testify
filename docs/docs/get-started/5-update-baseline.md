@@ -50,9 +50,9 @@ $ ./gradlew app:screenshotRecord -PtestClass=com.example.MainActivityScreenshotT
 
 :::note
 
-Record mode doesn't compare the new screenshot with the existing baseline, and doesn't load the baseline at all. Every test writes its capture, so a recording run rewrites every baseline it covers, including ones whose test sets an [`exactness`](../recipes/4-tolerance.md) tolerance.
+Record mode doesn't compare the new screenshot with the existing baseline, and doesn't load the baseline at all, so [`exactness`](../recipes/4-tolerance.md), exclusion rects and a custom `compareMethod` don't apply while recording. Every test writes its capture, and a recording run rewrites every baseline it covers.
 
-Expect `screenshotPull` to bring back every image the run covered. Images whose pixels haven't changed show no difference in version control, but tests whose rendering varies from run to run will show as modified after every recording run. Use `-PtestClass` and `-PtestName` to narrow a recording run.
+Expect `screenshotPull` to bring back every image the run covered. A test whose rendering hasn't changed writes an identical file, and version control shows nothing. A test whose rendering varies between runs shows as modified after every recording run. That includes variation inside an excluded region, such as the status bar clock in a test that calls `excludeSystemUi()`. Use `-PtestClass` and `-PtestName` to narrow a recording run.
 
 :::
 

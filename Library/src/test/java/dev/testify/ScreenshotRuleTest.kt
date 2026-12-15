@@ -79,6 +79,7 @@ import io.mockk.spyk
 import io.mockk.unmockkAll
 import io.mockk.verify
 import org.junit.After
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -477,17 +478,7 @@ class ScreenshotRuleTest {
     }
 
     @Test
-    fun `WHEN compareBitmap fails AND record mode THEN pass`() {
-        every { TestInstrumentationRegistry.isRecordMode } returns true
-        every { compareBitmaps(any(), any(), any()) } returns false
-
-        subject.test()
-        verify { mockReporter.pass() }
-        verifyReporter()
-    }
-
-    @Test
-    fun `WHEN record mode THEN the baseline is not loaded or compared`() {
+    fun `WHEN record mode argument THEN the baseline is not loaded or compared`() {
         every { TestInstrumentationRegistry.isRecordMode } returns true
 
         initSubject(configuration = TestifyConfiguration(exactness = 0.9f)).test()
@@ -515,25 +506,45 @@ class ScreenshotRuleTest {
     }
 
     @Test
-    fun `WHEN not record mode THEN the baseline is loaded and compared`() {
+    fun `WHEN exactness is zero THEN it takes precedence over compareMethod`() {
         every { TestInstrumentationRegistry.isRecordMode } returns false
-        every { compareBitmaps(any(), any(), any()) } returns true
+        var isCompareMethodCalled = false
 
-        subject.test()
+        initSubject(
+            configuration = TestifyConfiguration(
+                exactness = 0f,
+                compareMethod = { _, _ ->
+                    isCompareMethodCalled = true
+                    false
+                }
+            )
+        ).test()
 
-        verify { loadBaselineBitmapForComparison(any(), any(), any()) }
-        verify { compareBitmaps(any(), any(), any()) }
-        verify { deleteBitmap(any()) }
+        assertFalse(isCompareMethodCalled)
+        verify(exactly = 0) { loadBaselineBitmapForComparison(any(), any(), any()) }
+        verify { mockReporter.pass() }
+        verifyReporter()
+    }
+
+    @Test(expected = AssertionError::class)
+    fun `WHEN exactness is zero AND could not delete cached bitmap THEN assertion failed`() {
+        every { TestInstrumentationRegistry.isRecordMode } returns false
+        every { deleteBitmap(any()) } returns false
+
+        initSubject(configuration = TestifyConfiguration(exactness = 0f)).test()
     }
 
     @Test
-    fun `WHEN configuration isRecordMode is true THEN pass`() {
-        every { compareBitmaps(any(), any(), any()) } returns false
+    fun `WHEN configuration isRecordMode is true THEN the baseline is not loaded or compared`() {
         subject
             .configure {
                 isRecordMode = true
             }
             .test()
+
+        verify(exactly = 0) { loadBaselineBitmapForComparison(any(), any(), any()) }
+        verify(exactly = 0) { compareBitmaps(any(), any(), any()) }
+        verify { mockDestination.finalize() }
         verify { mockReporter.pass() }
         verifyReporter()
     }

@@ -32,7 +32,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import com.google.common.truth.Truth.assertThat
-import dev.testify.CompareMethod
 import dev.testify.annotation.BitmapComparisonExactness
 import dev.testify.annotation.IgnoreScreenshot
 import dev.testify.core.exception.ScreenshotTestIgnoredException
@@ -108,29 +107,6 @@ class TestifyConfigurationTest {
         TestifyConfiguration(
             orientation = SCREEN_ORIENTATION_UNSPECIFIED
         )
-    }
-
-    @Test
-    fun `WHEN record mode THEN there is no bitmap compare method`() {
-        assertThat(TestifyConfiguration().getBitmapCompare(isRecordMode = true)).isNull()
-        assertThat(TestifyConfiguration(isRecordMode = true).getBitmapCompare()).isNull()
-        assertThat(TestifyConfiguration(exactness = 0.9f, compareMethod = { _, _ -> true }).getBitmapCompare(true))
-            .isNull()
-    }
-
-    @Test
-    fun `WHEN exactness is zero THEN there is no bitmap compare method`() {
-        assertThat(TestifyConfiguration(exactness = 0f).getBitmapCompare(isRecordMode = false)).isNull()
-    }
-
-    @Test
-    fun `WHEN not record mode AND exactness is not zero THEN there is a bitmap compare method`() {
-        val compareMethod: CompareMethod = { _, _ -> true }
-
-        assertThat(TestifyConfiguration().getBitmapCompare(isRecordMode = false)).isNotNull()
-        assertThat(TestifyConfiguration(exactness = 0.9f).getBitmapCompare(isRecordMode = false)).isNotNull()
-        assertThat(TestifyConfiguration(compareMethod = compareMethod).getBitmapCompare(isRecordMode = false))
-            .isSameInstanceAs(compareMethod)
     }
 
     @Test
