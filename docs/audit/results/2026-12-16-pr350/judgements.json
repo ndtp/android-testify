@@ -1,0 +1,55 @@
+{
+  "_note": "Score each judged criterion 0, 1 or 2 against its anchors in README.md, with the evidence you used.",
+  "S1": {
+    "score": 1,
+    "evidence": "Two sections mix kinds: Get Started holds the tutorial plus a 700-line Gradle task reference and the IDE plugin page; Recipes mixes how-tos, project setup (flavors, library modules), CI and devices (GMD, storage) and troubleshooting (blank screenshots, Layout Inspector). Extensions, Settings reference, Error reference, Change Log and Migrate are single-kind."
+  },
+  "S3": {
+    "score": 0,
+    "evidence": "Four topics are explained in full twice: SD card (recipes/18-sdcard, recipes/22-screenshot-storage); tolerance (recipes/4-tolerance, Verify the tests > Tolerance); exclusions (recipes/14-exclude-regions, Verify the tests > Exclusions); Gradle extension settings (Settings reference, Use the Gradle Plugin tasks > Gradle extension)."
+  },
+  "S4": {
+    "score": 1,
+    "evidence": "Get Started follows a learning order. Recipes follows filename numbers 1-27, the order pages were written. At the top level Extensions comes before Recipes, the reverse of the navbar."
+  },
+  "S5": {
+    "score": 1,
+    "evidence": "One exception: 'Migrate to Testify 2.0' (the 2022 Shopify-to-dev.testify guide) is a top-level sidebar item. Deprecated ScreenshotRule examples are labelled and shown second on Write a test."
+  },
+  "N3": {
+    "score": 0,
+    "evidence": "Top bar: Get Started, Recipes, Extensions, Change Log, Blog. Two gaps: Recipes/Extensions are in the reverse of sidebar order, and there is no entry for Settings or Error reference."
+  },
+  "O2": {
+    "score": 1,
+    "evidence": "Get Started is linear (setup, emulator, write, update baseline, verify) but includes two detours: the IDE plugin page and the 700-line Use the Gradle Plugin tasks reference. Seven pages in all."
+  },
+  "O5": {
+    "score": 1,
+    "evidence": "Write a test shows ScreenshotScenarioRule first, then the deprecated ScreenshotRule. Compose appears only as a link to the extension at the bottom."
+  },
+  "O7": {
+    "score": 2,
+    "evidence": "Update your baseline covers recording with screenshotRecord, pulling and record-mode options. Verify the tests covers the comparison steps, tolerance table, failure exceptions and the diff-image colours."
+  },
+  "V2": {
+    "score": 1,
+    "evidence": "Starter layout: lavender banner with centred title and one button, three feature columns, sparse dark footer. Content is custom: tagline and three custom illustrations. Screenshot: shots/home-desktop-full.png."
+  },
+  "V3": {
+    "score": 1,
+    "evidence": "Doc pages are fine in dark mode. On the homepage the banner text turns black on lavender, and the illustrations' black outlines and the sync arrow disappear into the dark background. Screenshot: shots/home-desktop-dark.png."
+  },
+  "V5": {
+    "score": 1,
+    "evidence": "Stock Infima typography, spacing, cards, tabs and admonitions; only --ifm-color-primary was changed."
+  },
+  "Y3": {
+    "score": 0,
+    "evidence": "Sample: intro (opens with product pitch: no), get-started/1-setup ('make sure to set a dependency reference': yes), get-started/3-write-a-test (opens describing two TestRule classes: no), recipes/1-view-provider (says what to use and why: yes), extensions/fullscreen/0-overview (three sentences starting 'A full-screen screenshot can': no). 2 of 5."
+  },
+  "T5": {
+    "score": 0,
+    "evidence": "Only 'Migrate to Testify 2.0' exists. 4.0.0 (Kotlin 2.2, minSdk 26, Java 21), 5.0.0 (AGP 9) and 6.0.0 (moved and newly public APIs) have changelog entries only."
+  }
+}
