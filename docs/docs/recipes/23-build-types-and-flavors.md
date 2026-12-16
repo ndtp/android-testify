@@ -120,11 +120,9 @@ $ ./gradlew app:screenshotTest -Pverbose=true
 
 ## Nested modules
 
-`moduleName` defaults to the module's own name, without its parent directories. For a module nested inside another directory, such as `:feature:login`, that gives `login` rather than `feature:login`.
+When a test fails, Testify suggests Gradle commands to help you fix it, such as `./gradlew app:screenshotPull`. Testify builds these commands from the `moduleName` setting, which defaults to the module's name.
 
-That no longer affects whether your APKs get installed — `screenshotTest` and `screenshotRecord` resolve the install tasks within their own project, so they are found whatever `moduleName` says. What it does affect is every Gradle command Testify prints. A failing test in `:feature:login` will tell you to run `./gradlew login:screenshotPull`, which is not a task that exists.
-
-Set `moduleName` to the module's full path, without the leading colon:
+For a module nested inside another directory, such as `:feature:login`, the default is `login`, and the suggested commands don't work. Set `moduleName` to the module's full Gradle path, without the leading colon:
 
 <Tabs>
 <TabItem value="groovy" label="build.gradle">
@@ -147,13 +145,6 @@ testify {
 </TabItem>
 </Tabs>
 
-The plugin then finds `:feature:login:installGoogleMockDebugAndroidTest` and installs the APKs before the tests run. Testify also uses `moduleName` in the commands it suggests in error messages, so those name the right module too.
-
-If the install tasks still aren't found, run them yourself before the tests:
-
-```shell-session
-$ ./gradlew :feature:login:installGoogleMockDebug :feature:login:installGoogleMockDebugAndroidTest
-$ ./gradlew :feature:login:screenshotTest
-```
+Testify then suggests commands such as `./gradlew feature:login:screenshotPull`.
 
 For Android library modules, see [Configuring Testify for Android Library Projects](21-library-projects.md).
