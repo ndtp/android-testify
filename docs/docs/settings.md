@@ -58,19 +58,19 @@ Settings in the `testify { }` block apply to every test in the module.
 
 | Setting | Default | Description |
 |---|---|---|
-| `applicationPackageId` | Inferred from `applicationId` | The application ID of the APK under test. |
-| `testPackageId` | Inferred, `applicationPackageId` + `.test` | The application ID of the test APK. |
+| `applicationPackageId` | Inferred from `applicationId`, or from the `targetProjectPath` application in a [test-only module](recipes/21-library-projects.md#test-only-modules) | The application ID of the APK under test. |
+| `testPackageId` | Inferred, `applicationPackageId` + `.test`, or the namespace in a test-only module | The application ID of the test APK. |
 | `installTask` | Inferred, usually `installDebug` | The task name that installs the APK under test. |
 | `installAndroidTestTask` | Inferred, usually `installDebugAndroidTest` | The task name that installs the test APK. |
 | `testRunner` | Your `testInstrumentationRunner` | The instrumentation runner class. |
 | `moduleName` | The module's Gradle path, such as `feature:login` | The module name used in suggested commands. |
-| `baselineSourceDir` | Your `androidTest` assets directory | Where baselines are stored in your project. |
+| `baselineSourceDir` | Your `androidTest` assets directory, or your `main` assets directory in a test-only module | Where baselines are stored in your project. |
 | `useSdCard` | `false` | Write screenshots to the device's SD card. See [Configuring Testify to write to the SDCard](recipes/18-sdcard.md). |
 | `useTestStorage` | `false` | Copy screenshots into AndroidX Test Storage. See [Configuring Testify to run on Gradle managed device](recipes/20-gmd.md). |
 | `isRecordMode` | `false` | Record new baselines for every test in the module. The Groovy DSL spells it `recordMode`. |
 | `screenshotAnnotation` | `dev.testify.annotation.ScreenshotInstrumentation` | The annotation that marks screenshot tests. |
 | `parallelThreads` | `0` (one thread per CPU core) | Threads used for pixel-by-pixel comparison. Values above 4 are capped at 4. |
-| `autoImplementLibrary` | `true` | Add the `dev.testify:testify` library to `androidTestImplementation` automatically. |
+| `autoImplementLibrary` | `true` | Add the `dev.testify:testify` library to `androidTestImplementation` automatically, or to `implementation` in a test-only module. |
 | `pullWaitTime` | `0` | Milliseconds to wait after pulling files from the device. |
 | `rootDestinationDirectory` | Set automatically | The directory on the device that `screenshotPull` and `screenshotClear` read from. |
 

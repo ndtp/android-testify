@@ -1,4 +1,6 @@
 import OpenNew from '@site/static/img/open_new.svg';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Configuring Testify for Android Library Projects
 
@@ -53,25 +55,87 @@ Please see the [Flix Library sample](https://github.com/ndtp/android-testify/tre
 
 ## Test-only modules
 
-A [test-only module <OpenNew />](https://developer.android.com/studio/test/advanced-test-setup#use-separate-test-modules-for-instrumented-tests) applies `com.android.test` and names the application it tests with `targetProjectPath`. Apply `dev.testify` to it as usual and no extra configuration is needed:
+You can keep screenshot tests in a separate [test-only module <OpenNew />](https://developer.android.com/studio/test/advanced-test-setup#use-separate-test-modules-for-instrumented-tests) instead of in your app module's `androidTest` source set. A test-only module uses the `com.android.test` plugin and runs its tests against the app module that you name in `targetProjectPath`.
 
-```groovy
-plugins {
-    id 'com.android.test'
-    id 'dev.testify'
-}
+Testify works with a test-only module without a `testify` block. The plugin finds the app under test, installs it along with the test APK, and runs the tests against it.
 
-android {
-    namespace 'com.example.screenshots'
-    targetProjectPath ':app'
-}
+### Set up the module
+
+1. Create a module for your screenshot tests, for example `screenshots`, and include it in `settings.gradle`.
+2. In the module's build file, apply `com.android.test` and `dev.testify`. Set a `namespace`, point `targetProjectPath` at your app module, and set a test runner:
+
+    <Tabs>
+    <TabItem value="groovy" label="build.gradle">
+
+    ```groovy
+    plugins {
+        id 'com.android.test'
+        id 'dev.testify'
+    }
+
+    android {
+        namespace 'com.example.screenshots'
+        targetProjectPath ':app'
+
+        defaultConfig {
+            testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        }
+    }
+
+    dependencies {
+        implementation 'androidx.test:rules:1.7.0'
+        implementation 'androidx.test:core-ktx:1.7.0'
+    }
+    ```
+
+    </TabItem>
+    <TabItem value="kotlin" label="build.gradle.kts">
+
+    ```kotlin
+    plugins {
+        id("com.android.test")
+        id("dev.testify")
+    }
+
+    android {
+        namespace = "com.example.screenshots"
+        targetProjectPath = ":app"
+
+        defaultConfig {
+            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+    }
+
+    dependencies {
+        implementation("androidx.test:rules:1.7.0")
+        implementation("androidx.test:core-ktx:1.7.0")
+    }
+    ```
+
+    </TabItem>
+    </Tabs>
+
+    Add test dependencies with `implementation`, not `androidTestImplementation`. Testify adds the `dev.testify:testify` library for you.
+
+3. Add your screenshot tests to `src/main/java` or `src/main/kotlin`. A test-only module has no `androidTest` source set; its main sources are its tests.
+
+:::caution Use a unique namespace
+
+Don't use your app's application ID followed by `.test` as the namespace. Android already uses that ID for your app module's own test APK, and the two APKs replace each other when they're installed.
+
+:::
+
+### Record and verify baselines
+
+Run the Testify tasks on the test-only module, not on your app module:
+
+```bash
+./gradlew :screenshots:screenshotRecord
+./gradlew :screenshots:screenshotTest
 ```
 
-Two things differ from an application or library module, and the plugin handles both:
+Testify saves baselines to `src/main/assets` in the test-only module. Commit them with your tests.
 
-- **`applicationPackageId` is the application under test**, taken from `targetProjectPath` — not this module. Screenshots are written into the application's data directory, so `screenshotPull` looks there. `testPackageId` is this module's own namespace, because its APK carries the instrumentation — AGP does not let a test module choose a separate `applicationId`, so the namespace is the installed package. Give it a namespace of its own: reusing the application's `applicationId` plus `.test` collides with the application module's own androidTest APK, and the two install over each other.
-- **Baselines live in `src/main/assets`**, because a test module has no `androidTest` source set. Its tests *are* its `main` sources.
+### Sample
 
-`screenshotTest` and `screenshotRecord` install both APKs, so a clean device or CI agent needs no extra setup.
-
-See [FlixTest <OpenNew />](https://github.com/ndtp/android-testify/tree/main/Samples/Flix/FlixTest) in the samples for a working module.
+See the [FlixTest sample <OpenNew />](https://github.com/ndtp/android-testify/tree/main/Samples/Flix/FlixTest) for a working test-only module.
