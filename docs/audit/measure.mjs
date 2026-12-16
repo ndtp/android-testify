@@ -764,7 +764,8 @@ function docPageMetrics({ q, qa, contrast }) {
     pager: !!q('.pagination-nav'),
     sidebarLabels: qa('.theme-doc-sidebar-menu a.menu__link').map((a) => a.innerText.trim()).filter(Boolean),
     cards: cards.length,
-    cardsTruncated: cards.filter((c) => { const t = c.querySelector('h2, [class*="cardTitle"]'); return t && t.scrollWidth > t.clientWidth + 1; }).length,
+    // Docusaurus 2 puts the ellipsis on the card's <h2>; Docusaurus 3 puts it on a <span> inside it.
+    cardsTruncated: cards.filter((c) => qa('h2, h2 *, [class*="cardTitle"]', c).some((t) => t.clientWidth > 0 && t.scrollWidth > t.clientWidth + 1)).length,
     emojiCards: cards.filter((c) => /^(📄|🗃|🔗)/u.test(c.innerText.trim())).length,
   };
 }

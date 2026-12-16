@@ -10,6 +10,7 @@ Most criteria are measured by `measure.mjs`. The rest are judged by a person aga
 |---|---|---|---|---|
 | 2026-12-16 | v1 | `5c251e54` | 24.7 | Baseline. Docusaurus 2.0.0-beta.21. See [results/2026-12-16](results/2026-12-16/scorecard.md). |
 | 2026-12-16 | v1 | #350 branch | 38.3 | Fixes from #350: edit links, metadata, social card, colour scale, broken images, typos, settings duplication. See [results/2026-12-16-pr350](results/2026-12-16-pr350/scorecard.md). |
+| 2026-12-16 | v1 | #345 branch | 44.1 | Docusaurus 3.10.2, 2 versions kept, last-updated dates, code block titles. The F4 card check now looks inside the card heading, where Docusaurus 3 puts the ellipsis. See [results/2026-12-16-pr345](results/2026-12-16-pr345/scorecard.md). |
 
 The first audit, on 2026-12-16, gave the site 49 by judging each dimension as a whole. This rubric uses the same dimensions and weights, but splits each one into fixed criteria with strict thresholds, so the same site scores 24.7. Compare runs with each other, not with 49.
 
