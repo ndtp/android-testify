@@ -1,7 +1,11 @@
+---
+sidebar_label: "Use with ComposeTestRule"
+description: "Combine Testify's Compose rules with ComposeTestRule to interact with the UI before capture."
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Interoperability with ComposeTestRule
+# Use Testify with ComposeTestRule
 
 
 A [ComposeTestRule](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/ComposeTestRule) is a [TestRule](https://junit.org/junit4/javadoc/4.12/org/junit/rules/TestRule.html) that allows you to test and control composables and applications using Compose. You can read more about [Testing your Compose layout here](https://developer.android.com/jetpack/compose/testing).

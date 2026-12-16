@@ -1,4 +1,8 @@
-# Accessibility Checks Overview
+---
+sidebar_label: "Overview"
+description: "Testify Accessibility runs the checks from the Accessibility Test Framework for Android in your screenshot tests."
+---
+# Accessibility checks overview
 
 To help people with disabilities access Android apps, developers of those apps need to consider how their apps will be presented to accessibility services. Some good practices can be checked by automated tools, such as if a View has a contentDescription. Other rules require human judgment, such as whether or not a contentDescription makes sense to all users. Testify Accessibility can be used to verify common errors that lead to a poorly accessible application.
 

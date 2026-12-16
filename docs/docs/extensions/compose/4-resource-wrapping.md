@@ -1,7 +1,11 @@
+---
+sidebar_label: "Locales and font scales"
+description: "Change the locale and font scale of a composable under test."
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Testing with different Locales and Font Scales
+# Test other locales and font scales
 
 ## Locales
 

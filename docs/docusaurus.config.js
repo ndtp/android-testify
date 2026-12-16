@@ -34,6 +34,56 @@ const config = {
   },
   themes: ['@docusaurus/theme-mermaid'],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        // Pages moved in the restructure of #346. Keep these so old links and
+        // search results still land on the right page.
+        redirects: [
+          {from: '/docs/category/recipes', to: '/docs/category/guides'},
+          {from: '/docs/changelog', to: '/docs/releases/changelog'},
+          {from: '/docs/errors', to: '/docs/troubleshooting/errors'},
+          {from: '/docs/get-started/configuring-an-emulator', to: '/docs/get-started/emulator'},
+          {from: '/docs/get-started/set-up-intellij-plugin', to: '/docs/reference/ide-plugin'},
+          {from: '/docs/get-started/setup', to: '/docs/get-started/install'},
+          {from: '/docs/get-started/update-baseline', to: '/docs/get-started/record-a-baseline'},
+          {from: '/docs/get-started/use-gradle-plugin', to: '/docs/reference/gradle-tasks'},
+          {from: '/docs/get-started/verify-tests', to: '/docs/get-started/review-a-failure'},
+          {from: '/docs/migration', to: '/docs/releases/migrate-to-2'},
+          {from: '/docs/recipes/blank-or-incomplete-screenshots', to: '/docs/troubleshooting/blank-or-incomplete-screenshots'},
+          {from: '/docs/recipes/build-types-and-flavors', to: '/docs/guides/project-setup/build-types-and-flavors'},
+          {from: '/docs/recipes/capture-method', to: '/docs/guides/comparison/capture-method'},
+          {from: '/docs/recipes/continuous-integration', to: '/docs/guides/ci-and-devices/continuous-integration'},
+          {from: '/docs/recipes/custom-bitmap', to: '/docs/guides/comparison/custom-bitmap'},
+          {from: '/docs/recipes/custom-compare', to: '/docs/guides/comparison/custom-compare'},
+          {from: '/docs/recipes/dialogs-menus-popups', to: '/docs/guides/writing-tests/dialogs-menus-popups'},
+          {from: '/docs/recipes/espresso', to: '/docs/guides/writing-tests/espresso'},
+          {from: '/docs/recipes/exclude-regions', to: '/docs/guides/comparison/exclude-regions'},
+          {from: '/docs/recipes/font-scale', to: '/docs/guides/device-configuration/font-scale'},
+          {from: '/docs/recipes/gmd', to: '/docs/guides/ci-and-devices/gmd'},
+          {from: '/docs/recipes/hilt', to: '/docs/guides/writing-tests/hilt'},
+          {from: '/docs/recipes/intents', to: '/docs/guides/writing-tests/intents'},
+          {from: '/docs/recipes/java', to: '/docs/guides/writing-tests/java'},
+          {from: '/docs/recipes/keyboard-focus', to: '/docs/guides/writing-tests/keyboard-focus'},
+          {from: '/docs/recipes/layout-inspector', to: '/docs/troubleshooting/layout-inspector'},
+          {from: '/docs/recipes/layout-resource', to: '/docs/guides/writing-tests/layout-resource'},
+          {from: '/docs/recipes/library-projects', to: '/docs/guides/project-setup/library-projects'},
+          {from: '/docs/recipes/locale', to: '/docs/guides/device-configuration/locale'},
+          {from: '/docs/recipes/multi-user', to: '/docs/guides/project-setup/multi-user'},
+          {from: '/docs/recipes/orientation', to: '/docs/guides/device-configuration/orientation'},
+          {from: '/docs/recipes/screenshot-storage', to: '/docs/guides/ci-and-devices/screenshot-storage'},
+          {from: '/docs/recipes/sdcard', to: '/docs/guides/ci-and-devices/screenshot-storage'},
+          {from: '/docs/recipes/software-rendering', to: '/docs/guides/comparison/software-rendering'},
+          {from: '/docs/recipes/testify-layout-library', to: '/docs/guides/writing-tests/testify-layout-library'},
+          {from: '/docs/recipes/tolerance', to: '/docs/guides/comparison/tolerance'},
+          {from: '/docs/recipes/view-provider', to: '/docs/guides/writing-tests/view-provider'},
+          {from: '/docs/settings', to: '/docs/reference/settings'},
+        ],
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
@@ -94,10 +144,10 @@ const config = {
           src: 'img/logo.svg',
         },
         items: [
-          {to: '/docs/intro', label: 'Get Started', position: 'left'},
-          {to: '/docs/category/recipes', label: 'Recipes', position: 'left'},
+          {to: '/docs/category/get-started', label: 'Get started', position: 'left'},
+          {to: '/docs/category/guides', label: 'Guides', position: 'left'},
           {to: '/docs/category/extensions', label: 'Extensions', position: 'left'},
-          {to: '/docs/changelog', label: 'Change Log', position: 'left'},
+          {to: '/docs/category/reference', label: 'Reference', position: 'left'},
           {to: 'blog', label: 'Blog', position: 'left'},
           {
             type: 'docsVersionDropdown',
@@ -117,32 +167,26 @@ const config = {
           {
             title: 'Docs',
             items: [
-              {
-                label: 'Documentation',
-                to: '/docs/intro',
-              },
+              {label: 'Get started', to: '/docs/category/get-started'},
+              {label: 'Guides', to: '/docs/category/guides'},
+              {label: 'Reference', to: '/docs/category/reference'},
+              {label: 'Changelog', to: '/docs/releases/changelog'},
             ],
           },
           {
             title: 'Community',
             items: [
-              {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/android-testify',
-              },
+              {label: 'Blog', to: '/blog'},
+              {label: 'Stack Overflow', href: 'https://stackoverflow.com/questions/tagged/android-testify'},
+              {label: 'Report an issue', href: 'https://github.com/ndtp/android-testify/issues'},
             ],
           },
           {
-            title: 'More',
+            title: 'Download',
             items: [
-              // {
-              //   label: 'Blog',
-              //   to: '/blog',
-              // },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/ndtp/android-testify',
-              },
+              {label: 'Maven Central', href: 'https://central.sonatype.com/namespace/dev.testify'},
+              {label: 'JetBrains Marketplace', href: 'https://plugins.jetbrains.com/plugin/19166-android-testify--screenshot-instrumentation-tests'},
+              {label: 'GitHub', href: 'https://github.com/ndtp/android-testify'},
             ],
           },
         ],

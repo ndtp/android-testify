@@ -1,4 +1,8 @@
-# Fullscreen Capture Method Overview
+---
+sidebar_label: "Overview"
+description: "Capture the entire device screen, including system UI, dialogs and menus, with testify-fullscreen."
+---
+# Fullscreen capture overview
 
 ### Test your app as your user sees it
 

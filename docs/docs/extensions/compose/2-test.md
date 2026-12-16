@@ -1,4 +1,7 @@
-# Test a Composable
+---
+description: "Write a screenshot test for a @Composable function with ComposableScreenshotScenarioRule."
+---
+# Test a composable
 
 In order to test a `@Composable` function, you must first declare an instance variable of the [`ComposableScreenshotRule`](https://github.com/ndtp/android-testify/blob/main/Ext/Compose/src/main/java/dev/testify/ComposableScreenshotRule.kt) class. You will be using this rule instead of the default `ScreenshotRule`.
 
@@ -20,7 +23,7 @@ Screenshot test integration with `ActivityScenario` is achieved via the `withSce
 
 :::tip
 
-To enable [Android Studio Plugin](../../get-started/set-up-intellij-plugin) integration with your tests, each test method should be annotated with the `@ScreenshotInstrumentation` annotation.
+To enable [Android Studio Plugin](../../reference/ide-plugin.md) integration with your tests, each test method should be annotated with the `@ScreenshotInstrumentation` annotation.
 
 :::
 

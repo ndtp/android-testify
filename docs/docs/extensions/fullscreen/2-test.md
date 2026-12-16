@@ -1,7 +1,10 @@
+---
+description: "Write a screenshot test that captures the whole device screen, and exclude the system bars."
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Write a full-screen screenshot test
+# Write a full-screen test
 
 In order to capture the full device screen, you must set the capture method on `ScreenshotRule` to `fullscreenCapture()`.
 You can do this with either `setCaptureMethod(::fullscreenCapture)` or the helper extension method `captureFullscreen()`.

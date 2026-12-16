@@ -1,5 +1,6 @@
 ---
-sidebar_position: 1
+sidebar_label: "Overview"
+description: "Android Testify adds screenshot tests to your Android instrumentation tests, for Views and Jetpack Compose, to catch visual regressions."
 ---
 
 # Android Screenshot Testing
