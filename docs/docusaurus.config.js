@@ -3,6 +3,9 @@
 
 const {themes} = require('prism-react-renderer');
 
+// The version shown in the version menu and in the homepage install snippet.
+const TESTIFY_VERSION = '6.0.0';
+
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.oceanicNext;
 
@@ -33,6 +36,10 @@ const config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
+  clientModules: [require.resolve('./src/clientModules/fonts.js')],
+  customFields: {
+    testifyVersion: TESTIFY_VERSION,
+  },
 
   plugins: [
     [
@@ -93,7 +100,7 @@ const config = {
           lastVersion: 'current',
           versions: {
             current: {
-              label: '6.0.0',
+              label: TESTIFY_VERSION,
             },
           },
           sidebarPath: require.resolve('./sidebars.js'),

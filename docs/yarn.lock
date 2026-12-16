@@ -2186,6 +2186,11 @@
     utility-types "^3.10.0"
     webpack "^5.88.1"
 
+"@fontsource-variable/jetbrains-mono@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.1.tgz#49d7b50723c084cec04bb67cd212f9e570348952"
+  integrity sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==
+
 "@hapi/hoek@^9.0.0":
   version "9.3.0"
   resolved "https://registry.yarnpkg.com/@hapi/hoek/-/hoek-9.3.0.tgz#8368869dcb735be2e7f5cb7647de78e167a251fb"
@@ -6935,6 +6940,11 @@ lru-cache@^6.0.0:
   integrity sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==
   dependencies:
     yallist "^4.0.0"
+
+lucide-react@^1.93.0:
+  version "1.93.0"
+  resolved "https://registry.yarnpkg.com/lucide-react/-/lucide-react-1.93.0.tgz#cb2650c25a8c8885b1efc6f20cae6ed77ead401f"
+  integrity sha512-/G3G0jHhAYLAvx693YoDupWHSZlheTIF66t25dnhxi8vfd2DrT6DcsuF1toZyst6iQLLGDp15Q6PKDb7tdwoyQ==
 
 markdown-extensions@^2.0.0:
   version "2.0.0"

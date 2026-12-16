@@ -1,23 +1,239 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
+/*
+ * The hero is dark violet in both colour modes, so its text and images read the
+ * same way in light and dark mode. Text on it is white or near-white (≥ 10:1).
  */
 
-.heroBanner {
-  padding: 4rem 0;
+.hero {
+  --hero-bg: #261b37;
+  background-color: var(--hero-bg);
+  background-image: radial-gradient(ellipse at 85% 20%, rgba(157, 128, 181, 0.35), transparent 60%),
+    radial-gradient(ellipse at 10% 100%, rgba(111, 79, 153, 0.35), transparent 55%);
+  color: #fff;
+  padding: 4.5rem 0 4rem;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.eyebrow {
+  color: #d9cdea;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.heroTitle {
+  color: #fff;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.heroLead {
+  color: #ece6f4;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.primaryButton {
+  background-color: #fff;
+  border-color: #fff;
+  color: #261b37;
+}
+
+.primaryButton:hover {
+  background-color: #ece6f4;
+  border-color: #ece6f4;
+  color: #261b37;
+}
+
+.secondaryButton {
+  background-color: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.secondaryButton:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.heroSnippet {
+  max-width: 30rem;
+}
+
+.heroSnippet :global(.theme-code-block) {
+  margin-bottom: 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Baseline and diff, framed like phones */
+
+.comparison {
+  margin: 0;
   text-align: center;
-  position: relative;
-  overflow: hidden;
+}
+
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.phone img {
+  display: block;
+  width: 216px;
+  height: auto;
+  border: 7px solid #0f0b16;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.phoneLabel {
+  color: #fff;
+  font-weight: 700;
+}
+
+.comparisonCaption {
+  color: #d9cdea;
+  font-size: 0.9rem;
+  margin: 1.25rem auto 0;
+  max-width: 28rem;
+}
+
+/* Sections */
+
+:global(html[data-theme='dark']) .stepNumber {
+  color: #1b1b1d;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.sectionAlt {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+}
+
+.step h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.step p {
+  color: var(--ifm-color-emphasis-800);
+  min-height: 3.2em;
+}
+
+.step :global(.theme-code-block) {
+  margin-bottom: 0;
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--ifm-color-primary);
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.feature {
+  display: block;
+  padding: 1.5rem;
+  border-radius: var(--ifm-card-border-radius);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background-color: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.feature:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.feature h3 {
+  font-size: 1.15rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.feature p {
+  color: var(--ifm-color-emphasis-800);
+  margin: 0;
+}
+
+.featureIcon {
+  color: var(--ifm-color-primary);
 }
 
 @media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+  .hero {
+    padding: 3rem 0;
   }
-}
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  .heroInner,
+  .steps,
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone img {
+    width: 150px;
+  }
 }

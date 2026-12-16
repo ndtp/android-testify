@@ -33,3 +33,75 @@ html[data-theme='dark'] {
   --ifm-color-primary-lightest: #baa6cb;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Typography */
+
+:root {
+  --ifm-font-family-monospace: 'JetBrains Mono Variable', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ifm-code-font-size: 90%;
+  --ifm-heading-font-weight: 700;
+  --ifm-h1-font-size: 2.5rem;
+  --ifm-card-border-radius: 0.75rem;
+  --ifm-global-radius: 0.5rem;
+  --ifm-navbar-shadow: none;
+}
+
+/*
+ * Keep prose to about 75 characters a line. A `ch` is the width of a "0", wider
+ * than an average letter, so 58ch holds about 78 characters of body text.
+ * Code, tables, tabs and images keep the full width.
+ */
+.theme-doc-markdown,
+.blog-post-page article .markdown {
+  font-size: 1.0625rem;
+}
+
+.theme-doc-markdown > p,
+.theme-doc-markdown > ul,
+.theme-doc-markdown > ol,
+.theme-doc-markdown > blockquote,
+.theme-doc-markdown > h1,
+.theme-doc-markdown > h2,
+.theme-doc-markdown > h3,
+.theme-doc-markdown > h4,
+.theme-doc-markdown .theme-admonition,
+.blog-post-page article .markdown > p {
+  max-width: 58ch;
+}
+
+.theme-doc-markdown h1 {
+  letter-spacing: -0.02em;
+}
+
+/* Navbar: a hairline instead of a shadow */
+.navbar {
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+/* Code blocks: rounded, with a quiet border */
+.theme-code-block {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--ifm-global-radius);
+}
+
+/* Index cards: line icons in the brand colour, and a border that lights up on hover */
+.card.padding--lg {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: none;
+  transition: border-color 0.15s ease;
+}
+
+.card.padding--lg:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.doc-card-icon {
+  color: var(--ifm-color-primary);
+  vertical-align: -4px;
+}
+
+/* Inline code: a lighter chip */
+.markdown code:not(pre code) {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  padding: 0.1rem 0.3rem;
+}
