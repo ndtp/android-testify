@@ -40,26 +40,28 @@ const CONFIG = {
   // URL of the overview page (O6, A1 in dark mode).
   overviewUrl: '/docs/intro',
   // Source files of the setup page (O3) and of the pages that should state requirements (O4).
-  setupSources: ['get-started/1-setup.md'],
-  requirementSources: ['intro.md', 'get-started/1-setup.md'],
+  setupSources: ['get-started/install.md'],
+  requirementSources: ['intro.md', 'get-started/install.md'],
   // The page that should list every Gradle extension property (T4).
-  settingsSource: 'settings.md',
+  settingsSource: 'reference/settings.md',
   extensionSource: 'Plugins/Gradle/src/main/kotlin/dev/testify/TestifyExtension.kt',
   // Folders whose page titles are checked for one naming convention (C2).
-  taskPageDirs: ['get-started/', 'recipes/', 'extensions/'],
+  taskPageDirs: ['get-started/', 'guides/', 'troubleshooting/', 'extensions/'],
   // Pages left out of the prose and staleness checks (lists, mappings, history).
-  excludeFromProse: [/(^|\/)changelog\.mdx?$/, /(^|\/)migration\.mdx?$/],
+  excludeFromProse: [/(^|\/)changelog(-[\w-]+)?\.mdx?$/, /(^|\/)migrat(ion|e-to-\d+)\.mdx?$/],
   // Pages to screenshot at desktop size, in light mode.
-  shots: ['/', '/docs/intro', '/docs/category/get-started', '/docs/category/recipes', '/docs/settings'],
+  shots: ['/', '/docs/intro', '/docs/category/get-started', '/docs/category/guides', '/docs/reference/settings'],
 };
 
 // F5: each query should return the expected page in its top three results.
+// The probes query Algolia's index of the live site, which keeps old URLs until the next
+// deploy and crawl, so each pattern accepts a page's old and new paths.
 const SEARCH_PROBES = [
-  { query: 'exactness', expect: /recipes\/tolerance|verify-tests/ },
-  { query: 'record a new baseline', expect: /update-baseline/ },
+  { query: 'exactness', expect: /tolerance|verify-tests|review-a-failure|how-comparison-works/ },
+  { query: 'record a new baseline', expect: /update-baseline|record-a-baseline/ },
   { query: 'jetpack compose', expect: /compose/ },
   { query: 'sd card', expect: /sdcard|screenshot-storage/ },
-  { query: 'ScreenshotIsDifferentException', expect: /errors|verify-tests/ },
+  { query: 'ScreenshotIsDifferentException', expect: /errors|verify-tests|review-a-failure/ },
   { query: 'change the locale', expect: /locale|resource-wrapping/ },
 ];
 

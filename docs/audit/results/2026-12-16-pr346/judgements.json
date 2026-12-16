@@ -1,0 +1,55 @@
+{
+  "_note": "Score each judged criterion 0, 1 or 2 against its anchors in README.md, with the evidence you used.",
+  "S1": {
+    "score": 2,
+    "evidence": "Top-level sections each hold one kind: Overview; Get started (5-step tutorial only); Guides (how-tos in 5 task groups); Troubleshooting; Extensions; Reference (settings, Gradle tasks, IDE plugin); Releases (changelogs, versioning, migration). The Gradle task reference and IDE plugin page moved out of Get started."
+  },
+  "S3": {
+    "score": 2,
+    "evidence": "The four duplicates in the baseline now have one home each: SD card merged into Choose where screenshots are stored (the SD card page is a redirect); tolerance and exclusions live only in their guides, and Review a failure and Choose how screenshots are compared link to them; Gradle settings live only in Settings reference (#350)."
+  },
+  "S4": {
+    "score": 2,
+    "evidence": "An explicit sidebars.js replaces filename numbers. Get started is in learning order (install, emulator, write, record, review). Each guide group goes from the common case to the specialised one (e.g. how comparison works, tolerance, exclusions, custom compare, then capture). Top level runs from learning to reference to releases."
+  },
+  "S5": {
+    "score": 2,
+    "evidence": "Migrate to Testify 2.0 and the 2.0.0/1.x changelogs sit under Releases (older ones in an Older changelogs group). The deprecated ScreenshotRule examples stay labelled and second on Write a test (#348 relabels them)."
+  },
+  "N3": {
+    "score": 2,
+    "evidence": "Top bar: Get started, Guides, Extensions, Reference, Blog. Reaches the tutorial, guides and reference, in sidebar order, with 5 items on the left. Changelog moved to the footer and the Releases section."
+  },
+  "O2": {
+    "score": 2,
+    "evidence": "Get started is one linear path of 5 pages: Install, Configure an emulator, Write a test, Record a baseline, Review a failure. The IDE plugin and Gradle tasks pages moved to Reference."
+  },
+  "O5": {
+    "score": 1,
+    "evidence": "Write a test shows ScreenshotScenarioRule first, then the deprecated ScreenshotRule. Compose appears only as a link to the extension at the bottom."
+  },
+  "O7": {
+    "score": 2,
+    "evidence": "Record a baseline covers screenshotRecord, pulling and record-mode options. Review a failure covers the failing run, screenshotPull, the diff-image colours and what to do next, and links to Choose how screenshots are compared for the comparison rules."
+  },
+  "V2": {
+    "score": 1,
+    "evidence": "Starter layout: lavender banner with centred title and one button, three feature columns, sparse dark footer. Content is custom: tagline and three custom illustrations. Screenshot: shots/home-desktop-full.png."
+  },
+  "V3": {
+    "score": 1,
+    "evidence": "Doc pages are fine in dark mode. On the homepage the banner text turns black on lavender, and the illustrations' black outlines and the sync arrow disappear into the dark background. Screenshot: shots/home-desktop-dark.png."
+  },
+  "V5": {
+    "score": 1,
+    "evidence": "Stock Infima typography, spacing, cards, tabs and admonitions; only --ifm-color-primary was changed."
+  },
+  "Y3": {
+    "score": 0,
+    "evidence": "Same 5 sample pages, at their new paths; their openings are unchanged by the restructure. intro (product pitch: no), get-started/install ('make sure to set a dependency reference': yes), get-started/write-a-test (opens describing two TestRule classes: no), guides/writing-tests/view-provider (says what to use and why: yes), extensions/fullscreen/0-overview (no). 2 of 5."
+  },
+  "T5": {
+    "score": 0,
+    "evidence": "Only 'Migrate to Testify 2.0' exists. 4.0.0 (Kotlin 2.2, minSdk 26, Java 21), 5.0.0 (AGP 9) and 6.0.0 (moved and newly public APIs) have changelog entries only."
+  }
+}
