@@ -4,8 +4,6 @@ sidebar_label: "Screenshot storage"
 description: "Store screenshots in the app data directory, on the SD card, or in AndroidX Test Storage."
 ---
 
-import OpenNew from '@site/static/img/open_new.svg';
-
 # Choose where screenshots are stored
 
 While your tests run, Testify writes the screenshots it captures to storage on the device. When a test fails, or records a new baseline, the image stays there until you pull it to your computer. Tests that pass delete their image.
@@ -50,7 +48,7 @@ testify {
 
 ## 3. Test Storage
 
-The [AndroidX Test Storage service <OpenNew />](https://developer.android.com/reference/androidx/test/services/storage/TestStorage) lets the Android Gradle Plugin collect files from a test run and copy them into your module's `build` directory. You need this when the device isn't available after the tests finish, as with a [Gradle Managed Device](gmd.md).
+The [AndroidX Test Storage service](https://developer.android.com/reference/androidx/test/services/storage/TestStorage) lets the Android Gradle Plugin collect files from a test run and copy them into your module's `build` directory. You need this when the device isn't available after the tests finish, as with a [Gradle Managed Device](gmd.md).
 
 Best for Gradle Managed Devices and other runs where the Android Gradle Plugin collects test output. Files are written to the AndroidX Test Storage service.
 
@@ -80,7 +78,7 @@ In this mode, Testify still writes each image to the app data directory first. I
 If you enable both `useSdCard` and `useTestStorage`, the SD card is used.
 :::
 
-:::warning
+:::caution
 `screenshotPull` only works with a connected device or emulator. On a Gradle Managed Device, `screenshotPull` is not supported.
 :::
 

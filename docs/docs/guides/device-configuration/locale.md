@@ -3,7 +3,6 @@ description: "Run a screenshot test in a different locale to check translations 
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import OpenNew from '@site/static/img/open_new.svg';
 
 # Change the locale
 
@@ -11,7 +10,7 @@ import OpenNew from '@site/static/img/open_new.svg';
 
 It is often desirable to test your View or Activity in multiple locales. Testify allows you to dynamically change the locale on a per-test basis. 
 
-Please read this excellent [blog post <OpenNew/>](https://proandroiddev.com/change-language-programmatically-at-runtime-on-android-5e6bc15c758) if you want to better understand how to dynamically adjust Locale in your app. Note that the Testify locale override support is intended for instrumentation testing only and does not provide a suitable solution for your production application.
+Please read this excellent [blog post](https://proandroiddev.com/change-language-programmatically-at-runtime-on-android-5e6bc15c758) if you want to better understand how to dynamically adjust Locale in your app. Note that the Testify locale override support is intended for instrumentation testing only and does not provide a suitable solution for your production application.
 
 To begin, if you are targeting an emulator running Android API 24 or higher, your activity under test must implement the [TestifyResourcesOverride](https://github.com/ndtp/android-testify/blob/main/Library/src/main/java/dev/testify/resources/TestifyResourcesOverride.kt) interface. This allows Testify to attach a new `Context` with the appropriate locale loaded. It is highly recommended that you employ a _test harness activity_ for this purpose. Please see the [TestLocaleHarnessActivity](https://github.com/ndtp/android-testify/blob/main/Samples/Legacy/src/androidTest/java/dev/testify/sample/test/TestLocaleHarnessActivity.kt) in the provided Sample.
 
@@ -41,7 +40,7 @@ open class TestHarnessActivity : AppCompatActivity(), TestifyResourcesOverride {
 
 ### ActivityTestRule vs. ActivityScenarioRule
 
-With an Activity which implements `TestifyResourcesOverride`, and if you are using `ScreenshotRule` (a subclass of `ActivityTestRule`), you can configure the `locale` field on method on the `ScreenshotRule`. `TestifyConfiguration.locale` can be set to any valid [java.util.Locale <OpenNew/>](https://docs.oracle.com/javase/7/docs/api/java/util/Locale.html) instance.
+With an Activity which implements `TestifyResourcesOverride`, and if you are using `ScreenshotRule` (a subclass of `ActivityTestRule`), you can configure the `locale` field on method on the `ScreenshotRule`. `TestifyConfiguration.locale` can be set to any valid [java.util.Locale](https://docs.oracle.com/javase/7/docs/api/java/util/Locale.html) instance.
 
 If you are using `ScreenshotScenarioRule` (which works in conjunction with `ActivityScenarioRule`), you must use the `overrideResourceConfiguration` helper method. This method must be called before the activity is launched.
 
@@ -98,7 +97,7 @@ class TestLocaleActivityTest {
 
 ### Right-to-left layouts
 
-Setting a right-to-left locale, such as Arabic (`ar`) or Hebrew (`he`), also mirrors your layout. Android derives the layout direction from the locale, so views positioned with `start` and `end` swap sides, just as they do on a device set to that language.
+Setting a right-to-left locale, such as Arabic (`ar`) or Hebrew (`he`), also mirrors your layout. Android derives the layout direction from the locale, so views positioned with `start` and `end` swap sides, as they do on a device set to that language.
 
 <Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">

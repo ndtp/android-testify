@@ -7,8 +7,6 @@ tags: [gradle managed device, customization]
 hide_table_of_contents: false
 ---
 
-import OpenNew from '@site/static/img/open_new.svg';
-
 # Announcing New Feature: Gradle Managed Devices Support in Android Testify
 
 We're thrilled to unveil an exciting addition to Android Testify, our open source project revolutionizing the way you conduct screenshot tests for your Android applications. Introducing **Gradle Managed Devices Support**, a feature designed to streamline your testing process and enhance the overall efficiency of your UI testing suite.
@@ -20,7 +18,7 @@ We're thrilled to unveil an exciting addition to Android Testify, our open sourc
 
 ### Understanding Gradle Managed Devices
 
-[Gradle Managed Devices <OpenNew />](https://developer.android.com/studio/test/gradle-managed-devices) is a powerful capability that allows you to manage and control Android emulators directly through Gradle. This means you can easily set up and configure virtual devices for testing directly within your build scripts, automating the process and ensuring a consistent testing environment across various projects and team members.
+[Gradle Managed Devices](https://developer.android.com/studio/test/gradle-managed-devices) is a powerful capability that allows you to manage and control Android emulators directly through Gradle. This means you can easily set up and configure virtual devices for testing directly within your build scripts, automating the process and ensuring a consistent testing environment across various projects and team members.
 
 
 ### Why Use Gradle Managed Devices?

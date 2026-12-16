@@ -2,13 +2,12 @@
 sidebar_label: "Library and test-only modules"
 description: "Configure Testify for Android library modules and com.android.test test-only modules."
 ---
-import OpenNew from '@site/static/img/open_new.svg';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Set up library and test-only modules
 
-An [Android library <OpenNew/>](https://developer.android.com/studio/projects/android-library) is structurally the same as an Android app module. It includes everything needed to build an app, including source code, resource files, and an Android manifest. So, it is often necessary to want to use screenshot testing with your library. 
+An [Android library](https://developer.android.com/studio/projects/android-library) is structurally the same as an Android app module. It includes everything needed to build an app, including source code, resource files, and an Android manifest. So, it is often necessary to want to use screenshot testing with your library. 
 
 However, instead of compiling into an APK that runs on a device, an Android library compiles into an Android Archive (AAR) file that you can use as a dependency for an Android app module. This means that Testify requires special configuration. The Testify Gradle Plugin is able to infer most configuration parameters for App modules, but for a Library module, some values must be specified in the `build.gradle` file.
 
@@ -23,7 +22,7 @@ testify {
 }
 ```
 
-To find out what value to use for `applicationPackageId` and `testPackageId`, you can check the [_instrumentation_<OpenNew/>](https://source.android.com/docs/core/tests/development/instrumentation) name for your library by using the `pm list instrumentation` command on your emulator.
+To find out what value to use for `applicationPackageId` and `testPackageId`, you can check the [_instrumentation_](https://source.android.com/docs/core/tests/development/instrumentation) name for your library by using the `pm list instrumentation` command on your emulator.
 
 For example, to check the instrumentation name of the _Flix Library_ sample project:
 
@@ -37,7 +36,7 @@ $ adb shell pm list instrumentation
     instrumentation:dev.testify.samples.flix.library.test/androidx.test.runner.AndroidJUnitRunner (target=dev.testify.samples.flix.library.test)
 ```
 
-### Testify Configuration Values:
+## Testify configuration values
 
 - **testPackageId** : The `instrumentation` package reported by `pm list instrumentation`.<br/>
     ex. `dev.testify.samples.flix.library.test`
@@ -52,14 +51,14 @@ Please see the [Flix Library sample](https://github.com/ndtp/android-testify/tre
 
 ## More Information
 
-- [Create an Android library <OpenNew/>](https://developer.android.com/studio/projects/android-library)
-- [Instrumentation tests <OpenNew/>](https://source.android.com/docs/core/tests/development/instrumentation)
+- [Create an Android library](https://developer.android.com/studio/projects/android-library)
+- [Instrumentation tests](https://source.android.com/docs/core/tests/development/instrumentation)
 
 ---
 
 ## Test-only modules
 
-You can keep screenshot tests in a separate [test-only module <OpenNew />](https://developer.android.com/studio/test/advanced-test-setup#use-separate-test-modules-for-instrumented-tests) instead of in your app module's `androidTest` source set. A test-only module uses the `com.android.test` plugin and runs its tests against the app module that you name in `targetProjectPath`.
+You can keep screenshot tests in a separate [test-only module](https://developer.android.com/studio/test/advanced-test-setup#use-separate-test-modules-for-instrumented-tests) instead of in your app module's `androidTest` source set. A test-only module uses the `com.android.test` plugin and runs its tests against the app module that you name in `targetProjectPath`.
 
 Testify works with a test-only module without a `testify` block. The plugin finds the app under test, installs it along with the test APK, and runs the tests against it.
 
@@ -144,4 +143,4 @@ Testify saves baselines to `src/main/assets` in the test-only module. Commit the
 
 ### Sample
 
-See the [FlixTest sample <OpenNew />](https://github.com/ndtp/android-testify/tree/main/Samples/Flix/FlixTest) for a working test-only module.
+See the [FlixTest sample](https://github.com/ndtp/android-testify/tree/main/Samples/Flix/FlixTest) for a working test-only module.

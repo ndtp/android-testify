@@ -6,7 +6,6 @@ description: "Run Testify on CI services such as GitHub Actions, Bitrise and Fir
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import OpenNew from '@site/static/img/open_new.svg';
 
 # Run screenshot tests on CI
 
@@ -31,7 +30,7 @@ When a test fails, the new screenshot, and the diff image if diffs are enabled, 
 
 ## GitHub Actions
 
-GitHub's Linux runners can run an Android emulator with hardware acceleration once KVM is enabled. This workflow builds the APKs in one job, then runs the screenshot tests on an emulator in two parallel shards. It's based on the workflow Testify uses for its own [Flix sample <OpenNew />](https://github.com/ndtp/android-testify/blob/main/.github/workflows/flix_sample.yml).
+GitHub's Linux runners can run an Android emulator with hardware acceleration once KVM is enabled. This workflow builds the APKs in one job, then runs the screenshot tests on an emulator in two parallel shards. It's based on the workflow Testify uses for its own [Flix sample](https://github.com/ndtp/android-testify/blob/main/.github/workflows/flix_sample.yml).
 
 ```yaml
 jobs:
@@ -105,7 +104,7 @@ Record your baselines on an emulator created with the same `api-level`, `target`
 
 ## Bitrise
 
-Bitrise provides steps to create and boot an emulator, and Testify provides a [Bitrise step <OpenNew />](https://github.com/ndtp/bitrise-step-android-testify) that runs the screenshot tests. This is a trimmed version of the workflow Testify uses for its own samples:
+Bitrise provides steps to create and boot an emulator, and Testify provides a [Bitrise step](https://github.com/ndtp/bitrise-step-android-testify) that runs the screenshot tests. This is a trimmed version of the workflow Testify uses for its own samples:
 
 ```yaml
 workflows:
@@ -139,7 +138,7 @@ Read more in [How Android Testify improves Visual Regression Testing reliability
 
 ## Firebase Test Lab
 
-[Firebase Test Lab <OpenNew />](https://firebase.google.com/docs/test-lab) runs your test APK on its own devices, without the Testify Gradle tasks. Configure Testify with instrumentation arguments instead. Test Lab passes the values of `--environment-variables` to the test runner as instrumentation arguments.
+[Firebase Test Lab](https://firebase.google.com/docs/test-lab) runs your test APK on its own devices, without the Testify Gradle tasks. Configure Testify with instrumentation arguments instead. Test Lab passes the values of `--environment-variables` to the test runner as instrumentation arguments.
 
 ```shell-session
 $ gcloud firebase test android run \

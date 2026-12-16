@@ -4,8 +4,6 @@ sidebar_label: "Blank screenshots"
 description: "Find out why a screenshot is blank or missing content, and wait for the UI to settle before capture."
 ---
 
-import OpenNew from '@site/static/img/open_new.svg';
-
 # Fix blank or incomplete screenshots
 
 If a screenshot is blank, is missing part of the screen, or changes from one run to the next, the cause is almost always one of two things:
@@ -21,7 +19,7 @@ How long Testify waits depends on which rule you use.
 
 | Rule | Waits for | Supports idling resources |
 |---|---|---|
-| `ScreenshotRule` | The main thread, then [`Espresso.onIdle()` <OpenNew />](https://developer.android.com/reference/androidx/test/espresso/Espresso#onIdle()), after applying your view modifications and Espresso actions | Yes |
+| `ScreenshotRule` | The main thread, then [`Espresso.onIdle()`](https://developer.android.com/reference/androidx/test/espresso/Espresso#onIdle()), after applying your view modifications and Espresso actions | Yes |
 | `ScreenshotScenarioRule` | The main thread, via `Instrumentation.waitForIdleSync()` | **No** |
 | `ComposableScreenshotRule` | The same as `ScreenshotRule`, which it extends, plus `ComposeTestRule.waitForIdle()` | Yes |
 | `ComposableScreenshotScenarioRule` | The same as `ScreenshotScenarioRule`, which it extends, plus `ComposeTestRule.waitForIdle()` | **No** |
@@ -30,7 +28,7 @@ Every rule waits for the main thread to settle. Only the `ScreenshotRule` family
 
 ### Idling with `ScreenshotScenarioRule`
 
-`ScreenshotScenarioRule` waits for the main thread, but it has no Espresso integration: it does not call `Espresso.onIdle()` and has no `setEspressoActions`. With `ActivityScenario` your test already owns driving the activity, per [Android's guidance on driving an activity to a new state <OpenNew />](https://developer.android.com/guide/components/activities/testing#drive-activity-new-state), so Testify steps out of the way rather than waiting on a mechanism you may not be using.
+`ScreenshotScenarioRule` waits for the main thread, but it has no Espresso integration: it does not call `Espresso.onIdle()` and has no `setEspressoActions`. With `ActivityScenario` your test already owns driving the activity, per [Android's guidance on driving an activity to a new state](https://developer.android.com/guide/components/activities/testing#drive-activity-new-state), so Testify steps out of the way rather than waiting on a mechanism you may not be using.
 
 That means you do the synchronizing, inside `launchActivity { }.use { }` and before `assertSame()`. Driving Espresso directly is usually enough, because `perform()` synchronizes for you:
 
@@ -49,7 +47,7 @@ launchActivity<TestHarnessActivity>().use { scenario ->
 }
 ```
 
-See `setEspressoActions` in [ScreenshotScenarioRuleExampleTests.kt <OpenNew />](https://github.com/ndtp/android-testify/blob/main/Samples/Legacy/src/androidTest/java/dev/testify/sample/scenario/ScreenshotScenarioRuleExampleTests.kt) for the complete test. If you register an idling resource as described below, call `Espresso.onIdle()` yourself before `assertSame()`.
+See `setEspressoActions` in [ScreenshotScenarioRuleExampleTests.kt](https://github.com/ndtp/android-testify/blob/main/Samples/Legacy/src/androidTest/java/dev/testify/sample/scenario/ScreenshotScenarioRuleExampleTests.kt) for the complete test. If you register an idling resource as described below, call `Espresso.onIdle()` yourself before `assertSame()`.
 
 ## Content that loads asynchronously
 
@@ -103,15 +101,15 @@ fun before() {
 }
 ```
 
-Pair it with images the test can load without a network, such as `file:///android_asset/`. See [HomeScreenTest.kt <OpenNew />](https://github.com/ndtp/android-testify/blob/main/Samples/Flix/src/androidTest/java/dev/testify/samples/flix/ui/homescreen/HomeScreenTest.kt), which does exactly this and loads its posters from the app's assets.
+Pair it with images the test can load without a network, such as `file:///android_asset/`. See [HomeScreenTest.kt](https://github.com/ndtp/android-testify/blob/main/Samples/Flix/src/androidTest/java/dev/testify/samples/flix/ui/homescreen/HomeScreenTest.kt), which does exactly this and loads its posters from the app's assets.
 
 :::tip
-There is additional information on [Testing with Coil <OpenNew />](https://coil-kt.github.io/coil/testing/) on the coil-kt website.
+There is additional information on [Testing with Coil](https://coil-kt.github.io/coil/testing/) on the coil-kt website.
 :::
 
 ### Make the loader's thread pool visible to Espresso
 
-If you would rather keep the real threading, hand the loader an [`IdlingThreadPoolExecutor` <OpenNew />](https://developer.android.com/reference/androidx/test/espresso/idling/concurrent/IdlingThreadPoolExecutor). It registers itself with Espresso, so any work queued on it counts towards idleness and no per-request bookkeeping is needed:
+If you would rather keep the real threading, hand the loader an [`IdlingThreadPoolExecutor`](https://developer.android.com/reference/androidx/test/espresso/idling/concurrent/IdlingThreadPoolExecutor). It registers itself with Espresso, so any work queued on it counts towards idleness and no per-request bookkeeping is needed:
 
 ```kotlin
 private fun synchronousDispatcher(): CoroutineDispatcher =
@@ -131,14 +129,14 @@ fun setSynchronousImageLoader() {
 }
 ```
 
-This needs `androidx.test.espresso.idling:idling-concurrent`. The full helper is [TestImageLoader.kt <OpenNew />](https://github.com/ndtp/android-testify/blob/main/Samples/Flix/FlixLibrary/src/androidTest/java/dev/testify/samples/flix/test/TestImageLoader.kt).
+This needs `androidx.test.espresso.idling:idling-concurrent`. The full helper is [TestImageLoader.kt](https://github.com/ndtp/android-testify/blob/main/Samples/Flix/FlixLibrary/src/androidTest/java/dev/testify/samples/flix/test/TestImageLoader.kt).
 
 Picasso takes a custom `ExecutorService` the same way, through `Picasso.Builder.executor`. Glide does not: `GlideBuilder.setSourceExecutor` wants a `GlideExecutor`, which is built through its own factory methods rather than wrapped around an executor you supply.
 
 Where you cannot hand the loader an executor, using the pattern above, add a `CountingIdlingResource` to each request in the library's own listener instead:
-- [Glide's `RequestListener` <OpenNew />](https://bumptech.github.io/glide/javadocs/431/com/bumptech/glide/request/RequestListener.html)
-- [Coil's `ImageRequest.Listener` <OpenNew />](https://coil-kt.github.io/coil/api/coil-core/coil3/-event-listener/index.html)
-- [Picasso's `Callback` <OpenNew />](https://square.github.io/picasso/2.x/picasso/com/squareup/picasso/Callback.html)
+- [Glide's `RequestListener`](https://bumptech.github.io/glide/javadocs/431/com/bumptech/glide/request/RequestListener.html)
+- [Coil's `ImageRequest.Listener`](https://coil-kt.github.io/coil/api/coil-core/coil3/-event-listener/index.html)
+- [Picasso's `Callback`](https://square.github.io/picasso/2.x/picasso/com/squareup/picasso/Callback.html)
 
 ## Animations
 

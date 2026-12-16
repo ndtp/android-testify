@@ -1,20 +1,16 @@
 ---
 description: "Run Testify screenshot tests on emulators that the Android Gradle Plugin creates and manages."
 ---
-import OpenNew from '@site/static/img/open_new.svg';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Use Gradle Managed Devices
 
-Starting from API levels
-27 [Android Gradle Plugin allows you to configure virtual test devices in your project's Gradle files <OpenNew />](https://developer.android.com/studio/test/gradle-managed-devices).
-This feature improves testing experience by delegating the task of starting, shutting down and
-managing emulator to the Gradle.
+Run your screenshot tests on a [Gradle Managed Device](https://developer.android.com/studio/test/gradle-managed-devices): an emulator that the Android Gradle Plugin creates, starts and shuts down for you. Your local and CI runs then use the same device, without managing emulators yourself.
 
-When using a Gradle Managed Device, you must use the [Test storage service <OpenNew />](https://developer.android.com/reference/androidx/test/services/storage/TestStorage) to save screenshots. Using this service, the Android Gradle Plugin will be able to save test output to your local `build` folder.
+A Gradle Managed Device can't use `screenshotPull`, so Testify saves screenshots through the [Test Storage service](https://developer.android.com/reference/androidx/test/services/storage/TestStorage), and the Android Gradle Plugin copies them into your module's `build` folder.
 
-### Adding Gradle managed device configuration to build file
+## Define a managed device
 
 To create a Gradle Managed Device, add its definition to your app module's build file:
 
@@ -61,7 +57,7 @@ android {
 
 AGP 9 removed the older `devices { }` container. Use `localDevices`, which AGP 8 also supports.
 
-In order to receive screenshots after test execution enable `TestStorageService`:
+To get screenshots back after the tests run, turn on the Test Storage service:
 
 <Tabs groupId="gradle-dsl">
 <TabItem value="kotlin" label="Kotlin DSL">
@@ -98,7 +94,7 @@ dependencies {
 
 With that changes applied, several new Gradle tasks will be added to your project. For a device named _**myDevice**_, then Gradle tasks `myDeviceCheck` and `myDeviceDebugAndroidTest` tasks will be added to your project.
 
-### Configuring the Testify library
+## Configure Testify
 
 You also need to instruct Testify to use Test Storage to store screenshots and diffs. This is done using Testify plugin configuration by setting the `useTestStorage` Gradle property to `true` :
 
@@ -123,13 +119,13 @@ testify {
 </TabItem>
 </Tabs>
 
-### Running screenshot tests
+## Run screenshot tests
 
 To perform screenshot test verification, run any of the new Gradle tasks, for example `./gradlew app:myDeviceDebugAndroidTest`.
 
 Because we need to run specific Gradle tasks to execute our tests using the Gradle Managed Device, we cannot use `screenshotPull` task. When execution is completed, navigate to the module's `build/outputs/managed_device_android_test_additional_output/myDevice` folder to find the recorded screenshots or diffs.
 
-### Updating baselines
+## Update baselines
 
 Because we need to run specific Gradle tasks to execute our tests using the Gradle Managed Device, we cannot use `screenshotRecord` task. 
 
@@ -208,8 +204,8 @@ As we cannot use `screenshotPull` task, when test execution is completed, the _T
 
 :::
 
-### Sample
+## Sample
 
-Please check provided [sample <OpenNew />](https://github.com/ndtp/android-testify/tree/main/Samples/Gmd).
+Please check provided [sample](https://github.com/ndtp/android-testify/tree/main/Samples/Gmd).
 
 ---

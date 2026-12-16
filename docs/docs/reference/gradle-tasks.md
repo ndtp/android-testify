@@ -4,7 +4,7 @@ description: "Every task the Testify Gradle plugin adds, what it does and how to
 ---
 # Gradle tasks reference
 
-The Testify Android Gradle Plugin offers a suite of tasks to conveniently integrate Testify into the normal Android development workflow. It integrates seamlessly with existing test suites, providing tools for running, recording, and managing screenshot tests. The plugin enhances testing efficiency by simplifying device and emulator configurations and supports Android Studio integration for a streamlined workflow. For more details and specific instructions, please refer to the [Recipe Book](/docs/category/guides).
+This page lists every task the Testify Gradle Plugin adds to your app module, with real output from Testify 6.0.0. Use these tasks to run, record and manage screenshot tests, and to prepare the device they run on. For step-by-step tasks, see the [Guides](/docs/category/guides).
 
 ## Configuration
 
@@ -114,7 +114,7 @@ Remove any existing screenshot test images from the device
 ### reportPull
 
 Pull the report file from the device and wait for it to be committed to disk.
-You can customize the destination path and file name for the report file by providing the `reportFileName` or `reportPath` parameters to the gradle command.
+You can customize the destination path and file name for the report file by providing the `reportFileName` or `reportPath` parameters to the Gradle command.
 
 - `reportFileName` :  Override the default file name used locally when copying the file.
 - `reportPath` : Override the default path to copy the report file to.

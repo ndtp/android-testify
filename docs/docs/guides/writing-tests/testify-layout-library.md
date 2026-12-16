@@ -4,12 +4,11 @@ description: "Refer to layout resources by name with @TestifyLayout when testing
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import OpenNew from '@site/static/img/open_new.svg';
 
 # Use @TestifyLayout in library projects
 
 The `TestifyLayout` annotation allows you to specify a layout resource to be automatically loaded into the host Activity for testing.
-Unfortunately [`R` <OpenNew/>](https://developer.android.com/reference/android/R) fields are not constants in Android library projects and R.layout resource IDs cannot be used as annotations parameters.
+Unfortunately [`R`](https://developer.android.com/reference/android/R) fields are not constants in Android library projects and R.layout resource IDs cannot be used as annotations parameters.
 Instead, you can specify a fully qualified resource name of the form "package:type/entry" as the `layoutResName` argument on `TestifyLayout`.
 
 :::caution

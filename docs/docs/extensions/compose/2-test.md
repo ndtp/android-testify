@@ -15,7 +15,7 @@ If necessary, you can access the root view with the identifier `dev.testify.comp
 
 ## ComposableScreenshotScenarioRule
 
-As [ActivityTestRule is deprecated](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule), the Android SDK now recommends the usage of [`ActivityScenario`](https://developer.android.com/reference/androidx/test/core/app/ActivityScenario) as the modern alternative. Testify provides `ComposableScreenshotScenarioRule` which works in conjunction with `ActivityScenario` to easily add screenshot tests to scenario-based UI tests.
+As [ActivityTestRule is deprecated](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule), the Android SDK now recommends the usage of [`ActivityScenario`](https://developer.android.com/reference/androidx/test/core/app/ActivityScenario) as the modern alternative. Testify provides `ComposableScreenshotScenarioRule` which works with `ActivityScenario` to add screenshot tests to scenario-based UI tests.
 
 `ComposableScreenshotScenarioRule` is more flexible than the older `ComposableScreenshotRule` as it no longer requires you to couple the rule's instantiation with a specific Activity subclass. This allows the flexibility of testing multiple different activities in the same test class.
 

@@ -13,7 +13,7 @@ Hardware-accelerated rendering can make the same UI produce slightly different p
 
 `exactness` is a number from `0.0` to `1.0`. When it's set above `0.0`, Testify measures the difference between each pair of pixels with the CIEDE2000 [Delta E](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) formula. Delta E is a measure of color difference designed to match human perception, where `0` means identical and black against white measures about `100`. A pixel matches when:
 
-```
+```text
 Delta E ≤ 100 × (1 − exactness)
 ```
 

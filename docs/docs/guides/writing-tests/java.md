@@ -25,7 +25,7 @@ public class MainActivityScreenshotTest {
 }
 ```
 
-The function `Configurable.makeConfigurable()` is provided as a convenience to more easily configure Testify from Java.
+`Configurable.makeConfigurable()` makes Testify easier to configure from Java.
 
 ```java
 import org.junit.Rule;

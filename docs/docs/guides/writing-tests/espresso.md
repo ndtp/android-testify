@@ -3,14 +3,13 @@ description: "Run Espresso UI actions on the Activity under test before Testify 
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import OpenNew from '@site/static/img/open_new.svg';
 
 # Use Espresso with Testify
 
 `ScreenshotRule.setEspressoActions` accepts a lambda of type `EspressoActions` in which you may define any number of Espresso actions. These actions are executed after the activity is fully inflated and any view modifications have been applied.
 Testify will synchronize with the Espresso event loop and ensure that all Espresso actions are complete before capturing a screenshot.
 
-Please [check here <OpenNew/>](https://developer.android.com/training/testing/espresso) for more information about Espresso testing.
+Please [check here](https://developer.android.com/training/testing/espresso) for more information about Espresso testing.
 
 If you are using `ScreenshotScenarioRule`, you can use Espresso actions on the Activity provided by the `ActivityScenario` that you provide to `ScreenshotScenarioRule.withScenario`. Testify will synchronize with the Espresso event loop and ensure that all Espresso actions are complete before capturing a screenshot.
 

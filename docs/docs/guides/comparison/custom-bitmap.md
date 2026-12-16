@@ -3,7 +3,6 @@ description: "Change the captured bitmap before it is compared, for example to a
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import OpenNew from '@site/static/img/open_new.svg';
 
 # Customize the captured bitmap
 
@@ -11,7 +10,7 @@ In some instances, it may be useful to modify or customize the captured Bitmap. 
 
 You can leverage the `TestifyConfiguration.captureMethod` configuration function property for this purpose.
 
-To configure a custom capture method, provide a function that conforms to the `CaptureMethod` signature. A `CaptureMethod` returns a [`Bitmap` <OpenNew/>](https://developer.android.com/reference/android/graphics/Bitmap) from the provided [`Activity`<OpenNew/>](https://developer.android.com/reference/android/app/Activity) and [`View`<OpenNew/>](https://developer.android.com/reference/android/view/View).
+To configure a custom capture method, provide a function that conforms to the `CaptureMethod` signature. A `CaptureMethod` returns a [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap) from the provided [`Activity`](https://developer.android.com/reference/android/app/Activity) and [`View`](https://developer.android.com/reference/android/view/View).
 
 ```kotlin
 typealias CaptureMethod = (activity: Activity, targetView: View?) -> Bitmap?
@@ -25,7 +24,7 @@ Testify provides [3 built-in capture methods](capture-method.md) as well as a [F
 
 Within the body of the `CaptureMethod`, you can use any mechanism you'd like to create or modify the `Bitmap`. The only requirement is that you return a valid `Bitmap`. Testify provides a variety of useful helper functions, classes and extension methods that you can use to build your own capture method.
 
-### Available *ScreenshotUtility* helper functions
+## ScreenshotUtility helper functions
 
 - **createBitmapFromActivity**: Capture a `Bitmap` from the given `Activity` and save it to the screenshots directory.
 - **deleteBitmap**: Delete the `File` specified by `Destination`.
@@ -34,11 +33,11 @@ Within the body of the `CaptureMethod`, you can use any mechanism you'd like to 
 - **preferredBitmapOptions**: The default, preferred `BitmapFactory.Options` to use when decoding a `Bitmap`.
 - **saveBitmapToDestination**: Write the given `Bitmap` to the `Destination` file.
 
-### Wordmark example
+## Example: capture a wordmark
 
-In this example, we add the wordmark _Testify_ and the test name to the bottom of the captured image. We use the ScreenshotUtility function `createBitmapFromDrawingCache()` to capture a `Bitmap` from the provided activity. The, we wrap the `Bitmap` in a [`Canvas`<OpenNew/>](https://developer.android.com/reference/android/graphics/Canvas) and use the canvas' `drawText` method to render text on the bitmap.
+In this example, we add the wordmark _Testify_ and the test name to the bottom of the captured image. We use the ScreenshotUtility function `createBitmapFromDrawingCache()` to capture a `Bitmap` from the provided activity. Then we wrap the `Bitmap` in a [`Canvas`](https://developer.android.com/reference/android/graphics/Canvas) and use the canvas' `drawText` method to render text on the bitmap.
 
-| <img width="200" src="https://github.com/ndtp/android-testify/blob/main/Samples/Legacy/src/androidTest/assets/screenshots/37-1080x2220@440dp-en_US/ScreenshotRuleExampleTests_captureMethodExample.png?raw=true"/> |
+| <img width="200" alt="The captured screenshot: the sample app's empty screen, with the text &lt;&lt;Testify captureMethodExample&gt;&gt; drawn near the bottom." src="https://github.com/ndtp/android-testify/blob/main/Samples/Legacy/src/androidTest/assets/screenshots/37-1080x2220@440dp-en_US/ScreenshotRuleExampleTests_captureMethodExample.png?raw=true"/> |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 <Tabs groupId="rule">

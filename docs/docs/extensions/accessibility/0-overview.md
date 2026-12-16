@@ -12,9 +12,9 @@ Enabling `assertAccessibility` on `ScreenshotRule` will run the latest set of ch
 
 For more information about accessibility, see the [Accessibility guides](https://developer.android.com/guide/topics/ui/accessibility).
 For more information about _Mobile Accessibility_, see: http://www.w3.org/WAI/mobile/
-For more information about _Accessibility Checking_, please see https://developer.android.com/training/testing/espresso/accessibility-checking
+For more about accessibility checking, see [Accessibility checking](https://developer.android.com/training/testing/espresso/accessibility-checking) in the Android documentation.
 
-:::info
+:::note
 
 Testify Accessibility is based on [Accessibility Test Framework for Android](https://github.com/google/Accessibility-Test-Framework-for-Android) which currently does not support Compose-based UI.
 

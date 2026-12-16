@@ -12,7 +12,7 @@ Testify compares each screenshot test against a PNG _baseline_ image checked in 
 
 Baselines are stored in your `androidTest` assets directory, grouped into one folder per device configuration:
 
-```
+```text
 src/androidTest/assets/
 └── screenshots/
     ├── 37-1080x2220@440dp-en_US/

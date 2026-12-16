@@ -53,7 +53,7 @@ For newer releases, see the [changelog](changelog.md).
 
 ## 1.0.0-rc1
 
-#### Changes
+### Changes
 
 - Replace Travis CI with GitHub Actions. https://github.com/Shopify/android-testify/actions
 

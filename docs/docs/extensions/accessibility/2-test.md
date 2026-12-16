@@ -7,7 +7,7 @@ This library collects various accessibility-related checks on View objects as we
 
 You can use the `assertAccessibility()` method in conjunction with `assertSame()` to simultaneously run accessibilty checks on your screens.
 
-### Example
+## Example
 
 ```kotlin
 class MainActivityAccessibilityTest {

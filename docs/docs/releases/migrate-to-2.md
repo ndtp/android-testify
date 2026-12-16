@@ -16,7 +16,7 @@ Before you migrate, bring your app up to date. We recommend updating your projec
 **We recommend working in a separate branch when migrating. Also try to avoid refactoring your code while performing the migration.**
 :::
 
-#### Recommended migration strategy
+### Recommended migration strategy
 
 1. Create a new working git branch for your project.
     
@@ -30,7 +30,7 @@ Once these steps are complete, you can commit your changes to your working branc
 
 ## Mappings
 
-## Artifact Mappings 
+## Artifact mappings
 
 The following table lists the current mappings from old Shopify library artifacts to `dev.testify`.
 
@@ -40,7 +40,7 @@ The following table lists the current mappings from old Shopify library artifact
 | com.shopify.testify:testify | dev.testify:testify |
 | com.shopify.testify:testify-compose | dev.testify:testify-compose |
 
-## Class Mappings
+## Class mappings
 
 The following table lists the current mappings from the old Shopify library packages to the new `dev.testify` packages.
 
@@ -82,7 +82,7 @@ The following table lists the current mappings from the old Shopify library pack
 
 ---
 
-## Annotation Mappings
+## Annotation mappings
 
 The following table lists the current mappings from the old Shopify library packages to the new `dev.testify` packages.
 
@@ -94,7 +94,7 @@ The following table lists the current mappings from the old Shopify library pack
 
 ---
 
-## Enum Mappings
+## Enum mappings
 
 The following table lists the current mappings from the old Shopify library packages to the new `dev.testify` packages.
 
@@ -128,7 +128,7 @@ The following table lists the current mappings from the old Shopify library pack
 
 ---
 
-## Function Mappings
+## Function mappings
 
 The following table lists the current mappings from the old Shopify library packages to the new `dev.testify` packages.
 

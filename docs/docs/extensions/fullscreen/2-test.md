@@ -16,7 +16,7 @@ The Fullscreen Capture Method will capture system UI, which can include changes 
 It is frequently desirable to exclude these elements from the comparison. Testify can ignore differences in those elements through the use of the `excludeStatusBar()`, `excludeNavigationBar()`, or `excludeSystemUi()` methods. These are `TestifyConfiguration` extensions, so call them inside `configure { }` rather than chaining them on the rule.
 :::
 
-### Example
+## Example
 
 <Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">

@@ -24,7 +24,7 @@ The inferred package IDs don't include a product flavor's `applicationId` or `ap
 
 When the install tasks or `testPackageId` don't match the variant you're testing, the tests fail to start. The message comes from Android rather than Testify, and you'll see an error like this:
 
-```
+```text
 INSTRUMENTATION_STATUS: Error=Unable to find instrumentation info for: ComponentInfo{com.example.app.test/androidx.test.runner.AndroidJUnitRunner}
 ```
 

@@ -105,3 +105,22 @@ html[data-theme='dark'] {
   border: 1px solid var(--ifm-color-emphasis-200);
   padding: 0.1rem 0.3rem;
 }
+
+/* External links in docs and blog prose all carry the same arrow icon, set here
+   rather than per link. Links that wrap an image, such as badges, don't. */
+.markdown a[href^='http']:not(:has(img))::after {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.2em;
+  vertical-align: 0.05em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Long identifiers in table cells wrap, so tables fit on a phone instead of scrolling. */
+.markdown table code {
+  overflow-wrap: anywhere;
+}

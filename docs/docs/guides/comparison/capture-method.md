@@ -3,7 +3,6 @@ description: "Choose how Testify captures the screen: the drawing cache, Canvas,
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import OpenNew from '@site/static/img/open_new.svg';
 
 # Choose a capture method
 
@@ -11,9 +10,9 @@ Testify provides three built-in bitmap capture methods. Each method will capture
 
 The three standard capture methods available are:
 
-1. **DrawingCache**: Pulls the view's drawing cache bitmap using the deprecated [View.getDrawingCache <OpenNew/>](https://developer.android.com/reference/android/view/View#getDrawingCache()) (deprecated in API level 28). 
-2. **Canvas**: Render the view (and all of its children) to a given Canvas, using [View.draw <OpenNew/>](https://developer.android.com/reference/android/view/View#draw(android.graphics.Canvas))
-3. **PixelCopy**: Use Android's recommended [PixelCopy <OpenNew/>](https://developer.android.com/reference/android/view/PixelCopy) API to capture the full screen, including elevation.
+1. **DrawingCache**: Pulls the view's drawing cache bitmap using the deprecated [View.getDrawingCache](https://developer.android.com/reference/android/view/View#getDrawingCache()) (deprecated in API level 28). 
+2. **Canvas**: Render the view (and all of its children) to a given Canvas, using [View.draw](https://developer.android.com/reference/android/view/View#draw(android.graphics.Canvas))
+3. **PixelCopy**: Use Android's recommended [PixelCopy](https://developer.android.com/reference/android/view/PixelCopy) API to capture the full screen, including elevation.
 
 :::caution
 
@@ -28,7 +27,7 @@ In addition, capture methods are extensible.
 
 ## Code Configuration
 
-To configure a custom capture method, provide a function that conforms to the `CaptureMethod` signature. A `CaptureMethod` returns a [`Bitmap` <OpenNew/>](https://developer.android.com/reference/android/graphics/Bitmap) from the provided [`Activity`<OpenNew/>](https://developer.android.com/reference/android/app/Activity) and [`View`<OpenNew/>](https://developer.android.com/reference/android/view/View).
+To configure a custom capture method, provide a function that conforms to the `CaptureMethod` signature. A `CaptureMethod` returns a [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap) from the provided [`Activity`](https://developer.android.com/reference/android/app/Activity) and [`View`](https://developer.android.com/reference/android/view/View).
 
 ```kotlin
 typealias CaptureMethod = (activity: Activity, targetView: View?) -> Bitmap?

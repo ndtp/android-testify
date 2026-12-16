@@ -17,7 +17,7 @@ To specify your own `ComposeRule` instance, pass the instance to the `composeTes
 You have access to the `ComposeRule` instance through the `setComposeActions()` method. The `ComposeRule` is provided as the first argument, `composeTestRule`.
 
 
-### Example
+## Example
 
 <Tabs groupId="rule">
 <TabItem value="scenario" label="ComposableScreenshotScenarioRule">
