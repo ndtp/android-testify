@@ -4,7 +4,7 @@ The Testify Android Gradle Plugin offers a suite of tasks to conveniently integr
 
 ## Configuration
 
-Applying the Testify Gradle Plugin to your projects automatically configures and includes the Testify Screenshot Library as an `androidTest` dependency on your project. The Testify Library and the Gradle Plugin are both configurable via the `testify {}` closure in your `build.gradle` file.
+Applying the Testify Gradle Plugin to your projects automatically configures and includes the Testify Screenshot Library as an `androidTest` dependency on your project, or as an `implementation` dependency in a [test-only module](https://ndtp.github.io/android-testify/docs/recipes/library-projects#test-only-modules). The Testify Library and the Gradle Plugin are both configurable via the `testify {}` closure in your `build.gradle` file.
 
 ### Apply the Plugin
 
@@ -38,10 +38,10 @@ dependencies {
 
 Testify supports the following configuration options:
 
-- **autoImplementLibrary** - Automatically add the `dev.testify:testify` dependency to your `androidTest` configuration. Defaults to `true`.
-- **baselineSourceDir** - The directory on the client host machine that contain the original baseline images under version control. This value defaults to the `src/androidTest/assets` directory.
-- **installAndroidTestTask** - The Gradle task used to install the Android Test APK. In most cases, this value is automatically inferred from the project configuration and is typically `installDebugAndroidTest`.
-- **installTask** - The Gradle task used to install the Application Under Test APK. In most cases, this value is automatically inferred from the project configuration and is typically `installDebug`.
+- **autoImplementLibrary** - Automatically add the `dev.testify:testify` dependency to your `androidTest` configuration, or to `implementation` in a test-only module. Defaults to `true`.
+- **baselineSourceDir** - The directory on the client host machine that contain the original baseline images under version control. This value defaults to the `src/androidTest/assets` directory, or `src/main/assets` in a test-only module.
+- **installAndroidTestTask** - The Gradle task used to install the Android Test APK. In most cases, this value is automatically inferred from the project configuration and is typically `installDebugAndroidTest`. A test-only module has no such task.
+- **installTask** - The Gradle task used to install the Application Under Test APK. In most cases, this value is automatically inferred from the project configuration and is typically `installDebug`. In a test-only module, this installs the module's own test APK, and Testify also installs the app under test with the `targetProjectPath` project's install task.
 - **isRecordMode** - Indicates that screenshotTest/screenshotRecord should never fail and always record new baseline images. Default is `false`.
 - **moduleName** - The name of the module under test. This value is inferred automatically and should not normally be modified by the user.
 - **pullWaitTime** - The length of time to sleep in milliseconds after pulling files from the device. Used to allow time for the local file system to complete write operations. Defaults to 0.

@@ -60,8 +60,8 @@ Settings in the `testify { }` block apply to every test in the module.
 |---|---|---|
 | `applicationPackageId` | Inferred from `applicationId`, or from the `targetProjectPath` application in a [test-only module](recipes/21-library-projects.md#test-only-modules) | The application ID of the APK under test. |
 | `testPackageId` | Inferred, `applicationPackageId` + `.test`, or the namespace in a test-only module | The application ID of the test APK. |
-| `installTask` | Inferred, usually `installDebug` | The task name that installs the APK under test. |
-| `installAndroidTestTask` | Inferred, usually `installDebugAndroidTest` | The task name that installs the test APK. |
+| `installTask` | Inferred, usually `installDebug` | The task name that installs the APK under test. In a test-only module, this installs the module's own test APK, and Testify also installs the app under test with the `targetProjectPath` project's install task. |
+| `installAndroidTestTask` | Inferred, usually `installDebugAndroidTest`. None in a test-only module | The task name that installs the test APK. |
 | `testRunner` | Your `testInstrumentationRunner` | The instrumentation runner class. |
 | `moduleName` | The module's Gradle path, such as `feature:login` | The module name used in suggested commands. |
 | `baselineSourceDir` | Your `androidTest` assets directory, or your `main` assets directory in a test-only module | Where baselines are stored in your project. |

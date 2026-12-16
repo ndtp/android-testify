@@ -62,7 +62,7 @@ Testify works with a test-only module without a `testify` block. The plugin find
 ### Set up the module
 
 1. Create a module for your screenshot tests, for example `screenshots`, and include it in `settings.gradle`.
-2. In the module's build file, apply `com.android.test` and `dev.testify`. Set a `namespace`, point `targetProjectPath` at your app module, and set a test runner:
+2. In the module's build file, apply `com.android.test` and `dev.testify`. Set a `namespace` and a `compileSdk`, point `targetProjectPath` at your app module, and set a test runner:
 
     <Tabs>
     <TabItem value="groovy" label="build.gradle">
@@ -75,6 +75,7 @@ Testify works with a test-only module without a `testify` block. The plugin find
 
     android {
         namespace 'com.example.screenshots'
+        compileSdk 36
         targetProjectPath ':app'
 
         defaultConfig {
@@ -99,6 +100,7 @@ Testify works with a test-only module without a `testify` block. The plugin find
 
     android {
         namespace = "com.example.screenshots"
+        compileSdk = 36
         targetProjectPath = ":app"
 
         defaultConfig {
