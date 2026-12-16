@@ -28,8 +28,10 @@ package dev.testify
 import dev.testify.TestifyPlugin.Companion.EVALUATED_SETTINGS
 import dev.testify.internal.Style.Description
 import dev.testify.internal.android
+import dev.testify.internal.isTestModule
 import dev.testify.internal.isVerbose
 import dev.testify.internal.println
+import dev.testify.internal.targetProject
 import dev.testify.tasks.internal.TaskNameProvider
 import dev.testify.tasks.internal.TestifyDefaultTask
 import dev.testify.tasks.main.ScreenshotClearTask
@@ -68,6 +70,12 @@ class TestifyPlugin : Plugin<Project> {
 
     private object AfterEvaluate : Action<Project> {
         override fun execute(project: Project) {
+            // A test module's package ids and install task are read from the application it tests,
+            // so that project must be configured first. Gradle configures projects in path order,
+            // so a test module whose path sorts before its target's would otherwise see a project
+            // with no `android` block yet, and fail to infer `applicationPackageId`.
+            project.targetProject?.let { project.evaluationDependsOn(it.path) }
+
             val settings = TestifySettings.create(project)
             settings.validate()
             project.extensions.add(EVALUATED_SETTINGS, settings)
@@ -78,8 +86,14 @@ class TestifyPlugin : Plugin<Project> {
             if (settings.autoImplementLibrary) {
                 val version = javaClass.getPackage().implementationVersion.orEmpty()
                 val dependency = "dev.testify:testify:$version"
-                if (project.isVerbose) println(Description, "Adding androidTestImplementation($dependency)")
-                project.dependencies.add("androidTestImplementation", dependency)
+
+                if (project.isTestModule) {
+                    if (project.isVerbose) println(Description, "Adding implementation($dependency)")
+                    project.dependencies.add("implementation", dependency)
+                } else {
+                    if (project.isVerbose) println(Description, "Adding androidTestImplementation($dependency)")
+                    project.dependencies.add("androidTestImplementation", dependency)
+                }
             }
         }
 

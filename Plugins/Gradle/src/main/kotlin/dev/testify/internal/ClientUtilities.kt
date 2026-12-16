@@ -88,8 +88,28 @@ sealed class StreamData {
 internal val Project.destinationImageDirectory: String
     get() = "${project.testifySettings.baselineSourceDir}${File.separatorChar}"
 
-fun runProcess(command: String, streamData: StreamData = BufferedStream()): String {
-    val process = Runtime.getRuntime().exec(command)
+private val WHITESPACE = Regex("\\s+")
+
+/**
+ * Run [command] and return what it wrote.
+ *
+ * @param redirectErrorStream merge the process's standard error into the returned output. `adb`
+ *   writes most of what it has to say to standard output, but `am instrument` reports a failure to
+ *   start the tests at all — an uninstalled target package, for instance — on standard error. A
+ *   caller that inspects the output for failures has to see it, or it reports success having run
+ *   nothing.
+ */
+fun runProcess(
+    command: String,
+    streamData: StreamData = BufferedStream(),
+    redirectErrorStream: Boolean = false
+): String {
+    // Split on runs of whitespace, as `Runtime.exec(String)` did, so that a doubled space does not
+    // pass an empty argument to adb.
+    val arguments = command.split(WHITESPACE).filter { it.isNotEmpty() }
+    val process = ProcessBuilder(arguments)
+        .redirectErrorStream(redirectErrorStream)
+        .start()
     val result = streamData.handleInputStream(process.inputStream)
     process.waitFor()
     return result

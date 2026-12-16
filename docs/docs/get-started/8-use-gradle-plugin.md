@@ -4,7 +4,7 @@ The Testify Android Gradle Plugin offers a suite of tasks to conveniently integr
 
 ## Configuration
 
-Applying the Testify Gradle Plugin to your projects automatically configures and includes the Testify Screenshot Library as an `androidTest` dependency on your project. The Testify Library and the Gradle Plugin are both configurable via the `testify {}` closure in your `build.gradle` file.
+Applying the Testify Gradle Plugin to your projects automatically configures and includes the Testify Screenshot Library as an `androidTest` dependency on your project, or as an `implementation` dependency in a [test-only module](../recipes/21-library-projects.md#test-only-modules). The Testify Library and the Gradle Plugin are both configurable via the `testify {}` closure in your `build.gradle` file.
 
 ### Gradle extension
 
@@ -13,19 +13,19 @@ Testify supports the following configuration options:
 <dl>
   <dt><b><code>autoImplementLibrary</code></b></dt>
   <dd>
-    Automatically add the <code>dev.testify:testify</code> dependency to your <code>androidTest</code> configuration. Defaults to <code>true</code>
+    Automatically add the <code>dev.testify:testify</code> dependency to your <code>androidTest</code> configuration, or to <code>implementation</code> in a test-only module. Defaults to <code>true</code>
   </dd>
 <dt><b><code>baselineSourceDir</code></b></dt>
 
-<dd>The directory on the client host machine that contain the original baseline images under version control. This value defaults to the <code>src/androidTest/assets</code> directory.</dd>
+<dd>The directory on the client host machine that contain the original baseline images under version control. This value defaults to the <code>src/androidTest/assets</code> directory, or <code>src/main/assets</code> in a test-only module.</dd>
 
 <dt><b><code>installAndroidTestTask</code></b></dt>
 
-<dd>The Gradle task used to install the Android Test APK. In most cases, this value is automatically inferred from the project configuration and is typically <code>installDebugAndroidTest</code>.</dd>
+<dd>The Gradle task used to install the Android Test APK. In most cases, this value is automatically inferred from the project configuration and is typically <code>installDebugAndroidTest</code>. A test-only module has no such task.</dd>
 
 <dt><b><code>installTask</code></b></dt>
 
-<dd>The Gradle task used to install the Application Under Test APK. In most cases, this value is automatically inferred from the project configuration and is typically <code>installDebug</code>.</dd>
+<dd>The Gradle task used to install the Application Under Test APK. In most cases, this value is automatically inferred from the project configuration and is typically <code>installDebug</code>. In a test-only module, this installs the module's own test APK, and Testify also installs the app under test with the <code>targetProjectPath</code> project's install task.</dd>
 
 <dt><b><code>isRecordMode</code></b></dt>
 

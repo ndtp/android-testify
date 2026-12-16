@@ -1,4 +1,6 @@
 import OpenNew from '@site/static/img/open_new.svg';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Configuring Testify for Android Library Projects
 
@@ -50,3 +52,92 @@ Please see the [Flix Library sample](https://github.com/ndtp/android-testify/tre
 - [Instrumentation tests <OpenNew/>](https://source.android.com/docs/core/tests/development/instrumentation)
 
 ---
+
+## Test-only modules
+
+You can keep screenshot tests in a separate [test-only module <OpenNew />](https://developer.android.com/studio/test/advanced-test-setup#use-separate-test-modules-for-instrumented-tests) instead of in your app module's `androidTest` source set. A test-only module uses the `com.android.test` plugin and runs its tests against the app module that you name in `targetProjectPath`.
+
+Testify works with a test-only module without a `testify` block. The plugin finds the app under test, installs it along with the test APK, and runs the tests against it.
+
+### Set up the module
+
+1. Create a module for your screenshot tests, for example `screenshots`, and include it in `settings.gradle`.
+2. In the module's build file, apply `com.android.test` and `dev.testify`. Set a `namespace` and a `compileSdk`, point `targetProjectPath` at your app module, and set a test runner:
+
+    <Tabs>
+    <TabItem value="groovy" label="build.gradle">
+
+    ```groovy
+    plugins {
+        id 'com.android.test'
+        id 'dev.testify'
+    }
+
+    android {
+        namespace 'com.example.screenshots'
+        compileSdk 36
+        targetProjectPath ':app'
+
+        defaultConfig {
+            testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        }
+    }
+
+    dependencies {
+        implementation 'androidx.test:rules:1.7.0'
+        implementation 'androidx.test:core-ktx:1.7.0'
+    }
+    ```
+
+    </TabItem>
+    <TabItem value="kotlin" label="build.gradle.kts">
+
+    ```kotlin
+    plugins {
+        id("com.android.test")
+        id("dev.testify")
+    }
+
+    android {
+        namespace = "com.example.screenshots"
+        compileSdk = 36
+        targetProjectPath = ":app"
+
+        defaultConfig {
+            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+    }
+
+    dependencies {
+        implementation("androidx.test:rules:1.7.0")
+        implementation("androidx.test:core-ktx:1.7.0")
+    }
+    ```
+
+    </TabItem>
+    </Tabs>
+
+    Add test dependencies with `implementation`, not `androidTestImplementation`. Testify adds the `dev.testify:testify` library for you.
+
+3. Add your screenshot tests to `src/main/java` or `src/main/kotlin`. A test-only module has no `androidTest` source set; its main sources are its tests.
+
+:::caution Use a unique namespace
+
+Don't use your app's application ID followed by `.test` as the namespace. Android already uses that ID for your app module's own test APK, and the two APKs replace each other when they're installed.
+
+:::
+
+### Record and verify baselines
+
+Run the Testify tasks on the test-only module, not on your app module:
+
+```bash
+./gradlew :screenshots:screenshotRecord
+./gradlew :screenshots:screenshotTest
+```
+
+Testify saves baselines to `src/main/assets` in the test-only module. Commit them with your tests.
+
+### Sample
+
+See the [FlixTest sample <OpenNew />](https://github.com/ndtp/android-testify/tree/main/Samples/Flix/FlixTest) for a working test-only module.

@@ -60,9 +60,16 @@ open class ScreenshotRecordTask : TestifyDefaultTask() {
             // `screenshotRecord` placeholder - and that runs last. Guard the tasks that do the work.
             guardAgainstMisconfiguredInstallTask(project, screenshotClearTask, recordInternalTask)
 
-            getInstallDebugAndroidTestTask(project)?.let { installDebugAndroidTestTask ->
-                screenshotClearTask.mustRunAfter(installDebugAndroidTestTask)
-                screenshotPullTask.mustRunAfter(installDebugAndroidTestTask)
+            // Clearing, recording and pulling all act on the installed packages, so every install
+            // comes first. `screenshotRecord` depends on all of these tasks, and Gradle does not
+            // order a task's dependencies among themselves unless told to.
+            listOfNotNull(
+                getInstallDebugAndroidTestTask(project),
+                getInstallDebugTask(project),
+                getTargetProjectInstallTask(project)
+            ).forEach { installTask ->
+                screenshotClearTask.mustRunAfter(installTask)
+                screenshotPullTask.mustRunAfter(installTask)
             }
         }
 
