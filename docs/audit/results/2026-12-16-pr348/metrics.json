@@ -1,0 +1,2657 @@
+{
+  "rubricVersion": 1,
+  "measuredAt": "2026-12-16T19:53:04.389Z",
+  "base": "http://127.0.0.1:3217/android-testify",
+  "git": {
+    "commit": "a01fbdb3",
+    "branch": "348-docs-getting-started",
+    "dirty": true
+  },
+  "source": {
+    "pages": 55,
+    "withDescription": 55,
+    "fences": {
+      "total": 175,
+      "titled": 33,
+      "untagged": 6,
+      "long": []
+    },
+    "pseudoLabels": [],
+    "tabs": {
+      "total": 44,
+      "withGroupId": 40,
+      "recurring": 38,
+      "recurringWithGroupId": 38
+    },
+    "gradle": {
+      "groovyPages": 11,
+      "withKts": 11
+    },
+    "externalLinks": {
+      "pages": 39,
+      "marked": 16
+    },
+    "terms": [
+      {
+        "preferred": "ScreenshotRule",
+        "variant": "ScreenshotTestRule",
+        "count": 0,
+        "pages": []
+      },
+      {
+        "preferred": "SD card",
+        "variant": "SDCard",
+        "count": 0,
+        "pages": []
+      },
+      {
+        "preferred": "SD card",
+        "variant": "SDCARD",
+        "count": 0,
+        "pages": []
+      },
+      {
+        "preferred": "SD card",
+        "variant": "SD Card",
+        "count": 0,
+        "pages": []
+      },
+      {
+        "preferred": "Gradle Managed Device",
+        "variant": "Gradle managed device",
+        "count": 1,
+        "pages": [
+          "guides/ci-and-devices/gmd.md"
+        ]
+      },
+      {
+        "preferred": "Changelog",
+        "variant": "Change Log",
+        "count": 0,
+        "pages": []
+      },
+      {
+        "preferred": "IntelliJ",
+        "variant": "Intellij",
+        "count": 0,
+        "pages": []
+      },
+      {
+        "preferred": "Gradle",
+        "variant": "gradle (lower case, in prose)",
+        "count": 1,
+        "pages": [
+          "reference/gradle-tasks.md"
+        ]
+      }
+    ],
+    "titles": {
+      "counts": {
+        "imperative": 40,
+        "gerund": 0,
+        "noun": 0
+      },
+      "dominant": "imperative",
+      "dominantShare": 1,
+      "list": [
+        {
+          "page": "extensions/accessibility/1-setup.md",
+          "title": "Set up testify-accessibility",
+          "style": "imperative"
+        },
+        {
+          "page": "extensions/accessibility/2-test.md",
+          "title": "Run accessibility checks",
+          "style": "imperative"
+        },
+        {
+          "page": "extensions/compose/1-setup.md",
+          "title": "Set up testify-compose",
+          "style": "imperative"
+        },
+        {
+          "page": "extensions/compose/2-test.md",
+          "title": "Test a composable",
+          "style": "imperative"
+        },
+        {
+          "page": "extensions/compose/3-compose-test-rule.md",
+          "title": "Use Testify with ComposeTestRule",
+          "style": "imperative"
+        },
+        {
+          "page": "extensions/compose/4-resource-wrapping.md",
+          "title": "Test other locales and font scales",
+          "style": "imperative"
+        },
+        {
+          "page": "extensions/fullscreen/1-setup.md",
+          "title": "Set up testify-fullscreen",
+          "style": "imperative"
+        },
+        {
+          "page": "extensions/fullscreen/2-test.md",
+          "title": "Write a full-screen test",
+          "style": "imperative"
+        },
+        {
+          "page": "get-started/emulator.md",
+          "title": "Configure an emulator",
+          "style": "imperative"
+        },
+        {
+          "page": "get-started/install.md",
+          "title": "Install Testify",
+          "style": "imperative"
+        },
+        {
+          "page": "get-started/record-a-baseline.md",
+          "title": "Record a baseline",
+          "style": "imperative"
+        },
+        {
+          "page": "get-started/review-a-failure.md",
+          "title": "Review a failure",
+          "style": "imperative"
+        },
+        {
+          "page": "get-started/write-a-test.md",
+          "title": "Write a test",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/ci-and-devices/continuous-integration.md",
+          "title": "Run screenshot tests on CI",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/ci-and-devices/gmd.md",
+          "title": "Use Gradle Managed Devices",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/ci-and-devices/screenshot-storage.md",
+          "title": "Choose where screenshots are stored",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/comparison/capture-method.md",
+          "title": "Choose a capture method",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/comparison/custom-bitmap.md",
+          "title": "Customize the captured bitmap",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/comparison/custom-compare.md",
+          "title": "Write a custom comparison",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/comparison/exclude-regions.md",
+          "title": "Exclude regions from the comparison",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/comparison/how-comparison-works.md",
+          "title": "Choose how screenshots are compared",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/comparison/software-rendering.md",
+          "title": "Force software rendering",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/comparison/tolerance.md",
+          "title": "Set a matching tolerance",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/device-configuration/font-scale.md",
+          "title": "Change the font scale",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/device-configuration/locale.md",
+          "title": "Change the locale",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/device-configuration/orientation.md",
+          "title": "Change the screen orientation",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/project-setup/build-types-and-flavors.md",
+          "title": "Use build types and product flavors",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/project-setup/library-projects.md",
+          "title": "Set up library and test-only modules",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/project-setup/multi-user.md",
+          "title": "Run tests on multi-user devices",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/dialogs-menus-popups.md",
+          "title": "Capture dialogs, menus and popups",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/espresso.md",
+          "title": "Use Espresso with Testify",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/hilt.md",
+          "title": "Test composables that use Hilt",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/intents.md",
+          "title": "Pass Intent extras to the activity",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/java.md",
+          "title": "Write a test in Java",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/keyboard-focus.md",
+          "title": "Set the keyboard focus",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/layout-resource.md",
+          "title": "Set the layout resource in code",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/testify-layout-library.md",
+          "title": "Use @TestifyLayout in library projects",
+          "style": "imperative"
+        },
+        {
+          "page": "guides/writing-tests/view-provider.md",
+          "title": "Capture part of the screen",
+          "style": "imperative"
+        },
+        {
+          "page": "troubleshooting/blank-or-incomplete-screenshots.md",
+          "title": "Fix blank or incomplete screenshots",
+          "style": "imperative"
+        },
+        {
+          "page": "troubleshooting/layout-inspector.md",
+          "title": "Debug with the Layout Inspector",
+          "style": "imperative"
+        }
+      ]
+    },
+    "misspellings": [],
+    "filler": {
+      "count": 7,
+      "words": 11544,
+      "per1000": 0.61
+    },
+    "sentences": {
+      "count": 887,
+      "mean": 13
+    },
+    "stale": [],
+    "setup": {
+      "kts": true,
+      "catalog": true
+    },
+    "requirements": {
+      "minSdk": true,
+      "AGP": true,
+      "JDK": true,
+      "Kotlin": true
+    },
+    "settings": {
+      "properties": [
+        "baselineSourceDir",
+        "moduleName",
+        "outputFileNameFormat",
+        "pullWaitTime",
+        "testRunner",
+        "useSdCard",
+        "useTestStorage",
+        "applicationPackageId",
+        "testPackageId",
+        "installTask",
+        "installAndroidTestTask",
+        "autoImplementLibrary",
+        "screenshotAnnotation",
+        "rootDestinationDirectory",
+        "isRecordMode",
+        "parallelThreads"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    "housekeeping": [
+      "6 code blocks have no language"
+    ]
+  },
+  "checks": {
+    "docusaurus": {
+      "installed": "3.10.2",
+      "latest": "3.10.2"
+    },
+    "lastUpdated": true,
+    "editLink": {
+      "url": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/accessibility/0-overview.md",
+      "branch": "main",
+      "branchExists": true,
+      "pathExists": true
+    }
+  },
+  "site": {
+    "pagesCrawled": 70,
+    "pages": [
+      {
+        "path": "/docs/category/accessibility-checks",
+        "title": "Accessibility checks | Android Testify",
+        "notFound": false,
+        "description": "Use Testify Accessibility to find common errors that make an app hard to use with accessibility services.",
+        "ogImage": true,
+        "height": 1018,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Extensions",
+          "Accessibility checks"
+        ],
+        "pager": true,
+        "cards": 3,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/ci-and-devices",
+        "title": "CI and devices | Android Testify",
+        "notFound": false,
+        "description": "Run screenshot tests on CI and on Gradle Managed Devices, and choose where screenshots are stored.",
+        "ogImage": true,
+        "height": 1062,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Guides",
+          "CI and devices"
+        ],
+        "pager": true,
+        "cards": 3,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/comparison",
+        "title": "Comparison and capture | Android Testify",
+        "notFound": false,
+        "description": "Control how screenshots are captured and how they are compared with their baselines.",
+        "ogImage": true,
+        "height": 1352,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Guides",
+          "Comparison and capture"
+        ],
+        "pager": true,
+        "cards": 7,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/device-configuration",
+        "title": "Device configuration | Android Testify",
+        "notFound": false,
+        "description": "Run a test in another locale, font scale or orientation.",
+        "ogImage": true,
+        "height": 1062,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Guides",
+          "Device configuration"
+        ],
+        "pager": true,
+        "cards": 3,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/extensions",
+        "title": "Extensions | Android Testify",
+        "notFound": false,
+        "description": "Optional add-ons and extensions for Android Testify.",
+        "ogImage": true,
+        "height": 1018,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Extensions"
+        ],
+        "pager": true,
+        "cards": 3,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/fullscreen-capture-method",
+        "title": "Fullscreen capture | Android Testify",
+        "notFound": false,
+        "description": "Capture the entire device screen, including system UI, dialogs and menus.",
+        "ogImage": true,
+        "height": 1018,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Extensions",
+          "Fullscreen capture"
+        ],
+        "pager": true,
+        "cards": 3,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/get-started",
+        "title": "Get started | Android Testify",
+        "notFound": false,
+        "description": "Install Testify, write a test, record a baseline and review a failure.",
+        "ogImage": true,
+        "height": 1185,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Get started"
+        ],
+        "pager": true,
+        "cards": 5,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/guides",
+        "title": "Guides | Android Testify",
+        "notFound": false,
+        "description": "How to do specific things with Testify, grouped by task.",
+        "ogImage": true,
+        "height": 1185,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Guides"
+        ],
+        "pager": true,
+        "cards": 5,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/jetpack-compose",
+        "title": "Jetpack Compose | Android Testify",
+        "notFound": false,
+        "description": "Create screenshot tests for @Composable functions.",
+        "ogImage": true,
+        "height": 1026,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Extensions",
+          "Jetpack Compose"
+        ],
+        "pager": true,
+        "cards": 4,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/older-changelogs",
+        "title": "Older changelogs | Android Testify",
+        "notFound": false,
+        "description": "Release notes for Testify 2.0.0 and the 1.x releases.",
+        "ogImage": true,
+        "height": 1098,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Releases",
+          "Older changelogs"
+        ],
+        "pager": true,
+        "cards": 4,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/project-setup",
+        "title": "Project setup | Android Testify",
+        "notFound": false,
+        "description": "Use Testify with library modules, test-only modules, build variants and multi-user devices.",
+        "ogImage": true,
+        "height": 1062,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Guides",
+          "Project setup"
+        ],
+        "pager": true,
+        "cards": 3,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/reference",
+        "title": "Reference | Android Testify",
+        "notFound": false,
+        "description": "Settings, Gradle tasks and the Android Studio plugin.",
+        "ogImage": true,
+        "height": 1018,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Reference"
+        ],
+        "pager": true,
+        "cards": 3,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/releases",
+        "title": "Releases | Android Testify",
+        "notFound": false,
+        "description": "Release notes, migration guides and how Testify is versioned.",
+        "ogImage": true,
+        "height": 1185,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Releases"
+        ],
+        "pager": true,
+        "cards": 5,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/troubleshooting",
+        "title": "Troubleshooting | Android Testify",
+        "notFound": false,
+        "description": "Find out why a test fails or a screenshot looks wrong.",
+        "ogImage": true,
+        "height": 1018,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Troubleshooting"
+        ],
+        "pager": true,
+        "cards": 3,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/category/writing-tests",
+        "title": "Writing tests | Android Testify",
+        "notFound": false,
+        "description": "Choose what to capture and set up the screen before Testify takes the screenshot.",
+        "ogImage": true,
+        "height": 1519,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": null,
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests"
+        ],
+        "pager": true,
+        "cards": 9,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/accessibility/overview",
+        "title": "Accessibility checks overview | Android Testify",
+        "notFound": false,
+        "description": "Testify Accessibility runs the checks from the Accessibility Test Framework for Android in your screenshot tests.",
+        "ogImage": true,
+        "height": 1408,
+        "cpl": 79,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/accessibility/0-overview.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Accessibility checks",
+          "Overview"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/accessibility/setup",
+        "title": "Set up testify-accessibility | Android Testify",
+        "notFound": false,
+        "description": "Add the testify-accessibility extension to your project.",
+        "ogImage": true,
+        "height": 1322,
+        "cpl": 78,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 2,
+        "imgsNoAlt": 0,
+        "figures": 1,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/accessibility/1-setup.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Accessibility checks",
+          "Set up"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/accessibility/test",
+        "title": "Run accessibility checks | Android Testify",
+        "notFound": false,
+        "description": "Run accessibility checks alongside assertSame() to find common accessibility errors on a screen.",
+        "ogImage": true,
+        "height": 1294,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 1,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/accessibility/2-test.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Accessibility checks",
+          "Run accessibility checks"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/compose/compose-test-rule",
+        "title": "Use Testify with ComposeTestRule | Android Testify",
+        "notFound": false,
+        "description": "Combine Testify's Compose rules with ComposeTestRule to interact with the UI before capture.",
+        "ogImage": true,
+        "height": 1820,
+        "cpl": 69,
+        "linkContrast": 6.45,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 1,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/compose/3-compose-test-rule.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Jetpack Compose",
+          "Use with ComposeTestRule"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/compose/resource-wrapping",
+        "title": "Test other locales and font scales | Android Testify",
+        "notFound": false,
+        "description": "Change the locale and font scale of a composable under test.",
+        "ogImage": true,
+        "height": 2357,
+        "cpl": 79,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/compose/4-resource-wrapping.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Jetpack Compose",
+          "Locales and font scales"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/compose/setup",
+        "title": "Set up testify-compose | Android Testify",
+        "notFound": false,
+        "description": "Add the testify-compose extension to test Jetpack Compose UI.",
+        "ogImage": true,
+        "height": 2224,
+        "cpl": 74,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 3,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 1,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/compose/1-setup.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Jetpack Compose",
+          "Set up"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/compose/test",
+        "title": "Test a composable | Android Testify",
+        "notFound": false,
+        "description": "Write a screenshot test for a @Composable function with ComposableScreenshotScenarioRule.",
+        "ogImage": true,
+        "height": 3347,
+        "cpl": 76,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/compose/2-test.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Jetpack Compose",
+          "Test a composable"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/fullscreen/overview",
+        "title": "Fullscreen capture overview | Android Testify",
+        "notFound": false,
+        "description": "Capture the entire device screen, including system UI, dialogs and menus, with testify-fullscreen.",
+        "ogImage": true,
+        "height": 1393,
+        "cpl": 82,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 2,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/fullscreen/0-overview.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Fullscreen capture",
+          "Overview"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/fullscreen/setup",
+        "title": "Set up testify-fullscreen | Android Testify",
+        "notFound": false,
+        "description": "Add the testify-fullscreen extension to your project.",
+        "ogImage": true,
+        "height": 1322,
+        "cpl": 83,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 2,
+        "imgsNoAlt": 0,
+        "figures": 1,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/fullscreen/1-setup.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Fullscreen capture",
+          "Set up"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/extensions/fullscreen/test",
+        "title": "Write a full-screen test | Android Testify",
+        "notFound": false,
+        "description": "Write a screenshot test that captures the whole device screen, and exclude the system bars.",
+        "ogImage": true,
+        "height": 1858,
+        "cpl": 69,
+        "linkContrast": 6.45,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 1,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/extensions/fullscreen/2-test.md",
+        "breadcrumbs": [
+          "Extensions",
+          "Fullscreen capture",
+          "Write a full-screen test"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/get-started/emulator",
+        "title": "Configure an emulator | Android Testify",
+        "notFound": false,
+        "description": "Create an Android emulator that records and verifies screenshots consistently.",
+        "ogImage": true,
+        "height": 3076,
+        "cpl": 79,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 3,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/get-started/emulator.md",
+        "breadcrumbs": [
+          "Get started",
+          "Configure an emulator"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/get-started/install",
+        "title": "Install Testify | Android Testify",
+        "notFound": false,
+        "description": "Add the Testify Gradle plugin and library to an Android application project.",
+        "ogImage": true,
+        "height": 3143,
+        "cpl": 78,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 4,
+        "toc": 4,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/get-started/install.md",
+        "breadcrumbs": [
+          "Get started",
+          "Install"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/get-started/record-a-baseline",
+        "title": "Record a baseline | Android Testify",
+        "notFound": false,
+        "description": "Record baseline images for your screenshot tests and add them to your project.",
+        "ogImage": true,
+        "height": 4608,
+        "cpl": 78,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 4,
+        "toc": 7,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/get-started/record-a-baseline.md",
+        "breadcrumbs": [
+          "Get started",
+          "Record a baseline"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/get-started/review-a-failure",
+        "title": "Review a failure | Android Testify",
+        "notFound": false,
+        "description": "Run your screenshot tests, pull the images from a failing test and read the diff.",
+        "ogImage": true,
+        "height": 2940,
+        "cpl": 72,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 3,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/get-started/review-a-failure.md",
+        "breadcrumbs": [
+          "Get started",
+          "Review a failure"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/get-started/write-a-test",
+        "title": "Write a test | Android Testify",
+        "notFound": false,
+        "description": "Write your first screenshot test, for Jetpack Compose or Views, with a Testify scenario rule.",
+        "ogImage": true,
+        "height": 3024,
+        "cpl": 87,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 2,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/get-started/write-a-test.md",
+        "breadcrumbs": [
+          "Get started",
+          "Write a test"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/ci-and-devices/continuous-integration",
+        "title": "Run screenshot tests on CI | Android Testify",
+        "notFound": false,
+        "description": "Run Testify on CI services such as GitHub Actions, Bitrise and Firebase Test Lab, and split tests into shards.",
+        "ogImage": true,
+        "height": 5971,
+        "cpl": 79,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 6,
+        "toc": 6,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/ci-and-devices/continuous-integration.md",
+        "breadcrumbs": [
+          "Guides",
+          "CI and devices",
+          "Run on CI"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/ci-and-devices/gmd",
+        "title": "Use Gradle Managed Devices | Android Testify",
+        "notFound": false,
+        "description": "Run Testify screenshot tests on emulators that the Android Gradle Plugin creates and manages.",
+        "ogImage": true,
+        "height": 4222,
+        "cpl": 76,
+        "linkContrast": 6.45,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 5,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/ci-and-devices/gmd.md",
+        "breadcrumbs": [
+          "Guides",
+          "CI and devices",
+          "Use Gradle Managed Devices"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/ci-and-devices/screenshot-storage",
+        "title": "Choose where screenshots are stored | Android Testify",
+        "notFound": false,
+        "description": "Store screenshots in the app data directory, on the SD card, or in AndroidX Test Storage.",
+        "ogImage": true,
+        "height": 3743,
+        "cpl": 76,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 4,
+        "toc": 4,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/ci-and-devices/screenshot-storage.md",
+        "breadcrumbs": [
+          "Guides",
+          "CI and devices",
+          "Screenshot storage"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/comparison/capture-method",
+        "title": "Choose a capture method | Android Testify",
+        "notFound": false,
+        "description": "Choose how Testify captures the screen: the drawing cache, Canvas, PixelCopy or a full-screen capture.",
+        "ogImage": true,
+        "height": 2932,
+        "cpl": 78,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 2,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/comparison/capture-method.md",
+        "breadcrumbs": [
+          "Guides",
+          "Comparison and capture",
+          "Choose a capture method"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/comparison/custom-bitmap",
+        "title": "Customize the captured bitmap | Android Testify",
+        "notFound": false,
+        "description": "Change the captured bitmap before it is compared, for example to add a watermark or diagnostic text.",
+        "ogImage": true,
+        "height": 3275,
+        "cpl": 78,
+        "linkContrast": 6.45,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 2,
+        "imgsNoAlt": 1,
+        "figures": 1,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/comparison/custom-bitmap.md",
+        "breadcrumbs": [
+          "Guides",
+          "Comparison and capture",
+          "Customize the captured bitmap"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/comparison/custom-compare",
+        "title": "Write a custom comparison | Android Testify",
+        "notFound": false,
+        "description": "Decide whether a screenshot matches its baseline with your own comparison function.",
+        "ogImage": true,
+        "height": 2250,
+        "cpl": 76,
+        "linkContrast": null,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 1,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/comparison/custom-compare.md",
+        "breadcrumbs": [
+          "Guides",
+          "Comparison and capture",
+          "Write a custom comparison"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/comparison/exclude-regions",
+        "title": "Exclude regions from the comparison | Android Testify",
+        "notFound": false,
+        "description": "Ignore parts of the screen that cannot be made stable, such as clocks or ads, when comparing screenshots.",
+        "ogImage": true,
+        "height": 1734,
+        "cpl": 79,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 1,
+        "toc": 1,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/comparison/exclude-regions.md",
+        "breadcrumbs": [
+          "Guides",
+          "Comparison and capture",
+          "Exclude regions"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/comparison/how-comparison-works",
+        "title": "Choose how screenshots are compared | Android Testify",
+        "notFound": false,
+        "description": "How Testify compares a screenshot with its baseline, and which comparison each setting turns on.",
+        "ogImage": true,
+        "height": 2238,
+        "cpl": 78,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 1,
+        "toc": 1,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/comparison/how-comparison-works.md",
+        "breadcrumbs": [
+          "Guides",
+          "Comparison and capture",
+          "How comparison works"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/comparison/software-rendering",
+        "title": "Force software rendering | Android Testify",
+        "notFound": false,
+        "description": "Render the screen in software to remove differences caused by hardware-accelerated drawing.",
+        "ogImage": true,
+        "height": 1559,
+        "cpl": 77,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/comparison/software-rendering.md",
+        "breadcrumbs": [
+          "Guides",
+          "Comparison and capture",
+          "Force software rendering"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/comparison/tolerance",
+        "title": "Set a matching tolerance | Android Testify",
+        "notFound": false,
+        "description": "Tolerate small color differences between a screenshot and its baseline with the exactness setting.",
+        "ogImage": true,
+        "height": 2648,
+        "cpl": 82,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 1,
+        "toc": 1,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/comparison/tolerance.md",
+        "breadcrumbs": [
+          "Guides",
+          "Comparison and capture",
+          "Set a matching tolerance"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/device-configuration/font-scale",
+        "title": "Change the font scale | Android Testify",
+        "notFound": false,
+        "description": "Run a screenshot test with a larger or smaller font scale to check text accessibility.",
+        "ogImage": true,
+        "height": 1586,
+        "cpl": 62,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/device-configuration/font-scale.md",
+        "breadcrumbs": [
+          "Guides",
+          "Device configuration",
+          "Change the font scale"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/device-configuration/locale",
+        "title": "Change the locale | Android Testify",
+        "notFound": false,
+        "description": "Run a screenshot test in a different locale to check translations and layout direction.",
+        "ogImage": true,
+        "height": 4191,
+        "cpl": 77,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 4,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/device-configuration/locale.md",
+        "breadcrumbs": [
+          "Guides",
+          "Device configuration",
+          "Change the locale"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/device-configuration/orientation",
+        "title": "Change the screen orientation | Android Testify",
+        "notFound": false,
+        "description": "Run a screenshot test in landscape or portrait orientation.",
+        "ogImage": true,
+        "height": 1322,
+        "cpl": 76,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/device-configuration/orientation.md",
+        "breadcrumbs": [
+          "Guides",
+          "Device configuration",
+          "Change the screen orientation"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/project-setup/build-types-and-flavors",
+        "title": "Use build types and product flavors | Android Testify",
+        "notFound": false,
+        "description": "Point Testify at the right APKs and install tasks when you use custom build types or product flavors.",
+        "ogImage": true,
+        "height": 3477,
+        "cpl": 77,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 3,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/project-setup/build-types-and-flavors.md",
+        "breadcrumbs": [
+          "Guides",
+          "Project setup",
+          "Build types and flavors"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 1
+        }
+      },
+      {
+        "path": "/docs/guides/project-setup/library-projects",
+        "title": "Set up library and test-only modules | Android Testify",
+        "notFound": false,
+        "description": "Configure Testify for Android library modules and com.android.test test-only modules.",
+        "ogImage": true,
+        "height": 4242,
+        "cpl": 77,
+        "linkContrast": 6.45,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 3,
+        "toc": 7,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/project-setup/library-projects.md",
+        "breadcrumbs": [
+          "Guides",
+          "Project setup",
+          "Library and test-only modules"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/project-setup/multi-user",
+        "title": "Run tests on multi-user devices | Android Testify",
+        "notFound": false,
+        "description": "Run screenshot tests as a specific Android user on devices and emulators with more than one user.",
+        "ogImage": true,
+        "height": 1340,
+        "cpl": 74,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 2,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/project-setup/multi-user.md",
+        "breadcrumbs": [
+          "Guides",
+          "Project setup",
+          "Multi-user devices"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/dialogs-menus-popups",
+        "title": "Capture dialogs, menus and popups | Android Testify",
+        "notFound": false,
+        "description": "Capture content drawn in its own window, such as dialogs, menus, popups and bottom sheets.",
+        "ogImage": true,
+        "height": 3263,
+        "cpl": 76,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 3,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/dialogs-menus-popups.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "Dialogs, menus and popups"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/espresso",
+        "title": "Use Espresso with Testify | Android Testify",
+        "notFound": false,
+        "description": "Run Espresso UI actions on the Activity under test before Testify captures the screenshot.",
+        "ogImage": true,
+        "height": 1805,
+        "cpl": 74,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/espresso.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "Use Espresso with Testify"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/hilt",
+        "title": "Test composables that use Hilt | Android Testify",
+        "notFound": false,
+        "description": "Screenshot test composables that inject dependencies with Hilt, including hiltViewModel().",
+        "ogImage": true,
+        "height": 5032,
+        "cpl": 76,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 5,
+        "toc": 5,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/hilt.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "Composables that use Hilt"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/intents",
+        "title": "Pass Intent extras to the activity | Android Testify",
+        "notFound": false,
+        "description": "Launch the Activity under test with a Bundle of Intent extras.",
+        "ogImage": true,
+        "height": 1575,
+        "cpl": 78,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/intents.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "Pass Intent extras"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/java",
+        "title": "Write a test in Java | Android Testify",
+        "notFound": false,
+        "description": "Write Testify screenshot tests in Java instead of Kotlin.",
+        "ogImage": true,
+        "height": 1764,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/java.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "Write a test in Java"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/keyboard-focus",
+        "title": "Set the keyboard focus | Android Testify",
+        "notFound": false,
+        "description": "Place the keyboard focus on a specific View before Testify captures the screenshot.",
+        "ogImage": true,
+        "height": 1368,
+        "cpl": 78,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/keyboard-focus.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "Set the keyboard focus"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/layout-resource",
+        "title": "Set the layout resource in code | Android Testify",
+        "notFound": false,
+        "description": "Choose the layout resource for a test programmatically, as an alternative to @TestifyLayout.",
+        "ogImage": true,
+        "height": 1282,
+        "cpl": 79,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/layout-resource.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "Set the layout in code"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/testify-layout-library",
+        "title": "Use @TestifyLayout in library projects | Android Testify",
+        "notFound": false,
+        "description": "Refer to layout resources by name with @TestifyLayout when testing an Android library module.",
+        "ogImage": true,
+        "height": 1662,
+        "cpl": 75,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/testify-layout-library.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "@TestifyLayout in libraries"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/guides/writing-tests/view-provider",
+        "title": "Capture part of the screen | Android Testify",
+        "notFound": false,
+        "description": "Capture a single View instead of the whole Activity by providing the root view to screenshot.",
+        "ogImage": true,
+        "height": 1314,
+        "cpl": 86,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/guides/writing-tests/view-provider.md",
+        "breadcrumbs": [
+          "Guides",
+          "Writing tests",
+          "Capture part of the screen"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/intro",
+        "title": "Android screenshot testing | Android Testify",
+        "notFound": false,
+        "description": "Android Testify adds screenshot tests to your Android instrumentation tests, for Views and Jetpack Compose, to catch visual regressions.",
+        "ogImage": true,
+        "height": 2663,
+        "cpl": 77,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 3,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 4,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/intro.md",
+        "breadcrumbs": [
+          "Overview"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/reference/gradle-tasks",
+        "title": "Gradle tasks reference | Android Testify",
+        "notFound": false,
+        "description": "Every task the Testify Gradle plugin adds, what it does and how to run it.",
+        "ogImage": true,
+        "height": 8853,
+        "cpl": 80,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 4,
+        "toc": 21,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/reference/gradle-tasks.md",
+        "breadcrumbs": [
+          "Reference",
+          "Gradle tasks"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/reference/ide-plugin",
+        "title": "Android Studio plugin | Android Testify",
+        "notFound": false,
+        "description": "Install the Testify plugin for Android Studio and run, record and review screenshot tests from the editor.",
+        "ogImage": true,
+        "height": 1809,
+        "cpl": 82,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 2,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/reference/ide-plugin.md",
+        "breadcrumbs": [
+          "Reference",
+          "Android Studio plugin"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/reference/settings",
+        "title": "Settings reference | Android Testify",
+        "notFound": false,
+        "description": "Every Testify setting: in the test, in the build file, on the command line, and as runner arguments.",
+        "ogImage": true,
+        "height": 8529,
+        "cpl": 81,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 4,
+        "toc": 10,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/reference/settings.md",
+        "breadcrumbs": [
+          "Reference",
+          "Settings"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 5
+        }
+      },
+      {
+        "path": "/docs/releases/changelog",
+        "title": "Changelog | Android Testify",
+        "notFound": false,
+        "description": "What changed in each Testify release from 3.0.0 onwards: new features, fixes and breaking changes.",
+        "ogImage": true,
+        "height": 5369,
+        "cpl": null,
+        "linkContrast": null,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 12,
+        "toc": 12,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/releases/changelog.md",
+        "breadcrumbs": [
+          "Releases",
+          "Changelog"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/releases/changelog-1-0",
+        "title": "Changelog: 1.0 | Android Testify",
+        "notFound": false,
+        "description": "What changed in Testify 1.0 and its pre-release builds, published as com.shopify.testify.",
+        "ogImage": true,
+        "height": 8404,
+        "cpl": 72,
+        "linkContrast": 6.45,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 9,
+        "toc": 24,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/releases/changelog-1-0.md",
+        "breadcrumbs": [
+          "Releases",
+          "Older changelogs",
+          "1.0"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/releases/changelog-1-1",
+        "title": "Changelog: 1.1 and 1.2 | Android Testify",
+        "notFound": false,
+        "description": "What changed in Testify 1.1 and 1.2, published as com.shopify.testify.",
+        "ogImage": true,
+        "height": 6870,
+        "cpl": 73,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 6,
+        "toc": 18,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/releases/changelog-1-1.md",
+        "breadcrumbs": [
+          "Releases",
+          "Older changelogs",
+          "1.1 and 1.2"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/releases/changelog-2",
+        "title": "Changelog: 2.0.0 | Android Testify",
+        "notFound": false,
+        "description": "What changed in Testify 2.0.0 and its release candidates.",
+        "ogImage": true,
+        "height": 6370,
+        "cpl": null,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 4,
+        "toc": 8,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/releases/changelog-2.md",
+        "breadcrumbs": [
+          "Releases",
+          "Older changelogs",
+          "2.0.0"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/releases/changelog-2-pre",
+        "title": "Changelog: 2.0.0 betas and alphas | Android Testify",
+        "notFound": false,
+        "description": "What changed in the Testify 2.0.0 alpha and beta builds.",
+        "ogImage": true,
+        "height": 8568,
+        "cpl": 69,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 5,
+        "toc": 20,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/releases/changelog-2-pre.md",
+        "breadcrumbs": [
+          "Releases",
+          "Older changelogs",
+          "2.0.0 betas and alphas"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/releases/migrate-to-2",
+        "title": "Migrate to Testify 2.0 | Android Testify",
+        "notFound": false,
+        "description": "Move a project from the com.shopify.testify 1.x releases to dev.testify 2.0.",
+        "ogImage": true,
+        "height": 6823,
+        "cpl": 78,
+        "linkContrast": null,
+        "headingSkips": 1,
+        "admonitionHeadings": 0,
+        "h2": 7,
+        "toc": 7,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/releases/migrate-to-2.md",
+        "breadcrumbs": [
+          "Releases",
+          "Migrate to 2.0"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 5
+        }
+      },
+      {
+        "path": "/docs/releases/upgrade",
+        "title": "Upgrade to Testify 4, 5 and 6 | Android Testify",
+        "notFound": false,
+        "description": "What to change in your project when you upgrade to Testify 4.0, 5.0 and 6.0.",
+        "ogImage": true,
+        "height": 2698,
+        "cpl": 79,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 3,
+        "toc": 3,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/releases/upgrade.md",
+        "breadcrumbs": [
+          "Releases",
+          "Upgrade to 4, 5 and 6"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 1
+        }
+      },
+      {
+        "path": "/docs/releases/versioning",
+        "title": "Versioning policy | Android Testify",
+        "notFound": false,
+        "description": "How Testify version numbers work, what each kind of release can change, and which versions these docs cover.",
+        "ogImage": true,
+        "height": 1535,
+        "cpl": null,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 1,
+        "toc": 1,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/releases/versioning.md",
+        "breadcrumbs": [
+          "Releases",
+          "Versioning"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/troubleshooting/blank-or-incomplete-screenshots",
+        "title": "Fix blank or incomplete screenshots | Android Testify",
+        "notFound": false,
+        "description": "Find out why a screenshot is blank or missing content, and wait for the UI to settle before capture.",
+        "ogImage": true,
+        "height": 7042,
+        "cpl": 79,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 5,
+        "toc": 8,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/troubleshooting/blank-or-incomplete-screenshots.md",
+        "breadcrumbs": [
+          "Troubleshooting",
+          "Blank screenshots"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 1
+        }
+      },
+      {
+        "path": "/docs/troubleshooting/errors",
+        "title": "Error reference | Android Testify",
+        "notFound": false,
+        "description": "What each Testify exception means, why it happens and how to fix it.",
+        "ogImage": true,
+        "height": 9265,
+        "cpl": 86,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 8,
+        "toc": 39,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/troubleshooting/errors.md",
+        "breadcrumbs": [
+          "Troubleshooting",
+          "Error reference"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      },
+      {
+        "path": "/docs/troubleshooting/layout-inspector",
+        "title": "Debug with the Layout Inspector | Android Testify",
+        "notFound": false,
+        "description": "Pause a screenshot test and inspect the View hierarchy with Android Studio's Layout Inspector.",
+        "ogImage": true,
+        "height": 1467,
+        "cpl": 80,
+        "linkContrast": 6.45,
+        "headingSkips": 0,
+        "admonitionHeadings": 0,
+        "h2": 0,
+        "toc": 0,
+        "imgsNoAlt": 0,
+        "figures": 0,
+        "editUrl": "https://github.com/ndtp/android-testify/edit/main/docs/docs/troubleshooting/layout-inspector.md",
+        "breadcrumbs": [
+          "Troubleshooting",
+          "Debug with the Layout Inspector"
+        ],
+        "pager": true,
+        "cards": 0,
+        "cardsTruncated": 0,
+        "emojiCards": 0,
+        "mobile": {
+          "overflow": false,
+          "wideTables": 0
+        }
+      }
+    ],
+    "sidebarLabels": [
+      "1.0",
+      "1.1 and 1.2",
+      "2.0.0",
+      "2.0.0 betas and alphas",
+      "@TestifyLayout in libraries",
+      "Accessibility checks",
+      "Android Studio plugin",
+      "Blank screenshots",
+      "Build types and flavors",
+      "CI and devices",
+      "Capture part of the screen",
+      "Change the font scale",
+      "Change the locale",
+      "Change the screen orientation",
+      "Changelog",
+      "Choose a capture method",
+      "Comparison and capture",
+      "Composables that use Hilt",
+      "Configure an emulator",
+      "Customize the captured bitmap",
+      "Debug with the Layout Inspector",
+      "Device configuration",
+      "Dialogs, menus and popups",
+      "Error reference",
+      "Exclude regions",
+      "Extensions",
+      "Force software rendering",
+      "Fullscreen capture",
+      "Get started",
+      "Gradle tasks",
+      "Guides",
+      "How comparison works",
+      "Install",
+      "Jetpack Compose",
+      "Library and test-only modules",
+      "Locales and font scales",
+      "Migrate to 2.0",
+      "Multi-user devices",
+      "Older changelogs",
+      "Overview",
+      "Pass Intent extras",
+      "Project setup",
+      "Record a baseline",
+      "Reference",
+      "Releases",
+      "Review a failure",
+      "Run accessibility checks",
+      "Run on CI",
+      "Screenshot storage",
+      "Set a matching tolerance",
+      "Set the keyboard focus",
+      "Set the layout in code",
+      "Set up",
+      "Settings",
+      "Test a composable",
+      "Troubleshooting",
+      "Upgrade to 4, 5 and 6",
+      "Use Espresso with Testify",
+      "Use Gradle Managed Devices",
+      "Use with ComposeTestRule",
+      "Versioning",
+      "Write a custom comparison",
+      "Write a full-screen test",
+      "Write a test",
+      "Write a test in Java",
+      "Writing tests"
+    ],
+    "home": {
+      "description": "Testify adds screenshot tests to your Android instrumentation tests, for Views and Jetpack Compose, to catch visual regressions.",
+      "ogImage": true,
+      "hasCode": true,
+      "rasterImages": 2,
+      "heroText": [
+        {
+          "text": "SCREENSHOT TESTING FOR ANDROID",
+          "contrast": 10.72,
+          "large": false,
+          "pass": true
+        },
+        {
+          "text": "See every change to your UI before it sh",
+          "contrast": 16.22,
+          "large": true,
+          "pass": true
+        },
+        {
+          "text": "Testify adds screenshots to your instrum",
+          "contrast": 13.28,
+          "large": false,
+          "pass": true
+        }
+      ],
+      "navLeft": [
+        "Get started",
+        "Guides",
+        "Extensions",
+        "Reference",
+        "Blog"
+      ],
+      "versions": 3,
+      "footerLinks": 10,
+      "palette": {
+        "primary": "#6f4f99",
+        "primary-dark": "#64478a",
+        "primary-darker": "#5e4382",
+        "primary-darkest": "#4e376b",
+        "primary-light": "#7d61a3",
+        "primary-lighter": "#8569a8",
+        "primary-lightest": "#9a84b8"
+      }
+    },
+    "homeDark": {
+      "description": "Testify adds screenshot tests to your Android instrumentation tests, for Views and Jetpack Compose, to catch visual regressions.",
+      "ogImage": true,
+      "hasCode": true,
+      "rasterImages": 2,
+      "heroText": [
+        {
+          "text": "SCREENSHOT TESTING FOR ANDROID",
+          "contrast": 10.72,
+          "large": false,
+          "pass": true
+        },
+        {
+          "text": "See every change to your UI before it sh",
+          "contrast": 16.22,
+          "large": true,
+          "pass": true
+        },
+        {
+          "text": "Testify adds screenshots to your instrum",
+          "contrast": 13.28,
+          "large": false,
+          "pass": true
+        }
+      ],
+      "navLeft": [
+        "Get started",
+        "Guides",
+        "Extensions",
+        "Reference",
+        "Blog"
+      ],
+      "versions": 3,
+      "footerLinks": 10,
+      "palette": {
+        "primary": "#9d80b5",
+        "primary-dark": "#8d73a3",
+        "primary-darker": "#856d9a",
+        "primary-darkest": "#6e5a7f",
+        "primary-light": "#a78dbc",
+        "primary-lighter": "#ac93c0",
+        "primary-lightest": "#baa6cb"
+      }
+    },
+    "overviewDark": {
+      "linkContrast": 5.07
+    },
+    "images": {
+      "pages": 145,
+      "broken": [],
+      "externalNotChecked": 41
+    },
+    "markdownPageReachable": false,
+    "search": {
+      "results": [
+        {
+          "query": "exactness",
+          "expect": "/tolerance|verify-tests|review-a-failure|how-comparison-works/",
+          "urls": [
+            "https://ndtp.github.io/android-testify/blog/platform-differences#enable-delta-e-comparison-with-an-exactness-value-of-less-than-1",
+            "https://ndtp.github.io/android-testify/blog/platform-differences#before-each-test",
+            "https://ndtp.github.io/android-testify/blog/platform-differences#for-one-test-case"
+          ],
+          "pass": false
+        },
+        {
+          "query": "record a new baseline",
+          "expect": "/update-baseline|record-a-baseline/",
+          "urls": [
+            "https://ndtp.github.io/android-testify/docs/get-started/update-baseline#from-an-instrumentation-argument",
+            "https://ndtp.github.io/android-testify/docs/get-started/update-baseline#record-a-new-baseline",
+            "https://ndtp.github.io/android-testify/docs/get-started/update-baseline#pull-images-from-the-device"
+          ],
+          "pass": true
+        },
+        {
+          "query": "jetpack compose",
+          "expect": "/compose/",
+          "urls": [
+            "https://ndtp.github.io/android-testify/docs/category/jetpack-compose",
+            "https://ndtp.github.io/android-testify/docs/extensions/compose/test",
+            "https://ndtp.github.io/android-testify/docs/extensions/compose/setup"
+          ],
+          "pass": true
+        },
+        {
+          "query": "sd card",
+          "expect": "/sdcard|screenshot-storage/",
+          "urls": [
+            "https://ndtp.github.io/android-testify/docs/recipes/sdcard",
+            "https://ndtp.github.io/android-testify/docs/recipes/sdcard#configuring-the-gradle-plugin-to-write-to-the-sdcard",
+            "https://ndtp.github.io/android-testify/docs/recipes/sdcard#configuring-the-testify-library-to-write-to-the-sdcard"
+          ],
+          "pass": true
+        },
+        {
+          "query": "ScreenshotIsDifferentException",
+          "expect": "/errors|verify-tests|review-a-failure/",
+          "urls": [
+            "https://ndtp.github.io/android-testify/docs/errors#screenshotisdifferentexception",
+            "https://ndtp.github.io/android-testify/docs/migration#class-mappings",
+            "https://ndtp.github.io/android-testify/docs/get-started/verify-tests#how-screenshots-are-compared"
+          ],
+          "pass": true
+        },
+        {
+          "query": "change the locale",
+          "expect": "/locale|resource-wrapping/",
+          "urls": [
+            "https://ndtp.github.io/android-testify/docs/changelog#added-6",
+            "https://ndtp.github.io/android-testify/docs/changelog#new-2",
+            "https://ndtp.github.io/android-testify/docs/changelog#bug-fixes-10"
+          ],
+          "pass": false
+        }
+      ],
+      "passed": 4,
+      "unfiltered": false
+    }
+  }
+}

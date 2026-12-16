@@ -487,7 +487,8 @@ function scanSource() {
   // Setup and requirements
   const setupText = CONFIG.setupSources.map((s) => byRel[s]?.raw || '').join('\n');
   const setup = { kts: /build\.gradle\.kts|```kts/.test(setupText) || (byRel[CONFIG.setupSources[0]] ? hasKts(byRel[CONFIG.setupSources[0]]) : false), catalog: /libs\.versions\.toml|\blibs\.plugins\./.test(setupText) };
-  const reqText = CONFIG.requirementSources.map((s) => byRel[s]?.raw || '').join('\n');
+  // Read table cells and inline code as plain text, so 'Java | 21' counts as 'Java 21'.
+  const reqText = CONFIG.requirementSources.map((s) => byRel[s]?.raw || '').join('\n').replace(/[|`]/g, ' ');
   const requirements = {
     minSdk: /(minSdk(Version)?|min(imum)? SDK|minimum API level|API level)\D{0,15}\d{2}/i.test(reqText),
     AGP: /(AGP|Android Gradle Plugin)\D{0,15}\d/i.test(reqText),
