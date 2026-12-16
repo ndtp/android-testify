@@ -12,6 +12,7 @@ Most criteria are measured by `measure.mjs`. The rest are judged by a person aga
 | 2026-12-16 | v1 | #350 branch | 38.3 | Fixes from #350: edit links, metadata, social card, colour scale, broken images, typos, settings duplication. See [results/2026-12-16-pr350](results/2026-12-16-pr350/scorecard.md). |
 | 2026-12-16 | v1 | #345 branch | 44.1 | Docusaurus 3.10.2, 2 versions kept, last-updated dates, code block titles. The F4 card check now looks inside the card heading, where Docusaurus 3 puts the ellipsis. See [results/2026-12-16-pr345](results/2026-12-16-pr345/scorecard.md). |
 | 2026-12-16 | v1 | #346 branch | 64.3 | Restructure by reader task: explicit sidebar, guides in 5 groups, Reference and Releases sections, 4 duplicate topics merged, changelog split, footer. `CONFIG`, `SEARCH_PROBES` and the Y3 sample paths updated for the moved pages. See [results/2026-12-16-pr346](results/2026-12-16-pr346/scorecard.md). |
+| 2026-12-16 | v1 | #347 branch | 72.6 | New homepage (hero with install snippet and real baseline/diff, How it works, feature grid), line-icon index cards, JetBrains Mono, 17px prose capped at 58ch. See [results/2026-12-16-pr347](results/2026-12-16-pr347/scorecard.md). |
 
 The first audit, on 2026-12-16, gave the site 49 by judging each dimension as a whole. This rubric uses the same dimensions and weights, but splits each one into fixed criteria with strict thresholds, so the same site scores 24.7. Compare runs with each other, not with 49.
 
