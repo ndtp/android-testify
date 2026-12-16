@@ -30,6 +30,7 @@ import dev.testify.internal.applicationTargetPackageId
 import dev.testify.internal.inferredAndroidTestInstallTask
 import dev.testify.internal.inferredDefaultTestVariantId
 import dev.testify.internal.inferredInstallTask
+import dev.testify.internal.inferredModuleName
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 
@@ -128,7 +129,7 @@ internal data class TestifySettings(
             val installTask = extension.installTask ?: project.inferredInstallTask
             val outputFileNameFormat = extension.outputFileNameFormat
             val installAndroidTestTask = extension.installAndroidTestTask ?: project.inferredAndroidTestInstallTask
-            val moduleName = extension.moduleName ?: project.name
+            val moduleName = extension.moduleName ?: project.inferredModuleName
             val screenshotAnnotation = extension.screenshotAnnotation
             val rootDestinationDirectory = extension.rootDestinationDirectory
             val isRecordMode = extension.isRecordMode ?: false

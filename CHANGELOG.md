@@ -22,6 +22,21 @@
 - Fix `RootViewWithoutFocusException` being intermittently thrown by `Espresso.closeSoftKeyboard()`
     - **Breaking:** `dev.testify.internal.helpers.closeSoftKeyboard()` now requires an `Activity` parameter
 - Fix `ClassCastException` when passing `-PshardCount` and `-PshardIndex` to `screenshotTest` or `screenshotRecord`
+- Fix `screenshotTest` and `screenshotRecord` silently skipping the APK install for a module whose
+  `moduleName` is not its full Gradle path — a nested module such as `:feature:login`, or any module
+  in an included build. The install tasks are now resolved within their own project rather than by
+  rebuilding a path from `moduleName`, so they are found whatever `moduleName` is set to
+    - An `installTask` or `installAndroidTestTask` that you set yourself and that names a
+      non-existent task now fails `screenshotTest` and `screenshotRecord` with a message naming the
+      setting, rather than being ignored. The failure is reported when the task runs, so the rest of
+      the build still configures
+- `moduleName` now defaults to the module's full Gradle path, such as `feature:login`, rather than
+  its name alone. The Gradle commands that failure messages suggest, such as
+  `./gradlew feature:login:screenshotPull`, now work for nested modules and modules in an included
+  build without setting `moduleName`
+    - A module that is the root project now gets an empty `moduleName`, so its suggested commands
+      read `./gradlew :screenshotPull`. Previously they named the root project, which Gradle can't
+      resolve as a project path
 - Record mode no longer compares against the baseline. The baseline is not loaded, and every test
   writes its capture, so `screenshotRecord` refreshes every baseline it covers
     - Previously a capture that differed from the baseline but fell inside the `exactness` tolerance

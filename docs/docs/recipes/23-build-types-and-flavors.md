@@ -1,5 +1,5 @@
 ---
-keywords: [build type, build variant, product flavor, flavors, productFlavors, installTask, installAndroidTestTask, applicationPackageId, testPackageId, moduleName, nested module, Unable to find instrumentation info]
+keywords: [build type, build variant, product flavor, flavors, productFlavors, installTask, installAndroidTestTask, applicationPackageId, testPackageId, Unable to find instrumentation info]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -116,42 +116,6 @@ To see exactly which `adb` commands Testify runs, add `-Pverbose=true` to any Te
 
 ```shell-session
 $ ./gradlew app:screenshotTest -Pverbose=true
-```
-
-## Nested modules
-
-`screenshotTest` and `screenshotRecord` depend on the install tasks, so the APKs are installed before the tests run. The plugin looks for the install tasks at `:<moduleName>:<task name>`, and `moduleName` defaults to the module's own name, without its parent directories. For a module nested inside another directory, such as `:feature:login`, that gives `:login:installGoogleMockDebugAndroidTest`, which doesn't exist, so the plugin skips installing without an error ([#238](https://github.com/ndtp/android-testify/issues/238)).
-
-Set `moduleName` to the module's full path, without the leading colon:
-
-<Tabs>
-<TabItem value="groovy" label="build.gradle">
-
-```groovy
-testify {
-    moduleName "feature:login"
-}
-```
-
-</TabItem>
-<TabItem value="kotlin" label="build.gradle.kts">
-
-```kotlin
-testify {
-    moduleName = "feature:login"
-}
-```
-
-</TabItem>
-</Tabs>
-
-The plugin then finds `:feature:login:installGoogleMockDebugAndroidTest` and installs the APKs before the tests run. Testify also uses `moduleName` in the commands it suggests in error messages, so those name the right module too.
-
-If the install tasks still aren't found, run them yourself before the tests:
-
-```shell-session
-$ ./gradlew :feature:login:installGoogleMockDebug :feature:login:installGoogleMockDebugAndroidTest
-$ ./gradlew :feature:login:screenshotTest
 ```
 
 For Android library modules, see [Configuring Testify for Android Library Projects](21-library-projects.md).

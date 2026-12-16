@@ -29,8 +29,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The module name returned by `getModuleName()` carries no Gradle path separator, so every message
- * that builds a task path adds its own `:`. A name that already ended in one produced
+ * The module name returned by `getModuleName()` has no leading or trailing `:`, so every message that
+ * builds a task path adds its own separator. A name that already ended in one produced
  * `app::screenshotPull` — a command a user cannot run.
  *
  * @see dev.testify.extensions.getModuleName
