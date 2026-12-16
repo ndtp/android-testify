@@ -2,7 +2,7 @@
  * The MIT License (MIT)
  *
  * Copyright (c) 2026 ndtp
-  *
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
@@ -30,8 +30,10 @@ import org.junit.Rule
 import org.junit.Test
 
 /**
- * Demonstrates how to use the testify-compose extension library to test
- * Jetpack Compose @Composable functions.
+ * A screenshot test in a test-only module.
+ *
+ * This module applies `com.android.test` and tests `:FlixSample`, named by `targetProjectPath`. Its
+ * tests are its `main` sources, and its baselines are in `src/main/assets`.
  */
 class InstrumentedTestModuleExampleTest {
     @get:Rule

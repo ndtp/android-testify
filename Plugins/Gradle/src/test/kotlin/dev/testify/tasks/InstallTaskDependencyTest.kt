@@ -82,6 +82,26 @@ class InstallTaskDependencyTest {
             )
         }
 
+    /**
+     * Rename `:FlixTest` to `:AaFlixTest`, so that it sorts before `:FlixSample`.
+     *
+     * Gradle configures projects, and orders unrelated tasks, by path. `:FlixSample` sorts before
+     * `:FlixTest`, which can hide a missing dependency or ordering constraint on the application under
+     * test. With this name, the test module comes first.
+     */
+    private fun renameTestModuleToSortFirst(): File =
+        File(tempDir, "rename-test-module.gradle").apply {
+            writeText(
+                """
+                settingsEvaluated { settings ->
+                    // Init scripts apply to included builds too, which have no such project.
+                    def testModule = settings.findProject(':FlixTest')
+                    if (testModule != null) testModule.name = 'AaFlixTest'
+                }
+                """.trimIndent()
+            )
+        }
+
     private fun assumeDevice() {
         assume()
             .that(
@@ -165,41 +185,35 @@ class InstallTaskDependencyTest {
     /**
      * Clearing the device acts on the installed application, so every install comes first. A test
      * module has no androidTest install task, which was the only one this used to be ordered after.
+     *
+     * The module is renamed to sort before its target. Under its own name, the tasks happen to sort
+     * into the right order without any constraint, and this test would pass without the fix.
      */
     @Test
     fun `screenshotRecord on a test module installs both APKs before it clears the device`() {
-        val graph = taskGraphFor(":FlixTest:screenshotRecord")
+        val graph = taskGraphFor(
+            ":AaFlixTest:screenshotRecord",
+            "--init-script",
+            renameTestModuleToSortFirst().absolutePath
+        )
 
-        val clear = graph.indexOf(":FlixTest:screenshotClear SKIPPED")
-        listOf(":FlixSample:installDebug SKIPPED", ":FlixTest:installDebug SKIPPED").forEach { install ->
+        val clear = graph.indexOf(":AaFlixTest:screenshotClear SKIPPED")
+        listOf(":FlixSample:installDebug SKIPPED", ":AaFlixTest:installDebug SKIPPED").forEach { install ->
             assertThat(graph).contains(install)
             assertThat(graph.indexOf(install)).isLessThan(clear)
         }
     }
 
     /**
-     * Gradle configures projects in path order. Renaming `:FlixTest` so that it sorts before
-     * `:FlixSample` means the test module is configured before the application it tests, which
-     * used to fail configuration because `applicationPackageId` could not be inferred.
+     * A test module configured before the application it tests used to fail configuration, because
+     * `applicationPackageId` could not be inferred from a project with no `android` block yet.
      */
     @Test
     fun `a test module configured before the application it tests still resolves it`() {
-        val initScript = File(tempDir, "rename-test-module.gradle").apply {
-            writeText(
-                """
-                settingsEvaluated { settings ->
-                    // Init scripts apply to included builds too, which have no such project.
-                    def testModule = settings.findProject(':FlixTest')
-                    if (testModule != null) testModule.name = 'AaFlixTest'
-                }
-                """.trimIndent()
-            )
-        }
-
         val graph = taskGraphFor(
             ":AaFlixTest:screenshotTest",
             "--init-script",
-            initScript.absolutePath
+            renameTestModuleToSortFirst().absolutePath
         )
 
         assertThat(graph).contains(":FlixSample:installDebug SKIPPED")
