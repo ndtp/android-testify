@@ -53,15 +53,15 @@ object TestInstrumentationRegistry {
     fun instrumentationPrintln(str: String) = dev.testify.extensions.instrumentationPrintln(str)
 
     /**
-     * Get the gradle project name of the module which contains the currently running test.
+     * Get the Gradle path of the module which contains the currently running test, without its leading `:`.
      *
      * The name is read from the "moduleName" instrumentation argument, which the Testify Gradle
      * Plugin passes. Tests run directly from Android Studio do not specify that argument, so the
      * value falls back to the manifest placeholder the plugin writes at build time.
      *
-     * The name carries no Gradle path separator, so callers building a task path supply their own.
+     * The name has no leading or trailing `:`, so callers building a task path add their own separator.
      *
-     * @return Gradle module name if available. e.g. `Sample`
+     * @return Gradle module path if available. e.g. `app` or `feature:login`
      *      Empty string otherwise.
      */
     @ExcludeFromJacocoGeneratedReport

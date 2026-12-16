@@ -34,10 +34,9 @@
   its name alone. The Gradle commands that failure messages suggest, such as
   `./gradlew feature:login:screenshotPull`, now work for nested modules and modules in an included
   build without setting `moduleName`
-- `screenshotTest` and `screenshotRecord` now fail with an actionable message when the install task
-  they depend on cannot be resolved, instead of dropping the dependency silently. The message names
-  the path searched, the `moduleName` used and whether it was inferred. Modules that legitimately
-  have no install task, such as an Android library or a `com.android.test` module, are unaffected
+    - A module that is the root project now gets an empty `moduleName`, so its suggested commands
+      read `./gradlew :screenshotPull`. Previously they named the root project, which Gradle can't
+      resolve as a project path
 - Record mode no longer compares against the baseline. The baseline is not loaded, and every test
   writes its capture, so `screenshotRecord` refreshes every baseline it covers
     - Previously a capture that differed from the baseline but fell inside the `exactness` tolerance

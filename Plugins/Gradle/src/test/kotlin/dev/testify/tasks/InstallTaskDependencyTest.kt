@@ -39,8 +39,9 @@ import java.io.File
  * the wiring. [#238](https://github.com/ndtp/android-testify/issues/238) was a dropped dependency,
  * and a dropped dependency is only visible in a graph.
  *
- * `--dry-run` configures the build and prints the graph without running anything, so this needs no
- * device.
+ * Most cases use `--dry-run`, which configures the build and prints the graph without running
+ * anything, so they need no device. The two misconfiguration cases run the build, and are skipped
+ * when no device is connected.
  */
 class InstallTaskDependencyTest {
 

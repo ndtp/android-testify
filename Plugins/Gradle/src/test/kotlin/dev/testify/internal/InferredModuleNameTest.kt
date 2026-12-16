@@ -25,6 +25,8 @@
 package dev.testify.internal
 
 import com.google.common.truth.Truth.assertThat
+import io.mockk.every
+import io.mockk.mockk
 import org.gradle.api.Project
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
@@ -57,6 +59,19 @@ class InferredModuleNameTest {
         val login = root.child("feature").child("login")
 
         assertThat(login.inferredModuleName).isEqualTo("feature:login")
+    }
+
+    /**
+     * `buildTreePath` is `@Incubating`. If Gradle removes it, the plugin must still configure.
+     */
+    @Test
+    fun `WHEN buildTreePath is unavailable THEN the module name falls back to the project path`() {
+        val project = mockk<Project> {
+            every { buildTreePath } throws NoSuchMethodError("getBuildTreePath")
+            every { path } returns ":feature:login"
+        }
+
+        assertThat(project.inferredModuleName).isEqualTo("feature:login")
     }
 
     @Test
