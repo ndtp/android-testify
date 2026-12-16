@@ -22,6 +22,24 @@
 - Fix `RootViewWithoutFocusException` being intermittently thrown by `Espresso.closeSoftKeyboard()`
     - **Breaking:** `dev.testify.internal.helpers.closeSoftKeyboard()` now requires an `Activity` parameter
 - Fix `ClassCastException` when passing `-PshardCount` and `-PshardIndex` to `screenshotTest` or `screenshotRecord`
+- Record mode no longer compares against the baseline. The baseline is not loaded, and every test
+  writes its capture, so `screenshotRecord` refreshes every baseline it covers
+    - Previously a capture that differed from the baseline but fell inside the `exactness` tolerance
+      was treated as a match and discarded, so the baseline could never be refreshed
+    - `exactness`, exclusion rects and a custom `compareMethod` no longer apply while recording. A
+      test whose rendering varies between runs shows as modified after every recording run, including
+      variation inside an excluded region, such as the status bar clock in a test that calls
+      `excludeSystemUi()`. Narrow a run with `-PtestClass` / `-PtestName`
+    - `screenshotPull` after a recording run now returns every image the run covered
+    - `GenerateDiffs` no longer produces diffs during a recording run, since there is no comparison
+- An `exactness` of `0.0` now skips the comparison. The baseline is not loaded and the test passes,
+  logging "Skipping comparison" instead
+    - Tests at `exactness = 0.0` no longer fail when the captured image changes size, when no device
+      has a recorded baseline, or when a pixel's color changes by a Delta E above 100 (for example,
+      black to white)
+    - `exactness = 0.0` takes precedence over a custom `compareMethod`, which is not called
+    - `assertExpectedDevice` still runs first, so a test whose baseline exists only for another
+      device still fails with `UnexpectedDeviceException`
 - Fix the `./gradlew app::screenshotPull` double colon in failure messages. `getModuleName()` appended
   a `:` to the name read from the `moduleName` instrumentation argument, while every message that
   consumes it adds its own separator. Runs started from Android Studio were unaffected, because the

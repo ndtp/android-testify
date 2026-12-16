@@ -28,7 +28,7 @@ package dev.testify.annotation
 /**
  * Set the tolerance used by the bitmap comparison algorithm.
  *
- * 0.0f ignores all differences
+ * 0.0f skips the comparison entirely: the baseline is not loaded, and the test passes whatever was captured
  * 1.0f is strict binary exactness
  *
  * A value of 0.95f is good for most test cases.

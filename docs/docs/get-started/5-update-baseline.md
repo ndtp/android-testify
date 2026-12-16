@@ -50,13 +50,15 @@ $ ./gradlew app:screenshotRecord -PtestClass=com.example.MainActivityScreenshotT
 
 :::note
 
-In record mode, Testify still compares the new screenshot with the existing baseline first. If the two match, the baseline file isn't rewritten.
+Record mode doesn't compare the new screenshot with the existing baseline, and doesn't load the baseline at all, so [`exactness`](../recipes/4-tolerance.md), exclusion rects and a custom `compareMethod` don't apply while recording. Every test writes its capture, and a recording run rewrites every baseline it covers.
+
+Expect `screenshotPull` to bring back every image the run covered. A test whose rendering hasn't changed writes an identical file, and version control shows nothing. A test whose rendering varies between runs shows as modified after every recording run. That includes variation inside an excluded region, such as the status bar clock in a test that calls `excludeSystemUi()`. Use `-PtestClass` and `-PtestName` to narrow a recording run.
 
 :::
 
 ## Pull images from the device
 
-When a test fails, or records a new baseline, Testify leaves the captured image on the device. Tests that pass delete their captured image. `screenshotPull` copies the remaining images into your baseline directory, so you can review the differences with your normal version control tools.
+When a test fails, or runs in record mode, Testify leaves the captured image on the device. Tests that pass delete their captured image. `screenshotPull` copies the remaining images into your baseline directory, so you can review the differences with your normal version control tools.
 
 ```shell-session
 $ ./gradlew app:screenshotPull

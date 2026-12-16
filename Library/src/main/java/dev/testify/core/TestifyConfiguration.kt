@@ -76,7 +76,10 @@ data class TestifyConfiguration(
 
     /**
      * Set the exactness of the bitmap comparison. The exactness is a value between 0.0 and 1.0, where 0.0 is the least
-     * exact and 1.0 is the most exact. The default value is 0.0.
+     * exact and 1.0 is the most exact. The default value is null, which compares exactly.
+     *
+     * An exactness of 0.0 skips the comparison entirely: the baseline is not loaded, and the test passes whatever was
+     * captured. This takes precedence over [compareMethod].
      */
     @field:FloatRange(from = 0.0, to = 1.0) var exactness: Float? = null,
 

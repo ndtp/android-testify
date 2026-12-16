@@ -24,7 +24,7 @@ Every Testify rule has a `configure { }` block for per-test settings. You can al
 
 | Setting | Default | Description |
 |---|---|---|
-| `exactness` | Not set | Tolerance for color differences, from `0.0` to `1.0`. When not set, pixels must match exactly. The Compose rules default to `0.9`. |
+| `exactness` | Not set | Tolerance for color differences, from `0.0` to `1.0`. When not set, pixels must match exactly. `0.0` turns the comparison off. See [Increase the matching tolerance](recipes/4-tolerance.md). The Compose rules default to `0.9`. |
 | `defineExclusionRects { rootView, exclusionRects -> }` | None | Regions of the screenshot to ignore in the comparison. See [Excluding a region from the comparison](recipes/14-exclude-regions.md). |
 | `compareMethod` | Not set | A function that replaces the built-in comparison. See [Providing a custom comparison method](recipes/17-custom-compare.md). |
 | `captureMethod` | `::createBitmapFromDrawingCache` for Views, `::pixelCopyCapture` for Compose | How the screenshot is captured. See [Selecting an alternative capture method](recipes/12-capture-method.md). |

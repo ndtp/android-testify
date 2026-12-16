@@ -63,7 +63,7 @@ class LowMemoryException(
     Please ensure that the emulator is configured with a minimum of 2 GB of RAM.
 
     Alternatively, disable the use of custom or fuzzy comparison methods:
-     - Use a TestifyConfiguration.exactness value of null or 0.0
+     - Leave TestifyConfiguration.exactness unset (null)
      - Set TestifyConfiguration.compareMethod to null
      - Do not set any exclusionRects on the TestifyConfiguration
      - Do not enable HighContrastDiff
