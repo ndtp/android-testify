@@ -94,7 +94,7 @@ class InstallTaskDependencyTest {
     }
 
     /**
-     * The #238 regression. `moduleName` defaults to `project.name`, which is only the last segment
+     * The #238 regression. `moduleName` defaulted to `project.name`, which is only the last segment
      * of a nested module's path, and the lookup used to be built from it — so the dependency was
      * silently dropped. Forcing a `moduleName` that is not the project's path reproduces that
      * without needing a nested fixture; this assertion fails against the implementation on `main`.

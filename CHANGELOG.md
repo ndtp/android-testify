@@ -26,13 +26,14 @@
   `moduleName` is not its full Gradle path — a nested module such as `:feature:login`, or any module
   in an included build. The install tasks are now resolved within their own project rather than by
   rebuilding a path from `moduleName`, so they are found whatever `moduleName` is set to
-    - `moduleName` still determines the Gradle commands printed in failure messages, so setting it
-      for a nested module is still worthwhile
     - An `installTask` or `installAndroidTestTask` that you set yourself and that names a
       non-existent task now fails `screenshotTest` and `screenshotRecord` with a message naming the
       setting, rather than being ignored. The failure is reported when the task runs, so the rest of
       the build still configures
-      non-existent task now fails with a message naming the setting, rather than being ignored
+- `moduleName` now defaults to the module's full Gradle path, such as `feature:login`, rather than
+  its name alone. The Gradle commands that failure messages suggest, such as
+  `./gradlew feature:login:screenshotPull`, now work for nested modules and modules in an included
+  build without setting `moduleName`
 - `screenshotTest` and `screenshotRecord` now fail with an actionable message when the install task
   they depend on cannot be resolved, instead of dropping the dependency silently. The message names
   the path searched, the `moduleName` used and whether it was inferred. Modules that legitimately

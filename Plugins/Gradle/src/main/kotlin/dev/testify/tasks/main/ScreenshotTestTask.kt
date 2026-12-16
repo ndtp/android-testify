@@ -222,7 +222,7 @@ internal fun getInstallDebugTask(project: Project): Task? =
  * inside an included build.
  *
  * This is deliberately independent of `moduleName`. Building `":${'$'}moduleName:${'$'}taskName"` and
- * resolving it with `findByPath` meant the lookup depended on a setting that defaults to
+ * resolving it with `findByPath` meant the lookup depended on a setting that defaulted to
  * `project.name`, which is only the last segment of a nested module's path — so for `:feature:login`
  * it searched `:login:installDebugAndroidTest`, found nothing, and silently dropped the dependency.
  * That is [#238](https://github.com/ndtp/android-testify/issues/238), and resolving the task where it

@@ -42,6 +42,17 @@ val Project.isVerbose: Boolean
 val Project.user: Int?
     get() = (this.properties["user"] as? String)?.toInt()
 
+/**
+ * The default `moduleName`: this project's path from the root of the build, without the leading `:`.
+ *
+ * Testify prints `./gradlew <moduleName>:<task>` in its failure messages, so the name must address the
+ * project from the root. A nested module such as `:feature:login` gives `feature:login`, and a module
+ * in an included build is prefixed with that build's name. The root project gives an empty string,
+ * which Testify prints as `./gradlew :<task>`.
+ */
+val Project.inferredModuleName: String
+    get() = buildTreePath.removePrefix(":")
+
 val Project.inferredInstallTask: String?
     get() {
         val pattern = "^install.*Debug$".toRegex()

@@ -103,7 +103,7 @@ class InstallTaskResolutionTest : BaseTest() {
     }
 
     /**
-     * The #238 case. `moduleName` defaults to `project.name`, which is only the last segment of a
+     * The #238 case. `moduleName` defaulted to `project.name`, which is only the last segment of a
      * nested module's path, so a lookup built from it could never succeed. The task lives in this
      * project either way, so the name is all that is needed.
      */

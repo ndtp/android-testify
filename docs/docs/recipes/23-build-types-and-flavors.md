@@ -1,5 +1,5 @@
 ---
-keywords: [build type, build variant, product flavor, flavors, productFlavors, installTask, installAndroidTestTask, applicationPackageId, testPackageId, moduleName, nested module, Unable to find instrumentation info]
+keywords: [build type, build variant, product flavor, flavors, productFlavors, installTask, installAndroidTestTask, applicationPackageId, testPackageId, Unable to find instrumentation info]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -117,34 +117,5 @@ To see exactly which `adb` commands Testify runs, add `-Pverbose=true` to any Te
 ```shell-session
 $ ./gradlew app:screenshotTest -Pverbose=true
 ```
-
-## Nested modules
-
-When a test fails, Testify suggests Gradle commands to help you fix it, such as `./gradlew app:screenshotPull`. Testify builds these commands from the `moduleName` setting, which defaults to the module's name.
-
-For a module nested inside another directory, such as `:feature:login`, the default is `login`, and the suggested commands don't work. Set `moduleName` to the module's full Gradle path, without the leading colon:
-
-<Tabs>
-<TabItem value="groovy" label="build.gradle">
-
-```groovy
-testify {
-    moduleName "feature:login"
-}
-```
-
-</TabItem>
-<TabItem value="kotlin" label="build.gradle.kts">
-
-```kotlin
-testify {
-    moduleName = "feature:login"
-}
-```
-
-</TabItem>
-</Tabs>
-
-Testify then suggests commands such as `./gradlew feature:login:screenshotPull`.
 
 For Android library modules, see [Configuring Testify for Android Library Projects](21-library-projects.md).

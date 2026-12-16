@@ -63,7 +63,7 @@ Settings in the `testify { }` block apply to every test in the module.
 | `installTask` | Inferred, usually `installDebug` | The task name that installs the APK under test. |
 | `installAndroidTestTask` | Inferred, usually `installDebugAndroidTest` | The task name that installs the test APK. |
 | `testRunner` | Your `testInstrumentationRunner` | The instrumentation runner class. |
-| `moduleName` | The Gradle project name | The module name used in suggested commands. |
+| `moduleName` | The module's Gradle path, such as `feature:login` | The module name used in suggested commands. |
 | `baselineSourceDir` | Your `androidTest` assets directory | Where baselines are stored in your project. |
 | `useSdCard` | `false` | Write screenshots to the device's SD card. See [Configuring Testify to write to the SDCard](recipes/18-sdcard.md). |
 | `useTestStorage` | `false` | Copy screenshots into AndroidX Test Storage. See [Configuring Testify to run on Gradle managed device](recipes/20-gmd.md). |
