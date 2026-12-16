@@ -33,7 +33,7 @@ import dev.testify.internal.TestOptionsBuilder
 import dev.testify.internal.fromEnv
 import dev.testify.internal.inferredInstallTask
 import dev.testify.internal.println
-import dev.testify.internal.targetProjectPath
+import dev.testify.internal.targetProject
 import dev.testify.GradleExtensionException
 import dev.testify.tasks.internal.TaskDependencyProvider
 import dev.testify.tasks.internal.TaskNameProvider
@@ -237,34 +237,10 @@ open class ScreenshotTestTask : TestifyDefaultTask() {
             getInstallDebugTask(project)?.let { installDebugTask ->
                 task.dependsOn(installDebugTask)
             }
-            addTargetProjectInstallDependency(task, project)
+            getTargetProjectInstallTask(project)?.let { targetProjectInstallTask ->
+                task.dependsOn(targetProjectInstallTask)
+            }
             guardAgainstMisconfiguredInstallTask(project, task)
-        }
-
-        /**
-         * For a `com.android.test` module, also install the application it targets.
-         *
-         * A test module's own `installDebug` installs the test APK; nothing installs the application
-         * named by `targetProjectPath`. Without it `am instrument` cannot find its target package,
-         * so no tests run — and the screenshots would have nowhere to go, because they are written
-         * into the target application's data directory.
-         */
-        private fun addTargetProjectInstallDependency(task: Task, project: Project) {
-            val targetPath = project.targetProjectPath ?: return
-            val targetProject = project.rootProject.findProject(targetPath) ?: return
-
-            fun dependOnInstallTaskOf(evaluated: Project) {
-                evaluated.inferredInstallTask?.let { taskName ->
-                    task.dependsOn("${evaluated.path}:$taskName")
-                }
-            }
-
-            // The target may be configured before or after this module, depending on project order.
-            if (targetProject.state.executed) {
-                dependOnInstallTaskOf(targetProject)
-            } else {
-                targetProject.afterEvaluate(::dependOnInstallTaskOf)
-            }
         }
     }
 }
@@ -274,6 +250,21 @@ internal fun getInstallDebugAndroidTestTask(project: Project): Task? =
 
 internal fun getInstallDebugTask(project: Project): Task? =
     project.findInstallTask(project.testifySettings.installTask)
+
+/**
+ * For a `com.android.test` module, the task that installs the application it tests.
+ *
+ * A test module's own `installDebug` installs only the test APK. Without the application named by
+ * `targetProjectPath`, `am instrument` cannot find its target package and no tests run, and the
+ * screenshots have nowhere to go, because they are written into that application's data directory.
+ *
+ * Resolved within the target project, like the other install tasks. The plugin configures the target
+ * before the test module, so its tasks exist by the time this runs. `null` for any other module type.
+ */
+internal fun getTargetProjectInstallTask(project: Project): Task? {
+    val targetProject = project.targetProject ?: return null
+    return targetProject.inferredInstallTask?.let { targetProject.tasks.findByName(it) }
+}
 
 /**
  * Resolve an install task that `screenshotTest` and `screenshotRecord` should depend on.

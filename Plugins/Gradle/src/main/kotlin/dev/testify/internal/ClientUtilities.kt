@@ -88,6 +88,8 @@ sealed class StreamData {
 internal val Project.destinationImageDirectory: String
     get() = "${project.testifySettings.baselineSourceDir}${File.separatorChar}"
 
+private val WHITESPACE = Regex("\\s+")
+
 /**
  * Run [command] and return what it wrote.
  *
@@ -102,7 +104,10 @@ fun runProcess(
     streamData: StreamData = BufferedStream(),
     redirectErrorStream: Boolean = false
 ): String {
-    val process = ProcessBuilder(*command.split(" ").toTypedArray())
+    // Split on runs of whitespace, as `Runtime.exec(String)` did, so that a doubled space does not
+    // pass an empty argument to adb.
+    val arguments = command.split(WHITESPACE).filter { it.isNotEmpty() }
+    val process = ProcessBuilder(arguments)
         .redirectErrorStream(redirectErrorStream)
         .start()
     val result = streamData.handleInputStream(process.inputStream)

@@ -150,6 +150,63 @@ class InstallTaskDependencyTest {
     }
 
     /**
+     * A `com.android.test` module's own `installDebug` installs only the test APK, so the
+     * application it tests has to be installed as well.
+     */
+    @Test
+    fun `screenshotTest on a test module installs the application it tests`() {
+        val graph = taskGraphFor(":FlixTest:screenshotTest")
+
+        assertThat(graph).contains(":FlixSample:installDebug SKIPPED")
+        assertThat(graph).contains(":FlixTest:installDebug SKIPPED")
+        assertThat(graph).doesNotContain("installDebugAndroidTest")
+    }
+
+    /**
+     * Clearing the device acts on the installed application, so every install comes first. A test
+     * module has no androidTest install task, which was the only one this used to be ordered after.
+     */
+    @Test
+    fun `screenshotRecord on a test module installs both APKs before it clears the device`() {
+        val graph = taskGraphFor(":FlixTest:screenshotRecord")
+
+        val clear = graph.indexOf(":FlixTest:screenshotClear SKIPPED")
+        listOf(":FlixSample:installDebug SKIPPED", ":FlixTest:installDebug SKIPPED").forEach { install ->
+            assertThat(graph).contains(install)
+            assertThat(graph.indexOf(install)).isLessThan(clear)
+        }
+    }
+
+    /**
+     * Gradle configures projects in path order. Renaming `:FlixTest` so that it sorts before
+     * `:FlixSample` means the test module is configured before the application it tests, which
+     * used to fail configuration because `applicationPackageId` could not be inferred.
+     */
+    @Test
+    fun `a test module configured before the application it tests still resolves it`() {
+        val initScript = File(tempDir, "rename-test-module.gradle").apply {
+            writeText(
+                """
+                settingsEvaluated { settings ->
+                    // Init scripts apply to included builds too, which have no such project.
+                    def testModule = settings.findProject(':FlixTest')
+                    if (testModule != null) testModule.name = 'AaFlixTest'
+                }
+                """.trimIndent()
+            )
+        }
+
+        val graph = taskGraphFor(
+            ":AaFlixTest:screenshotTest",
+            "--init-script",
+            initScript.absolutePath
+        )
+
+        assertThat(graph).contains(":FlixSample:installDebug SKIPPED")
+        assertThat(graph).contains(":AaFlixTest:installDebug SKIPPED")
+    }
+
+    /**
      * A misconfigured install task has to be reported before anything happens, not after.
      *
      * `screenshotRecord` is a placeholder that depends on `screenshotClear`, `screenshotTestRecord`

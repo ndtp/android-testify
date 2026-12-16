@@ -26,14 +26,14 @@
 package dev.testify
 
 import dev.testify.internal.android
-import dev.testify.internal.isTestModule
-import dev.testify.internal.targetProjectPath
-import dev.testify.internal.testModulePackageId
 import dev.testify.internal.applicationTargetPackageId
 import dev.testify.internal.inferredAndroidTestInstallTask
 import dev.testify.internal.inferredDefaultTestVariantId
 import dev.testify.internal.inferredInstallTask
 import dev.testify.internal.inferredModuleName
+import dev.testify.internal.isTestModule
+import dev.testify.internal.targetProject
+import dev.testify.internal.testModulePackageId
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 
@@ -218,11 +218,7 @@ private val Project.inferredTargetPackageId: String
  * module type or when the target cannot be resolved.
  */
 private val Project.targetProjectApplicationId: String?
-    get() {
-        val targetPath = this.targetProjectPath ?: return null
-        val targetProject = this.rootProject.findProject(targetPath) ?: return null
-        return targetProject.applicationTargetPackageId
-    }
+    get() = this.targetProject?.applicationTargetPackageId
 
 open class TestifyExtension {
 

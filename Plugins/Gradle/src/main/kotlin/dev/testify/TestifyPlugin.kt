@@ -31,6 +31,7 @@ import dev.testify.internal.android
 import dev.testify.internal.isTestModule
 import dev.testify.internal.isVerbose
 import dev.testify.internal.println
+import dev.testify.internal.targetProject
 import dev.testify.tasks.internal.TaskNameProvider
 import dev.testify.tasks.internal.TestifyDefaultTask
 import dev.testify.tasks.main.ScreenshotClearTask
@@ -69,6 +70,12 @@ class TestifyPlugin : Plugin<Project> {
 
     private object AfterEvaluate : Action<Project> {
         override fun execute(project: Project) {
+            // A test module's package ids and install task are read from the application it tests,
+            // so that project must be configured first. Gradle configures projects in path order,
+            // so a test module whose path sorts before its target's would otherwise see a project
+            // with no `android` block yet, and fail to infer `applicationPackageId`.
+            project.targetProject?.let { project.evaluationDependsOn(it.path) }
+
             val settings = TestifySettings.create(project)
             settings.validate()
             project.extensions.add(EVALUATED_SETTINGS, settings)

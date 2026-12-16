@@ -54,6 +54,14 @@ val Project.targetProjectPath: String?
     get() = this.extensions.findByType(TestExtension::class.java)?.targetProjectPath
 
 /**
+ * The project named by [targetProjectPath]: the application a `com.android.test` module tests.
+ *
+ * `null` for any other module type, or when no project has that path.
+ */
+val Project.targetProject: Project?
+    get() = this.targetProjectPath?.let { this.rootProject.findProject(it) }
+
+/**
  * The applicationId of a `com.android.test` module's own APK.
  *
  * A test module's APK carries the instrumentation, so this is the package `am instrument` is invoked

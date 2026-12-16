@@ -42,10 +42,6 @@
     - A recording run still never fails because a screenshot differs, but it does now fail if
       nothing ran
     - The plugin also reads the instrumentation's standard error, which it previously discarded
-- `screenshotTest` and `screenshotRecord` now fail when `am instrument` could not run the tests at
-  all — an uninstalled application under test, for example. Previously the task reported success
-  having run nothing, because the error is reported on standard error and the plugin only read
-  standard output
 - Fix `screenshotTest` and `screenshotRecord` silently skipping the APK install for a module whose
   `moduleName` is not its full Gradle path — a nested module such as `:feature:login`, or any module
   in an included build. The install tasks are now resolved within their own project rather than by
