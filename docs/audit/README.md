@@ -14,6 +14,7 @@ Most criteria are measured by `measure.mjs`. The rest are judged by a person aga
 | 2026-12-16 | v1 | #346 branch | 64.3 | Restructure by reader task: explicit sidebar, guides in 5 groups, Reference and Releases sections, 4 duplicate topics merged, changelog split, footer. `CONFIG`, `SEARCH_PROBES` and the Y3 sample paths updated for the moved pages. See [results/2026-12-16-pr346](results/2026-12-16-pr346/scorecard.md). |
 | 2026-12-16 | v1 | #347 branch | 72.6 | New homepage (hero with install snippet and real baseline/diff, How it works, feature grid), line-icon index cards, JetBrains Mono, 17px prose capped at 58ch. See [results/2026-12-16-pr347](results/2026-12-16-pr347/scorecard.md). |
 | 2026-12-16 | v1 | #348 branch | 90.8 | Get started rewritten: requirements table, Kotlin DSL and version catalog tabs, Compose and Views first test, emulator tabs for Intel and Apple silicon, real Gradle task output, upgrade guide for 4, 5 and 6, linked tabs everywhere. O5, Y3 and T5 re-judged. O4 now reads requirement table cells as text, so 'Java \| 21' counts as 'Java 21'. See [results/2026-12-16-pr348](results/2026-12-16-pr348/scorecard.md). |
+| 2026-12-16 | v1 | #349 branch | 99 | Style guide (`docs/STYLE.md`) and `yarn lint`, run on pull requests. Avoided terms and filler removed, heading levels fixed, one external-link style set in CSS, table code wraps on phones, missing alt text added. Terms, misspellings, filler and title verbs moved to `docs/scripts/style-rules.mjs`, shared with `yarn lint`; the measurements didn't change. F5 waits on the next deploy. See [results/2026-12-16-pr349](results/2026-12-16-pr349/scorecard.md). |
 
 The first audit, on 2026-12-16, gave the site 49 by judging each dimension as a whole. This rubric uses the same dimensions and weights, but splits each one into fixed criteria with strict thresholds, so the same site scores 24.7. Compare runs with each other, not with 49.
 
@@ -180,7 +181,7 @@ You need Node 22 or later and Google Chrome (or Chromium). The script uses no np
 - **Sizes:** desktop checks use a 1440 × 900 window. Phone checks (L4) use 390 × 844.
 - **Line length (L1):** the characters on each rendered line of the first paragraph of 3 or more lines, on each page. The score uses the median across pages.
 - **Headings (A3):** authored headings only. Docusaurus 2 renders admonition titles as `<h5>`; the scorecard reports that separately, and upgrading Docusaurus (T6) fixes it.
-- **Terminology (C1), staleness (T3) and spelling (Y1):** checked against the lists at the top of `measure.mjs`. The changelog and the migration guide are left out of the prose, term and staleness checks, because they record names and versions as they were.
+- **Terminology (C1), staleness (T3) and spelling (Y1):** checked against lists. Terms, misspellings, filler words (Y2) and title verbs (C2) are in `docs/scripts/style-rules.mjs`, shared with `yarn lint` and described in `docs/STYLE.md`; the stale markers are at the top of `measure.mjs`. The changelog and the migration guide are left out of the prose, term and staleness checks, because they record names and versions as they were.
 - **Settings (T4):** the `var` properties of `TestifyExtension`, compared with:
   - the settings reference page;
   - assignments inside `testify { }` code blocks on any page;
@@ -208,5 +209,5 @@ Judge from the site as built, and record what you looked at in the evidence. Whe
   1. Bump `RUBRIC_VERSION` in `measure.mjs`.
   2. Re-score the latest run with `--score-only`, so there is a comparison point on the new version.
   3. Note the change in the history table.
-- Some lists grow without changing the rubric: `TERMS`, `STALE_MARKERS`, `MISSPELLINGS` and `SEARCH_PROBES`. Adding to them can still move a score, so note it in the history table.
+- Some lists grow without changing the rubric: `TERMS`, `MISSPELLINGS`, `FILLER` and `IMPERATIVE` in `docs/scripts/style-rules.mjs`, and `STALE_MARKERS` and `SEARCH_PROBES` in `measure.mjs`. Adding to them can still move a score, so note it in the history table. The style-rules lists also change what `yarn lint` reports: update `docs/STYLE.md` with them.
 - When pages move, update `CONFIG` and the `expect` patterns of `SEARCH_PROBES` in `measure.mjs`.

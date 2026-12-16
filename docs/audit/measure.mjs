@@ -22,6 +22,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+// Terms, misspellings, filler, title verbs and the Markdown splitter are shared with `yarn lint`.
+import { TASK_PAGE_DIRS, EXCLUDE_FROM_PROSE, TERMS, MISSPELLINGS, FILLER, IMPERATIVE, CONSOLE_LANGS, PSEUDO_LABEL, splitMarkdown, cleanProse } from '../scripts/style-rules.mjs';
 
 // Bump this whenever a criterion, threshold or weight changes, and re-score the
 // previous run so the history stays comparable. See README.md.
@@ -46,9 +48,9 @@ const CONFIG = {
   settingsSource: 'reference/settings.md',
   extensionSource: 'Plugins/Gradle/src/main/kotlin/dev/testify/TestifyExtension.kt',
   // Folders whose page titles are checked for one naming convention (C2).
-  taskPageDirs: ['get-started/', 'guides/', 'troubleshooting/', 'extensions/'],
+  taskPageDirs: TASK_PAGE_DIRS,
   // Pages left out of the prose and staleness checks (lists, mappings, history).
-  excludeFromProse: [/(^|\/)changelog(-[\w-]+)?\.mdx?$/, /(^|\/)migrat(ion|e-to-\d+)\.mdx?$/],
+  excludeFromProse: EXCLUDE_FROM_PROSE,
   // Pages to screenshot at desktop size, in light mode.
   shots: ['/', '/docs/intro', '/docs/category/get-started', '/docs/category/guides', '/docs/reference/settings'],
 };
@@ -65,22 +67,6 @@ const SEARCH_PROBES = [
   { query: 'change the locale', expect: /locale|resource-wrapping/ },
 ];
 
-// C1: the preferred term, then the variants to avoid, as [label, pattern]. Checked
-// outside code blocks, and in navbar and footer labels. proseOnly terms are also
-// skipped inside inline code, links and JSX. The changelog and migration guide are
-// left out: they record names as they were.
-const TERMS = [
-  { preferred: 'ScreenshotRule', avoid: [['ScreenshotTestRule', /\bScreenshotTestRule\b/g]] },
-  { preferred: 'SD card', avoid: [['SDCard', /\bSDCard\b/g], ['SDCARD', /\bSDCARD\b/g], ['SD Card', /\bSD Card\b/g]] },
-  { preferred: 'Gradle Managed Device', avoid: [['Gradle managed device', /\b[Gg]radle managed devices?\b/g]] },
-  { preferred: 'Changelog', avoid: [['Change Log', /\bChange Log\b/g]] },
-  { preferred: 'IntelliJ', avoid: [['Intellij', /\bIntellij\b/g]] },
-  { preferred: 'Gradle', avoid: [['gradle (lower case, in prose)', /(?<![\w./:-])gradle(?![\w./-])/g]], proseOnly: true },
-];
-
-// L3: languages treated as console output.
-const CONSOLE_LANGS = ['shell-session', 'console', 'text', 'plaintext', 'log', 'output', ''];
-
 // T3: signs that a page has not kept up with the project. Counted by kind.
 const STALE_MARKERS = [
   { label: 'Gradle 7 console output', re: /docs\.gradle\.org\/7\.|incompatible with Gradle 8\.0/g },
@@ -90,26 +76,6 @@ const STALE_MARKERS = [
   { label: '"Apple M1" instead of Apple silicon', re: /\bApple M1\b/g },
   { label: 'Says tests extend ActivityTestRule', re: /tests extend \[?ActivityTestRule/gi },
 ];
-
-// Y1: known misspellings. Add any new ones you find.
-const MISSPELLINGS = [
-  'accomodate', 'accross', 'acheive', 'adress', 'arguement', 'begining', 'beleive', 'calender',
-  'commited', 'compatability', 'definately', 'dependancy', 'embarass', 'enviroment', 'existant',
-  'existance', 'gralde', 'independant', 'instantiatiation', 'lenght', 'neccessary', 'occured',
-  'occurence', 'paramater', 'paramaters', 'persistant', 'preferrable', 'publically', 'recieve',
-  'reccomend', 'recomend', 'refered', 'retreive', 'scaneario', 'seperate', 'sucess', 'succesful',
-  'successfull', 'teh', 'truely', 'untill', 'visable', 'wich', 'writting',
-];
-
-// Y2: filler words, counted per 1,000 words of prose.
-const FILLER = /\b(easily|simply|seamless(?:ly)?|obviously|of course|just)\b/gi;
-
-// C2: first words that make a title imperative.
-const IMPERATIVE = new Set(('add apply avoid build capture change check choose clear compare configure create ' +
-  'customize debug define diagnose disable enable exclude fix force generate get handle ignore increase inject ' +
-  'install integrate keep learn limit match migrate mock pass perform place prepare provide pull read record ' +
-  'remove replace review run select set share specify split start take test troubleshoot turn understand update ' +
-  'use verify wait write').split(' '));
 
 // ---------------------------------------------------------------------------
 // The rubric. Keep names, anchors and weights in step with README.md.
@@ -411,7 +377,7 @@ function scanSource() {
       if (b.lines.length > 40 && CONSOLE_LANGS.includes(b.lang) && !/changelog/.test(p.rel)) fences.long.push({ page: p.rel, lang: b.lang || 'none', lines: b.lines.length });
     }
     for (const line of p.text.split('\n')) {
-      if (/^\s*\*\*[^*]*\b(build\.gradle(\.kts)?|settings\.gradle(\.kts)?|AndroidManifest\.xml|libs\.versions\.toml|gradle\.properties)\b[^*]*\*\*\s*$/i.test(line)) pseudoLabels.push(`${p.rel}: ${line.trim()}`);
+      if (PSEUDO_LABEL.test(line)) pseudoLabels.push(`${p.rel}: ${line.trim()}`);
     }
   }
 
@@ -531,34 +497,10 @@ function scanSource() {
 function parseDoc(file) {
   const rel = path.relative(CONTENT, file).split(path.sep).join('/');
   const raw = fs.readFileSync(file, 'utf8');
-  const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
-  const fm = {};
-  if (fmMatch) for (const line of fmMatch[1].split(/\r?\n/)) { const kv = line.match(/^([\w-]+):\s*(.*)$/); if (kv) fm[kv[1]] = kv[2].trim(); }
-  const body = fmMatch ? raw.slice(fmMatch[0].length) : raw;
-  const blocks = []; const kept = []; const headings = [];
-  let code = null; let skipping = false;
-  for (const line of body.split(/\r?\n/)) {
-    const fence = line.match(/^\s*(`{3,}|~{3,})\s*(.*)$/);
-    if (code) {
-      if (fence && fence[1][0] === code.marker[0] && fence[1].length >= code.marker.length && !fence[2].trim()) { blocks.push(code); code = null; } else code.lines.push(line);
-      continue;
-    }
-    if (fence) { const info = fence[2].trim(); code = { marker: fence[1], info, lang: (info.split(/\s+/)[0] || '').toLowerCase(), lines: [] }; continue; }
-    if (skipping) { if (!line.trim()) skipping = false; continue; }
-    if (/^import\s/.test(line)) continue;
-    if (/^export\s/.test(line)) { skipping = true; continue; }
-    const h = line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
-    if (h) headings.push({ level: h[1].length, text: h[2] });
-    kept.push(line);
-  }
-  const text = kept.join('\n');
-  const prose = kept.filter((l) => !/^#{1,6}\s/.test(l) && !/^\s*\|/.test(l) && !/^\s*:::/.test(l)).join('\n')
-    .replace(/`[^`\n]*`/g, ' ')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>\n]*>/g, ' ')
-    .replace(/https?:\/\/\S+/g, ' ')
-    .replace(/&nbsp;/g, ' ');
+  const { fm, blocks, kept, headings } = splitMarkdown(raw);
+  const lines = kept.map((k) => k.text);
+  const text = lines.join('\n');
+  const prose = cleanProse(lines);
   const h1 = fm.title || (headings.find((x) => x.level === 1) || {}).text || '';
   return { rel, raw, fm, blocks, text, prose, headings, h1 };
 }
