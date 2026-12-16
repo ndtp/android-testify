@@ -15,7 +15,7 @@ See [_Change text & display settings_ <OpenNew />](https://support.google.com/ac
 _Example Test:_
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 class MainActivityScreenshotTest {

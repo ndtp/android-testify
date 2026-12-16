@@ -20,7 +20,7 @@ Note that it's not generally recommended to use complex Espresso actions with yo
 
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 class MainActivityScreenshotTest {

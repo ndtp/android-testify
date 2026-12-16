@@ -38,13 +38,13 @@ open class TestHarnessActivity : AppCompatActivity(), TestifyResourcesOverride {
 
 ### ActivityTestRule vs. ActivityScenarioRule
 
-With an Activity which implements `TestifyResourcesOverride`, and if you are using `ScreenshotRule` (a subclass of `ActivityTestRule`), you can configure the `locale` field on method on the `ScreenshotTestRule`. `TestifyConfiguration.locale` can be set to any valid [java.util.Locale <OpenNew/>](https://docs.oracle.com/javase/7/docs/api/java/util/Locale.html) instance.
+With an Activity which implements `TestifyResourcesOverride`, and if you are using `ScreenshotRule` (a subclass of `ActivityTestRule`), you can configure the `locale` field on method on the `ScreenshotRule`. `TestifyConfiguration.locale` can be set to any valid [java.util.Locale <OpenNew/>](https://docs.oracle.com/javase/7/docs/api/java/util/Locale.html) instance.
 
 If you are using `ScreenshotScenarioRule` (which works in conjunction with `ActivityScenarioRule`), you must use the `overrideResourceConfiguration` helper method. This method must be called before the activity is launched.
 
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 class TestLocaleActivityTest {

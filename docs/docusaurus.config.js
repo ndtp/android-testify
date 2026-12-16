@@ -41,17 +41,11 @@ const config = {
             },
           },
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/ndtp/android-testify/tree/issue-12/docusaurus/docs/',
+          editUrl: 'https://github.com/ndtp/android-testify/edit/main/docs/',
         },
         blog: {
           showReadingTime: true,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/ndtp/android-testify/tree/issue-12/docusaurus/docs/',
+          editUrl: 'https://github.com/ndtp/android-testify/edit/main/docs/',
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
@@ -73,6 +67,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'img/social-card.png',
       algolia: {
         // The application ID provided by Algolia
         appId: 'HRW7HBODJM',

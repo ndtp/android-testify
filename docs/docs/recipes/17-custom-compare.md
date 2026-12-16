@@ -34,7 +34,7 @@ You can customize the algorithm used to compare the captured bitmap against the 
 In this example, we build a very simple `ComporeMethod`, `ignoreDifferences()`, which will ignore all differences found in your images.
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @ScreenshotInstrumentation

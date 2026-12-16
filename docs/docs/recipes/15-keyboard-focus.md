@@ -12,7 +12,7 @@ In order to place the keyboard focus on a specific `View`, configure the `focusT
 
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @ScreenshotInstrumentation

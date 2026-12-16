@@ -20,7 +20,7 @@ Before you migrate, bring your app up to date. We recommend updating your projec
 1. Create a new working git branch for your project.
     
     ex. `git checkout -b upgrade-to-testify-2.0`
-2. In your `build.gradle`, ensure you are currently using the 1.2.0-alpha01 version of Testify. Check that the `classpath` entry for Testify is set to `com.shopify.testify:plugin:1.2.0-alpha01`. If not, update to version 1.2.0-alpha01, resync your gralde project, and fix any build errors in your project.
+2. In your `build.gradle`, ensure you are currently using the 1.2.0-alpha01 version of Testify. Check that the `classpath` entry for Testify is set to `com.shopify.testify:plugin:1.2.0-alpha01`. If not, update to version 1.2.0-alpha01, resync your Gradle project, and fix any build errors in your project.
 3. Update to Testify 2.0.0-alpha01. In your root `build.gradle` file, change the `classpath` entry for Testify to `dev.testify:plugin:2.0.0-alpha01`. Resync your gradle configuration.
 4. Perform a global find & replace in your entire project. Replace all instances of `com.shopify.testify` with `dev.testify`.
 5. Build your project and run your tests.

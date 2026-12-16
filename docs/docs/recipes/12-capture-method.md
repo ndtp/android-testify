@@ -45,7 +45,7 @@ Or, you can specify one of the provided methods from the `dev.testify.core.proce
 
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @ScreenshotInstrumentation

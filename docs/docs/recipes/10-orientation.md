@@ -7,7 +7,7 @@ Use the `orientation` configuration to select between portrait and landscape mod
 Testify will use the orientation of the screen as the key for the baseline images. For example, the baseline images for portrait screenshots taken on a Pixel 3a device will be written to the `29-1080x2220@440dp-en_US` directory, while a landscape screenshot taken on the same device will be written to `29-2220x1080@440dp-en_US`.
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @TestifyLayout(R.layout.view_client_details)

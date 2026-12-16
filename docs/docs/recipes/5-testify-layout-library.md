@@ -17,7 +17,7 @@ This annotation parameter is provided to allow for loading of resources from Lib
 :::
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 class MainActivityScreenshotTest {

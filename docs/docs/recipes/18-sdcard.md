@@ -5,7 +5,7 @@ import OpenNew from '@site/static/img/open_new.svg';
 
 By default, Testify will write baseline images to the `data/data/com.application.package/app_images/` directory of your device emulator.
 
-Some [Continuous Integration <OpenNew />](https://en.wikipedia.org/wiki/Continuous_integration) environments may have access restrictions that prohibit Testify from writing files to this default location. In such situations, it may be preferrable to direct Testify to write baseline images to the device SDCard.
+Some [Continuous Integration <OpenNew />](https://en.wikipedia.org/wiki/Continuous_integration) environments may have access restrictions that prohibit Testify from writing files to this default location. In such situations, it may be preferable to direct Testify to write baseline images to the device SDCard.
 
 
 ### Configuring the Gradle Plugin to write to the SDCard

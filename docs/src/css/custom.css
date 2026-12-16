@@ -1,33 +1,31 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Global styles. The classic theme uses Infima: https://infima.dev
+ *
+ * Every shade of the primary colour is the base colour mixed with black (dark)
+ * or white (light), so they all share one hue. The light-mode base is darker
+ * than the dark-mode one so that links reach WCAG AA contrast (4.5:1) on both
+ * backgrounds: #6f4f99 is 6.45:1 on white, #9d80b5 is 5.07:1 on #1b1b1d.
  */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #9d80b5;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-color-primary: #6f4f99;
+  --ifm-color-primary-dark: #64478a;
+  --ifm-color-primary-darker: #5e4382;
+  --ifm-color-primary-darkest: #4e376b;
+  --ifm-color-primary-light: #7d61a3;
+  --ifm-color-primary-lighter: #8569a8;
+  --ifm-color-primary-lightest: #9a84b8;
   --ifm-code-font-size: 95%;
-    --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
   --ifm-color-primary: #9d80b5;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary-dark: #8d73a3;
+  --ifm-color-primary-darker: #856d9a;
+  --ifm-color-primary-darkest: #6e5a7f;
+  --ifm-color-primary-light: #a78dbc;
+  --ifm-color-primary-lighter: #ac93c0;
+  --ifm-color-primary-lightest: #baa6cb;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --prism-background-color: #ff0000;
 }
-
-/* #9d80b5 */

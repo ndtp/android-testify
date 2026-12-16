@@ -31,7 +31,7 @@ export default function Home() {
   return (
     <Layout
       title={`${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />">
+      description="Testify adds screenshot tests to your Android instrumentation tests, for Views and Jetpack Compose, to catch visual regressions.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

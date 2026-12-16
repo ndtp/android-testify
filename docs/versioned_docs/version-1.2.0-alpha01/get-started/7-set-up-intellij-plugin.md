@@ -1,6 +1,6 @@
 # Install and use the Android Studio Plugin
 
-<img width="720px" src="../../img/screenshot_19166.jpg"/>
+<img width="720px" alt="The Testify plugin in Android Studio" src={require('@site/static/img/screenshot_19166.jpg').default} />
 
 Testify screenshot tests are built on top of Android Instrumentation tests and so already integrate seamlessly with existing test suites. Screenshots can be captured directly from within Android Studio or using the Gradle command-line tools.
 
@@ -15,4 +15,4 @@ This plugin will enhance the developer experience by adding fully integrated IDE
 - Reveal the baseline image in Android Studio
 - Delete the baseline image from your project
 
-<a href="https://plugins.jetbrains.com/plugin/19166-android-testify--screenshot-instrumentation-tests"><img width="300px" alt="Get from Marketplace" src="../../img/get.png"/></a>
+<a href="https://plugins.jetbrains.com/plugin/19166-android-testify--screenshot-instrumentation-tests"><img width="300px" alt="Get from Marketplace" src={require('@site/static/img/get.png').default} /></a>

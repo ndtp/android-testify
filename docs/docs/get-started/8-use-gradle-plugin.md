@@ -8,135 +8,15 @@ Applying the Testify Gradle Plugin to your projects automatically configures and
 
 ### Gradle extension
 
-Testify supports the following configuration options:
-
-<dl>
-  <dt><b><code>autoImplementLibrary</code></b></dt>
-  <dd>
-    Automatically add the <code>dev.testify:testify</code> dependency to your <code>androidTest</code> configuration, or to <code>implementation</code> in a test-only module. Defaults to <code>true</code>
-  </dd>
-<dt><b><code>baselineSourceDir</code></b></dt>
-
-<dd>The directory on the client host machine that contain the original baseline images under version control. This value defaults to the <code>src/androidTest/assets</code> directory, or <code>src/main/assets</code> in a test-only module.</dd>
-
-<dt><b><code>installAndroidTestTask</code></b></dt>
-
-<dd>The Gradle task used to install the Android Test APK. In most cases, this value is automatically inferred from the project configuration and is typically <code>installDebugAndroidTest</code>. A test-only module has no such task.</dd>
-
-<dt><b><code>installTask</code></b></dt>
-
-<dd>The Gradle task used to install the Application Under Test APK. In most cases, this value is automatically inferred from the project configuration and is typically <code>installDebug</code>. In a test-only module, this installs the module's own test APK, and Testify also installs the app under test with the <code>targetProjectPath</code> project's install task.</dd>
-
-<dt><b><code>isRecordMode</code></b></dt>
-
-<dd>Indicates that screenshotTest/screenshotRecord should never fail and always record new baseline images. Default is <code>false</code>.</dd>
-
-<dt><b><code>moduleName</code></b></dt>
-
-<dd>The name of the module under test. This value is inferred automatically and should not normally be modified by the user.</dd>
-
-<dt><b><code>pullWaitTime</code></b></dt>
-
-<dd>The length of time to sleep in milliseconds after pulling files from the device. Used to allow time for the local file system to complete write operations. Defaults to 0.</dd>
-
-<dt><b><code>rootDestinationDirectory</code></b></dt>
-
-<dd>The root directory containing the screenshots on the test device. Used when pulling files from the device. This value is automatically set.</dd>
-
-<dt><b><code>screenshotAnnotation</code></b></dt>
-
-<dd>The annotation used by ScreenshotTestTask as an argument to <code>adb shell am instrument</code> to filter tests being run. See <a href="https://developer.android.com/studio/test/command-line#run-tests-with-adb">https://developer.android.com/studio/test/command-line#run-tests-with-adb</a>. Defaults to <code>dev.testify.annotation.ScreenshotInstrumentation</code></dd>
-
-<dt><b><code>targetPackageId</code></b></dt>
-
-<dd>The package ID for the APK under test. For a typical application, testify requires two APKs: the target apk under test, and a test apk containing your tests. e.g. <code>com.testify.example</code></dd>
-
-<dt><b><code>testPackageId</code></b></dt>
-
-<dd>The package ID for the test APK. For a typical application, testify requires two APKs: the target apk under test, and a test apk containing your tests. e.g. <code>com.testify.example.test</code></dd>
-
-<dt><b><code>testRunner</code></b></dt>
-
-<dd>The AndroidJUnitRunner to use when running your instrumented tests. In most cases, this is inferred from your project configuration automatically and is typically <code>androidx.test.runner.AndroidJUnitRunner</code>. See <a href="https://developer.android.com/training/testing/instrumented-tests#set-testing">https://developer.android.com/training/testing/instrumented-tests#set-testing</a></dd>
-
-<dt><b><code>useSdCard</code></b></dt>
-
-<dd>Instructs Testify to write screenshots to the SDCARD directory. See <a href="https://ndtp.github.io/android-testify/docs/recipes/sdcard#configuring-the-gradle-plugin-to-write-to-the-sdcard">https://ndtp.github.io/android-testify/docs/recipes/sdcard#configuring-the-gradle-plugin-to-write-to-the-sdcard</a>. Defaults to false.</dd>
-
-<dt><b><code>useTestStorage</code></b></dt>
-
-<dd>Instructs Testify to save screenshots to the Test Storage. See <a href="https://developer.android.com/reference/androidx/test/services/storage/TestStorage">https://developer.android.com/reference/androidx/test/services/storage/TestStorage</a>. Defaults to false.</dd>
-
-</dl>
+The `testify { }` block accepts the settings listed in [Settings reference: In the build file](../settings.md#in-the-build-file). To see the values the plugin will use, including the inferred ones, run the [`testifySettings`](#testifysettings) task.
 
 ### Command-line properties
 
-Gradle project properties can be used to set values on the Testify Gradle Plugin from the command-line.
-They can be set from the command line using the `-P` / `--project-prop` environment option.
+Set Gradle project properties with `-P` to target a test class, a test method, a shard, a device or a user. See [Settings reference: On the command line](../settings.md#on-the-command-line) for the full list.
 
-See https://docs.gradle.org/current/userguide/project_properties.html
-
-<dl>
-<dt><b><code>device</code></b></dt>
-
-<dd>Index of the Testify Device to target for the command. Use <code>./gradlew testifyDevices</code> to see a list of eligible devices.</dd>
-
-<dt><b><code>reportFileName</code></b></dt>
-
-<dd>Override the default file name used locally when copying the file.</dd>
-
-<dt><b><code>reportPath</code></b></dt>
-
-<dd>Override the default path to copy the report file to.</dd>
-
-<dt><b><code>shardCount, shardIndex</code></b></dt>
-<dd>
-  If you need to parallelize the execution of your tests, sharing them across multiple devices to make them run faster, you can split them into groups, or shards. The test runner supports splitting a single test suite into multiple shards, so you can easily run tests belonging to the same shard together as a group. Each shard is identified by an index number.
-  When running tests, use the <code>-PshardCount</code> option to specify the number of separate shards to create and the <code>-PshardIndex</code> option to specify which shard to run.
-
-  <dl>
-    <dt><b><code>shardCount</code></b></dt>
-    <dd>Specifies the total number of shards into which the test suite is divided</dd>
-    <dt><b><code>shardIndex</code></b></dt>
-    <dd>Identifies the specific shard to be executed, with an index ranging from 0 to `shardCount` - 1.</dd>
-  </dl>
-</dd>
-
-<dt><b><code>testClass</code></b></dt>
-
-<dd>
-Run all tests in the specified class. Class name should be fully qualified.
-
-  ```shell-session
-
-  ./gradlew FlixSample:screenshotTest -PtestClass=dev.testify.samples.flix.ui.common.composables.CreditStripScreenshotTest
-
-  ```
-
-</dd>
-
-<dt><b><code>testName</code></b></dt>
-
-<dd>
-  Run the specific test case. Must be used in conjunction with <code>testClass</code>.
-
-  ```shell-session
-
-  ./gradlew FlixSample:screenshotTest -PtestName=longCreditStrip -PtestClass=dev.testify.samples.flix.ui.common.composables.CreditStripScreenshotTest
-
-  ```
-</dd>
-
-<dt><b><code>user</code></b></dt>
-
-<dd>Specify the user ID for multi-user testing. See <a href="https://source.android.com/docs/devices/admin/multi-user-testing">https://source.android.com/docs/devices/admin/multi-user-testing</a></dd>
-
-<dt><b><code>verbose</code></b></dt>
-
-<dd>Print verbose console output. Useful for debugging purposes.</dd>
-
-</dl>
-
+```shell-session
+$ ./gradlew app:screenshotTest -PtestClass=com.example.MainActivityScreenshotTest -PtestName=default
+```
 
 ## Core Tasks
 
@@ -494,7 +374,7 @@ BUILD SUCCESSFUL in 1s
 ### reportPull
 
 Pull the report file from the device and wait for it to be committed to disk.
-You can customize the destination path and file name for the report file by providing the `reportFileName` or `reportPath` paramaters to the gradle command.
+You can customize the destination path and file name for the report file by providing the `reportFileName` or `reportPath` parameters to the gradle command.
 
 - `reportFileName` :  Override the default file name used locally when copying the file.
 - `reportPath` : Override the default path to copy the report file to.

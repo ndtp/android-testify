@@ -13,7 +13,7 @@ Do not enable this permanently on your tests as it will dramatically increase yo
 :::
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @ScreenshotInstrumentation

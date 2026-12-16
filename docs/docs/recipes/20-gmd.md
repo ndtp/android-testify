@@ -75,7 +75,7 @@ To generate new baseline there are two options:
 1. Apply necessary configuration on the `ScreenshotRule`:
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @get:Rule

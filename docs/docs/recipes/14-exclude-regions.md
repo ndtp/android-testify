@@ -12,7 +12,7 @@ This comparison mechanism is slower than the default.
 :::
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @ScreenshotInstrumentation

@@ -9,7 +9,7 @@ For these cases, you can use the `setScreenshotViewProvider` to specify which `V
 Using `setScreenshotViewProvider`, you must return a `View` reference which will be used by Testify to narrow the bitmap to only that View.
 
 <Tabs>
-<TabItem value="test" label="ScreenshotTestRule">
+<TabItem value="test" label="ScreenshotRule">
 
 ```kotlin
 @TestifyLayout(R.layout.view_client_details)

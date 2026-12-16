@@ -24,7 +24,7 @@ Please also see [_Accounting for platform differences_](../../blog/platform-diff
 :::
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
     @TestifyLayout(R.layout.view_client_details)

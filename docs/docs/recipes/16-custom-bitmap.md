@@ -39,7 +39,7 @@ In this example, we add the wordmark _Testify_ and the test name to the bottom o
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @ScreenshotInstrumentation

@@ -10,7 +10,7 @@ To provide extras to your Activity, you can implement the `addIntentExtras` meth
 If you are using `ScreenshotScenarioRule`, you should use the built-in Intent support provided by [`ActivityScenarioRule`<OpenNew/>](https://developer.android.com/reference/androidx/test/ext/junit/rules/ActivityScenarioRule#ActivityScenarioRule(android.content.Intent)).
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 class MainActivityScreenshotTest {

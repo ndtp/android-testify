@@ -14,7 +14,7 @@ The software rendering pipeline on Android does not produce the same results as 
 :::
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 @ScreenshotInstrumentation

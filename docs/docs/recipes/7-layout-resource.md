@@ -7,7 +7,7 @@ As an alternative to using the `TestifyLayout` annotation, you may also specific
 You can pass a `R.layout.*` resource ID to `setTargetLayoutId` on the `ScreenshotRule`.
 
 <Tabs>
-<TabItem value="rule" label="ScreenshotTestRule">
+<TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
 class MainActivityScreenshotTest {
