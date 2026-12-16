@@ -63,7 +63,7 @@ The helper extension method `launchComposableTestActivity` is provided to simpli
 
 [ActivityTestRule is deprecated](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule)
 
-Use **androidx.test.core.app.ActivityScenario** instead with [**ComposableScreenshotScenarioRule**](#screenshotscenariorule).
+Use **androidx.test.core.app.ActivityScenario** instead with [**ComposableScreenshotScenarioRule**](#composablescreenshotscenariorule).
 
 :::
 

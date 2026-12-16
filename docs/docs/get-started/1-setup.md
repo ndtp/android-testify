@@ -2,9 +2,7 @@
 
 Before building your screenshot test with Testify, make sure to set a dependency reference to the Testify plugin:
 
-**Root build.gradle**
-
-```groovy
+```groovy title="build.gradle"
 plugins {
     id("dev.testify") version "6.0.0" apply false
 }
@@ -14,8 +12,7 @@ plugins {
 
 Ensure that `mavenCentral()` is available to both `pluginManagement` and `dependencyResolutionManagement`.
 
-**Application build.gradle**
-```groovy
+```groovy title="app/build.gradle"
 plugins {
     id("dev.testify")
 }

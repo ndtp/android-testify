@@ -2,11 +2,7 @@
 title:  Gradle Managed Devices Support
 description:  Gradle Managed Devices Support in Android Testify
 slug: gradle-managed-device
-authors:
-  - name: Daniel Jette
-    title: Core Contributor to Android Testify
-    url: https://github.com/DanielJette
-    image_url: https://github.com/DanielJette.png
+authors: danieljette
 tags: [gradle managed device, customization]
 hide_table_of_contents: false
 ---
@@ -16,6 +12,8 @@ import OpenNew from '@site/static/img/open_new.svg';
 # Announcing New Feature: Gradle Managed Devices Support in Android Testify
 
 We're thrilled to unveil an exciting addition to Android Testify, our open source project revolutionizing the way you conduct screenshot tests for your Android applications. Introducing **Gradle Managed Devices Support**, a feature designed to streamline your testing process and enhance the overall efficiency of your UI testing suite.
+
+<!-- truncate -->
 
 
 ---

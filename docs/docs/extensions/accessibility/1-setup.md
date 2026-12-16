@@ -6,9 +6,7 @@
 
 In order to use the Android Testify Accessibility Checks extension, you must first configure the Testify Plugin on your project. To set up Testify for your project, please refer to the [Getting Started](../../get-started/1-setup.md) guide.
 
-**Root build.gradle**
-
-```groovy
+```groovy title="build.gradle"
 plugins {
     id("dev.testify") version "6.0.0" apply false
 }
@@ -22,8 +20,7 @@ Ensure that `mavenCentral()` is available to both `pluginManagement` and `depend
 
 The Android Testify Accessibility Checks extension is packaged as a separate artifact. You must add an `androidTestImplementation` statement to your `build.gradle` file to import it.
 
-**Application build.gradle**
-```groovy
+```groovy title="app/build.gradle"
 dependencies {
     androidTestImplementation "dev.testify:testify-accessibility:6.0.0"
 }

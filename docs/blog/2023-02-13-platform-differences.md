@@ -2,11 +2,7 @@
 title: Accounting for platform differences
 description: This is my first post on Docusaurus 2.
 slug: platform-differences
-authors:
-  - name: Daniel Jette
-    title: Core Contributor to Android Testify
-    url: https://github.com/DanielJette
-    image_url: https://github.com/DanielJette.png
+authors: danieljette
 tags: [differences, customization]
 hide_table_of_contents: false
 ---

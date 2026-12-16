@@ -5,6 +5,10 @@
  * or white (light), so they all share one hue. The light-mode base is darker
  * than the dark-mode one so that links reach WCAG AA contrast (4.5:1) on both
  * backgrounds: #6f4f99 is 6.45:1 on white, #9d80b5 is 5.07:1 on #1b1b1d.
+ *
+ * The dark rule uses html[data-theme='dark'] rather than [data-theme='dark']:
+ * the CSS minifier can move it above :root, and with equal specificity the
+ * light colours would then win.
  */
 
 :root {
@@ -19,7 +23,7 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-[data-theme='dark'] {
+html[data-theme='dark'] {
   --ifm-color-primary: #9d80b5;
   --ifm-color-primary-dark: #8d73a3;
   --ifm-color-primary-darker: #856d9a;

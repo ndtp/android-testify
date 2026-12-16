@@ -2,11 +2,7 @@
 title: Testify Embraces Semantic Versioning
 description: Testify is gearing up for a significant change in its release strategy.
 slug: semantic-versioning
-authors:
-  - name: Daniel Jette
-    title: Core Contributor to Android Testify
-    url: https://github.com/DanielJette
-    image_url: https://github.com/DanielJette.png
+authors: danieljette
 tags: [versioning, releases]
 hide_table_of_contents: true
 ---
@@ -14,6 +10,8 @@ hide_table_of_contents: true
 # Testify Embraces Semantic Versioning
 
 Testify, the open-source library for Android Screenshot Testing, is gearing up for a significant change in its release strategy. We are excited to announce the adoption of Semantic Versioning, a standardized versioning system that promises to bring more clarity and efficiency to Testify's development process.
+
+<!-- truncate -->
 
 ---
 
