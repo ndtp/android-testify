@@ -18,30 +18,7 @@ It is frequently desirable to exclude these elements from the comparison. Testif
 
 ### Example
 
-<Tabs>
-<TabItem value="test" label="ScreenshotRule">
-
-```kotlin
-class FullscreenCaptureTest {
-
-    @get:Rule
-    val rule = ScreenshotRule(MainActivity::class.java)
-
-    @ScreenshotInstrumentation
-    @Test
-    fun fullscreen() {
-        rule
-            .captureFullscreen()        // Set the fullscreen capture method
-            .configure {
-                excludeSystemUi()       // Exclude the navigation bar and status bar areas from the comparison
-            }
-            .setExactness(0.95f)        // Allow a 5% variation in color
-            .assertSame()
-    }
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -64,6 +41,29 @@ class FullscreenCaptureTest {
                 }
                 .assertSame()
             }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+class FullscreenCaptureTest {
+
+    @get:Rule
+    val rule = ScreenshotRule(MainActivity::class.java)
+
+    @ScreenshotInstrumentation
+    @Test
+    fun fullscreen() {
+        rule
+            .captureFullscreen()        // Set the fullscreen capture method
+            .configure {
+                excludeSystemUi()       // Exclude the navigation bar and status bar areas from the comparison
+            }
+            .setExactness(0.95f)        // Allow a 5% variation in color
+            .assertSame()
     }
 }
 ```

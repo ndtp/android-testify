@@ -46,7 +46,30 @@ With an Activity which implements `TestifyResourcesOverride`, and if you are usi
 If you are using `ScreenshotScenarioRule` (which works in conjunction with `ActivityScenarioRule`), you must use the `overrideResourceConfiguration` helper method. This method must be called before the activity is launched.
 
 
-<Tabs>
+<Tabs groupId="rule">
+<TabItem value="scenario" label="ScreenshotScenarioRule">
+
+```kotlin
+class MainActivityScreenshotTest {
+
+    @get:Rule val rule = ScreenshotScenarioRule()
+
+    @ScreenshotInstrumentation
+    @TestifyLayout(R.layout.view_client_details)
+    @Test
+    fun testLocaleFrance() {
+        overrideResourceConfiguration<TestLocaleHarnessActivity>(locale = Locale.FRANCE)
+
+        launchActivity<TestLocaleHarnessActivity>().use { scenario ->
+            rule
+                .withScenario(scenario)
+                .assertSame()
+        }
+    }
+}
+```
+
+</TabItem>
 <TabItem value="rule" label="ScreenshotRule">
 
 ```kotlin
@@ -71,36 +94,13 @@ class TestLocaleActivityTest {
 ```
 
 </TabItem>
-<TabItem value="scenario" label="ScreenshotScenarioRule">
-
-```kotlin
-class MainActivityScreenshotTest {
-
-    @get:Rule val rule = ScreenshotScenarioRule()
-
-    @ScreenshotInstrumentation
-    @TestifyLayout(R.layout.view_client_details)
-    @Test
-    fun testLocaleFrance() {
-        overrideResourceConfiguration<TestLocaleHarnessActivity>(locale = Locale.FRANCE)
-
-        launchActivity<TestLocaleHarnessActivity>().use { scenario ->
-            rule
-                .withScenario(scenario)
-                .assertSame()
-        }
-    }
-}
-```
-
-</TabItem>
 </Tabs>
 
 ### Right-to-left layouts
 
 Setting a right-to-left locale, such as Arabic (`ar`) or Hebrew (`he`), also mirrors your layout. Android derives the layout direction from the locale, so views positioned with `start` and `end` swap sides, just as they do on a device set to that language.
 
-<Tabs>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin

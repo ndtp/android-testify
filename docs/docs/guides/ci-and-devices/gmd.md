@@ -16,15 +16,17 @@ When using a Gradle Managed Device, you must use the [Test storage service <Open
 
 ### Adding Gradle managed device configuration to build file
 
-To create new Gradle managed device add it's definition to the `build.gradle` file:
+To create a Gradle Managed Device, add its definition to your app module's build file:
 
-```groovy
+<Tabs groupId="gradle-dsl">
+<TabItem value="kotlin" label="Kotlin DSL">
 
+```kotlin title="app/build.gradle.kts"
 android {
     testOptions {
         managedDevices {
-            devices {
-                NAME_OF_THE_DEVICE(com.android.build.api.dsl.ManagedVirtualDevice) {
+            localDevices {
+                create("myDevice") {
                     device = "Pixel 2"
                     apiLevel = 30
                     systemImageSource = "aosp"
@@ -33,13 +35,53 @@ android {
         }
     }
 }
-
 ```
+
+</TabItem>
+<TabItem value="groovy" label="Groovy">
+
+```groovy title="app/build.gradle"
+android {
+    testOptions {
+        managedDevices {
+            localDevices {
+                myDevice {
+                    device = "Pixel 2"
+                    apiLevel = 30
+                    systemImageSource = "aosp"
+                }
+            }
+        }
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
+AGP 9 removed the older `devices { }` container. Use `localDevices`, which AGP 8 also supports.
 
 In order to receive screenshots after test execution enable `TestStorageService`:
 
-```groovy
+<Tabs groupId="gradle-dsl">
+<TabItem value="kotlin" label="Kotlin DSL">
 
+```kotlin title="app/build.gradle.kts"
+android {
+    defaultConfig {
+        testInstrumentationRunnerArguments["useTestStorageService"] = "true"
+    }
+}
+
+dependencies {
+    androidTestUtil("androidx.test.services:test-services:1.6.0")
+}
+```
+
+</TabItem>
+<TabItem value="groovy" label="Groovy">
+
+```groovy title="app/build.gradle"
 android {
     defaultConfig {
         testInstrumentationRunnerArguments useTestStorageService: "true"
@@ -51,17 +93,35 @@ dependencies {
 }
 ```
 
+</TabItem>
+</Tabs>
+
 With that changes applied, several new Gradle tasks will be added to your project. For a device named _**myDevice**_, then Gradle tasks `myDeviceCheck` and `myDeviceDebugAndroidTest` tasks will be added to your project.
 
 ### Configuring the Testify library
 
 You also need to instruct Testify to use Test Storage to store screenshots and diffs. This is done using Testify plugin configuration by setting the `useTestStorage` Gradle property to `true` :
 
-```groovy
+<Tabs groupId="gradle-dsl">
+<TabItem value="kotlin" label="Kotlin DSL">
+
+```kotlin title="app/build.gradle.kts"
 testify {
     useTestStorage = true
 }
 ```
+
+</TabItem>
+<TabItem value="groovy" label="Groovy">
+
+```groovy title="app/build.gradle"
+testify {
+    useTestStorage = true
+}
+```
+
+</TabItem>
+</Tabs>
 
 ### Running screenshot tests
 
@@ -77,25 +137,7 @@ To generate new baseline there are two options:
 
 1. Apply necessary configuration on the `ScreenshotRule`:
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-@get:Rule
-val rule = ScreenshotRule(ClientListActivity::class.java)
-
-@ScreenshotInstrumentation
-@Test
-fun testMissingBaseline() {
-    rule
-        .configure { 
-            isRecordMode = true
-        }
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -117,15 +159,48 @@ fun testMissingBaseline() {
 ```
 
 </TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@get:Rule
+val rule = ScreenshotRule(ClientListActivity::class.java)
+
+@ScreenshotInstrumentation
+@Test
+fun testMissingBaseline() {
+    rule
+        .configure { 
+            isRecordMode = true
+        }
+        .assertSame()
+}
+```
+
+</TabItem>
 </Tabs>
 
-2. Enable record mode in the `build.gradle` file:
+2. Enable record mode in your app module's build file:
 
-```groovy
+<Tabs groupId="gradle-dsl">
+<TabItem value="kotlin" label="Kotlin DSL">
+
+```kotlin title="app/build.gradle.kts"
+testify {
+    isRecordMode = true
+}
+```
+
+</TabItem>
+<TabItem value="groovy" label="Groovy">
+
+```groovy title="app/build.gradle"
 testify {
     recordMode = true
 }
 ```
+
+</TabItem>
+</Tabs>
 
 :::tip
 

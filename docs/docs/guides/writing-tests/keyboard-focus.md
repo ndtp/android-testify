@@ -14,22 +14,7 @@ See [_Support keyboard navigation_ <OpenNew/>](https://developer.android.com/tra
 In order to place the keyboard focus on a specific `View`, configure the `focusTargetId` property.
 
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-@ScreenshotInstrumentation
-@Test
-fun default() {
-    rule
-        .configure {
-            focusTargetId = R.id.fab
-        }
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -44,6 +29,21 @@ fun default() {
             }
             .assertSame()
     }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@ScreenshotInstrumentation
+@Test
+fun default() {
+    rule
+        .configure {
+            focusTargetId = R.id.fab
+        }
+        .assertSame()
 }
 ```
 

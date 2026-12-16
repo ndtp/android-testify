@@ -22,28 +22,7 @@ Note that it's not generally recommended to use complex Espresso actions with yo
 :::
 
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-class MainActivityScreenshotTest {
-
-    @get:Rule var rule = ScreenshotRule(MainActivity::class.java)
-
-    @TestifyLayout(R.layout.view_edit_text)
-    @ScreenshotInstrumentation
-    @Test
-    fun setEspressoActions() {
-        rule
-            .setEspressoActions {
-                onView(withId(R.id.edit_text)).perform(typeText("Testify"))
-            }
-            .assertSame()
-    }
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -63,6 +42,27 @@ class MainActivityScreenshotTest {
                 }
                 .assertSame()
         }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+class MainActivityScreenshotTest {
+
+    @get:Rule var rule = ScreenshotRule(MainActivity::class.java)
+
+    @TestifyLayout(R.layout.view_edit_text)
+    @ScreenshotInstrumentation
+    @Test
+    fun setEspressoActions() {
+        rule
+            .setEspressoActions {
+                onView(withId(R.id.edit_text)).perform(typeText("Testify"))
+            }
+            .assertSame()
     }
 }
 ```

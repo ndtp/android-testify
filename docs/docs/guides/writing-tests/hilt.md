@@ -4,6 +4,9 @@ sidebar_label: "Composables that use Hilt"
 description: "Screenshot test composables that inject dependencies with Hilt, including hiltViewModel()."
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 import OpenNew from '@site/static/img/open_new.svg';
 
 # Test composables that use Hilt
@@ -26,6 +29,20 @@ Hilt can only inject into activities annotated with `@AndroidEntryPoint`. Testif
 
 In the module's build file, add Hilt's testing library, and run the Hilt compiler on your `androidTest` sources. Use the same Hilt version as your app:
 
+<Tabs groupId="gradle-dsl">
+<TabItem value="kotlin" label="Kotlin DSL">
+
+```kotlin
+dependencies {
+    androidTestImplementation("com.google.dagger:hilt-android-testing:<hilt version>")
+    kspAndroidTest("com.google.dagger:hilt-compiler:<hilt version>")
+    androidTestImplementation("androidx.test:core-ktx:<version>")
+}
+```
+
+</TabItem>
+<TabItem value="groovy" label="Groovy">
+
 ```groovy
 dependencies {
     androidTestImplementation "com.google.dagger:hilt-android-testing:<hilt version>"
@@ -33,6 +50,9 @@ dependencies {
     androidTestImplementation "androidx.test:core-ktx:<version>"
 }
 ```
+
+</TabItem>
+</Tabs>
 
 `core-ktx` provides the `launchActivity` function used below.
 
@@ -50,6 +70,20 @@ class HiltTestRunner : AndroidJUnitRunner() {
 
 Set it as your instrumentation runner. The Testify Gradle Plugin reads this setting, so `screenshotTest` and `screenshotRecord` use the new runner too.
 
+<Tabs groupId="gradle-dsl">
+<TabItem value="kotlin" label="Kotlin DSL">
+
+```kotlin
+android {
+    defaultConfig {
+        testInstrumentationRunner = "com.example.HiltTestRunner"
+    }
+}
+```
+
+</TabItem>
+<TabItem value="groovy" label="Groovy">
+
 ```groovy
 android {
     defaultConfig {
@@ -57,6 +91,9 @@ android {
     }
 }
 ```
+
+</TabItem>
+</Tabs>
 
 ## 3. Create a host activity
 
@@ -69,12 +106,28 @@ class HiltComposableTestActivity : ComposableTestActivity()
 
 Code in the `debug` source set can't see your `androidTest` dependencies, so add Testify to its compile classpath:
 
+<Tabs groupId="gradle-dsl">
+<TabItem value="kotlin" label="Kotlin DSL">
+
+```kotlin
+dependencies {
+    debugCompileOnly("dev.testify:testify-compose:<testify version>")
+    debugCompileOnly("dev.testify:testify:<testify version>")
+}
+```
+
+</TabItem>
+<TabItem value="groovy" label="Groovy">
+
 ```groovy
 dependencies {
     debugCompileOnly "dev.testify:testify-compose:<testify version>"
     debugCompileOnly "dev.testify:testify:<testify version>"
 }
 ```
+
+</TabItem>
+</Tabs>
 
 Both are needed, because `ComposableTestActivity` implements an interface from the core `testify` library. `compileOnly` is enough: when the tests run, the Testify classes come from the test APK, just as they do for `ComposableTestActivity`. Using `debugImplementation` instead adds Testify's own test dependencies to your app, and they can conflict with the versions your `androidTest` sources use.
 

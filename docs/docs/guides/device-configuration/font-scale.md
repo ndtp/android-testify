@@ -17,28 +17,7 @@ See [_Change text & display settings_ <OpenNew />](https://support.google.com/ac
 
 _Example Test:_
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-class MainActivityScreenshotTest {
-
-    @get:Rule var rule = ScreenshotRule(MainActivity::class.java)
-
-    @ScreenshotInstrumentation
-    @TestifyLayout(R.layout.view_client_details)
-    @Test
-    fun testHugeFontScale() {
-        rule
-            .configure {
-                fontScale = 2.0f
-            }
-            .assertSame()
-    }
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -57,6 +36,27 @@ class MainActivityScreenshotTest {
                 .withScenario(scenario)
                 .assertSame()
         }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+class MainActivityScreenshotTest {
+
+    @get:Rule var rule = ScreenshotRule(MainActivity::class.java)
+
+    @ScreenshotInstrumentation
+    @TestifyLayout(R.layout.view_client_details)
+    @Test
+    fun testHugeFontScale() {
+        rule
+            .configure {
+                fontScale = 2.0f
+            }
+            .assertSame()
     }
 }
 ```

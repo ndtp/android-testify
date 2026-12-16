@@ -5,11 +5,13 @@ description: "Install the Testify plugin for Android Studio and run, record and 
 
 <img width="720px" alt="The Testify plugin in Android Studio" src={require('@site/static/img/screenshot_19166.jpg').default} />
 
-Testify screenshot tests are built on top of Android Instrumentation tests and so already integrate seamlessly with existing test suites. Screenshots can be captured directly from within Android Studio or using the Gradle command-line tools.
+The Testify plugin for Android Studio lets you run screenshot tests, record baselines and review screenshots from the editor, without switching to the command line.
 
-Android Studio support relies on the fact that Testify tests extend [ActivityTestRule](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule) and can be invoked using the built-in support for running instrumentation tests with various commands (notably sidebar icons) in Android Studio. With the installation of the Intellij-platform plugin, many common Testify actions can be seamlessly integrated into your IDE. The Testify Android Studio plugin is available for Android Studio Flamingo and greater via the Intellij Marketplace.
+Testify tests are instrumented tests, so Android Studio can already run them. The plugin adds Testify's own commands next to each test marked with `@ScreenshotInstrumentation`, and runs the matching [Gradle tasks](gradle-tasks.md) for you.
 
-This plugin will enhance the developer experience by adding fully integrated IDE UI for all relevant Testify commands:
+The current plugin, 6.1.1, works with Android Studio 2025.2 to 2026.2 (IntelliJ Platform builds 252 to 262). Install it from the JetBrains Marketplace.
+
+The plugin adds these commands:
 
 - Run the Testify screenshot tests
 - Record a new baseline image

@@ -13,27 +13,7 @@ To provide extras to your Activity, you can implement the `addIntentExtras` meth
 
 If you are using `ScreenshotScenarioRule`, you should use the built-in Intent support provided by [`ActivityScenarioRule`<OpenNew/>](https://developer.android.com/reference/androidx/test/ext/junit/rules/ActivityScenarioRule#ActivityScenarioRule(android.content.Intent)).
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-class MainActivityScreenshotTest {
-
-    @get:Rule var rule = ScreenshotRule(MainActivity::class.java)
-
-    @ScreenshotInstrumentation
-    @Test
-    fun default() {
-        rule
-            .addIntentExtras {
-                it.putString("TOOLBAR_TITLE", "addIntentExtras")
-            }
-            .assertSame()
-    }
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -56,6 +36,26 @@ class MainActivityScreenshotTest {
                 .assertSame()
         }
 
+    }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+class MainActivityScreenshotTest {
+
+    @get:Rule var rule = ScreenshotRule(MainActivity::class.java)
+
+    @ScreenshotInstrumentation
+    @Test
+    fun default() {
+        rule
+            .addIntentExtras {
+                it.putString("TOOLBAR_TITLE", "addIntentExtras")
+            }
+            .assertSame()
     }
 }
 ```

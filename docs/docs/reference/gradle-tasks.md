@@ -28,49 +28,10 @@ $ ./gradlew app:screenshotTest -PtestClass=com.example.MainActivityScreenshotTes
 
 Run all the screenshot tests in your app and fail if any differences from the baseline are detected.
 
+Before the tests run, it prepares the device with [`deviceLocale`](#devicelocale), [`deviceTimeZone`](#devicetimezone), [`disableSoftKeyboard`](#disablesoftkeyboard), [`disableStylusInput`](#disablestylusinput) and [`hidePasswords`](#hidepasswords), and installs the app and test APKs. The output below shows only the task itself.
+
 ```shell-session
 $ ./gradlew FlixSample:screenshotTest
-
-
-> Task :FlixSample:deviceLocale
-
-------------------------------------------------------------
-Displays the device locale.
-------------------------------------------------------------
-
-  Current Locale       = en_US
-
-> Task :FlixSample:deviceTimeZone
-
-------------------------------------------------------------
-Displays the time zone currently set on the device
-------------------------------------------------------------
-
-  Time zone            = Atlantic/Reykjavik
-
-> Task :FlixSample:disableSoftKeyboard
-
-------------------------------------------------------------
-Disables the soft keyboard on the device
-------------------------------------------------------------
-
-  Success
-
-> Task :FlixSample:hidePasswords
-
-------------------------------------------------------------
-Hides passwords fully on the device
-------------------------------------------------------------
-
-  Success
-
-> Task :FlixSample:installDebug
-Installing APK 'FlixSample-debug.apk' on 'Testify_Open_Source_Emulator(AVD) - 10' for :FlixSample:debug
-Installed on 1 device.
-
-> Task :FlixSample:installDebugAndroidTest
-Installing APK 'FlixSample-debug-androidTest.apk' on 'Testify_Open_Source_Emulator(AVD) - 10' for :FlixSample:debug-androidTest
-Installed on 1 device.
 
 > Task :FlixSample:screenshotTest
 
@@ -88,190 +49,24 @@ dev.testify.samples.flix.ui.common.composables.MoviePosterScreenshotTest:..
 dev.testify.samples.flix.ui.common.composables.OverviewTextScreenshotTest:..
 dev.testify.samples.flix.ui.common.composables.PrimaryTitleScreenshotTest:..
 dev.testify.samples.flix.ui.common.composables.SecondaryTitleScreenshotTest:..
+dev.testify.samples.flix.ui.homescreen.HomeScreenTest:..
 dev.testify.samples.flix.ui.moviedetails.MovieDetailsScreenshotTest:.
 
-Time: 8.978
+Time: 6.765
 
-OK (20 tests)
+OK (22 tests)
 
-
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 8.0.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-See https://docs.gradle.org/7.5/userguide/command_line_interface.html#sec:command_line_warnings
-
-BUILD SUCCESSFUL in 13s
-177 actionable tasks: 7 executed, 170 up-to-date
+BUILD SUCCESSFUL in 11s
 ```
 
 ### screenshotRecord
 
 Run all the screenshot tests in your app and update the local baseline.
 
+It runs [`screenshotClear`](#screenshotclear), prepares the device as `screenshotTest` does, runs the tests in record mode, and then runs [`screenshotPull`](#screenshotpull) to copy the new baselines into your project. Its output is the output of those tasks.
+
 ```shell-session
 $ ./gradlew FlixSample:screenshotRecord
-
-> Task :FlixSample:deviceLocale
-
-------------------------------------------------------------
-Displays the device locale.
-------------------------------------------------------------
-
-  Current Locale       = en_US
-
-> Task :FlixSample:deviceTimeZone
-
-------------------------------------------------------------
-Displays the time zone currently set on the device
-------------------------------------------------------------
-
-  Time zone            = Atlantic/Reykjavik
-
-> Task :FlixSample:disableSoftKeyboard
-
-------------------------------------------------------------
-Disables the soft keyboard on the device
-------------------------------------------------------------
-
-  Success
-
-> Task :FlixSample:hidePasswords
-
-------------------------------------------------------------
-Hides passwords fully on the device
-------------------------------------------------------------
-
-  Success
-
-> Task :FlixSample:installDebug
-Installing APK 'FlixSample-debug.apk' on 'Testify_Open_Source_Emulator(AVD) - 10' for :FlixSample:debug
-Installed on 1 device.
-
-> Task :FlixSample:installDebugAndroidTest
-Installing APK 'FlixSample-debug-androidTest.apk' on 'Testify_Open_Source_Emulator(AVD) - 10' for :FlixSample:debug-androidTest
-Installed on 1 device.
-
-> Task :FlixSample:screenshotClear
-
-------------------------------------------------------------
-Remove any existing screenshot test images from the device
-------------------------------------------------------------
-
-  No failed screenshots found
-
-> Task :FlixSample:screenshotTestRecord
-
-------------------------------------------------------------
-
-------------------------------------------------------------
-
-
-dev.testify.samples.flix.ComposableScreenshotTest:
-
-        ✓ Recording baseline for ComposableScreenshotTest_default.
-
-dev.testify.samples.flix.ui.common.composables.CastMemberScreenshotTest:
-
-        ✓ Recording baseline for CastMemberScreenshotTest_default.
-
-dev.testify.samples.flix.ui.common.composables.CreditStripScreenshotTest:
-
-        ✓ Recording baseline for CreditStripScreenshotTest_longCreditStrip.
-        ✓ Recording baseline for CreditStripScreenshotTest_emptyCreditStrip.
-        ✓ Recording baseline for CreditStripScreenshotTest_default.
-
-dev.testify.samples.flix.ui.common.composables.GenreStripScreenshotTest:
-
-        ✓ Recording baseline for GenreStripScreenshotTest_lotsOfGenres.
-        ✓ Recording baseline for GenreStripScreenshotTest_default.
-
-dev.testify.samples.flix.ui.common.composables.MetaDataScreenshotTest:
-
-        ✓ Recording baseline for MetaDataScreenshotTest_onlyCertification.
-        ✓ Recording baseline for MetaDataScreenshotTest_onlyReleaseDate.
-        ✓ Recording baseline for MetaDataScreenshotTest_onlyRuntime.
-        ✓ Recording baseline for MetaDataScreenshotTest_default.
-
-dev.testify.samples.flix.ui.common.composables.MoviePosterScreenshotTest:
-
-        ✓ Recording baseline for MoviePosterScreenshotTest_default.
-        ✓ Recording baseline for MoviePosterScreenshotTest_nullPosterUrlImpliesLoading.
-
-dev.testify.samples.flix.ui.common.composables.OverviewTextScreenshotTest:
-
-        ✓ Recording baseline for OverviewTextScreenshotTest_longText.
-        ✓ Recording baseline for OverviewTextScreenshotTest_default.
-
-dev.testify.samples.flix.ui.common.composables.PrimaryTitleScreenshotTest:
-
-        ✓ Recording baseline for PrimaryTitleScreenshotTest_longText.
-        ✓ Recording baseline for PrimaryTitleScreenshotTest_default.
-
-dev.testify.samples.flix.ui.common.composables.SecondaryTitleScreenshotTest:
-
-        ✓ Recording baseline for SecondaryTitleScreenshotTest_longText.
-        ✓ Recording baseline for SecondaryTitleScreenshotTest_default.
-
-dev.testify.samples.flix.ui.moviedetails.MovieDetailsScreenshotTest:
-
-        ✓ Recording baseline for MovieDetailsScreenshotTest_default.
-
-Time: 7.65
-
-OK (20 tests)
-
-> Task :FlixSample:screenshotPull
-
-------------------------------------------------------------
-Pull screenshots from the device and wait for all files to be committed to disk
-------------------------------------------------------------
-
-  Pulling screenshots:
-
-  Source               = ./app_images/screenshots
-  Destination          = /Users/admin/android-testify/Samples/Flix/src/androidTest/assets/
-
-  20 images to be pulled
-    Copying CastMemberScreenshotTest_default...
-    Copying ComposableScreenshotTest_default...
-    Copying CreditStripScreenshotTest_default...
-    Copying CreditStripScreenshotTest_emptyCreditStrip...
-    Copying CreditStripScreenshotTest_longCreditStrip...
-    Copying GenreStripScreenshotTest_default...
-    Copying GenreStripScreenshotTest_lotsOfGenres...
-    Copying MetaDataScreenshotTest_default...
-    Copying MetaDataScreenshotTest_onlyCertification...
-    Copying MetaDataScreenshotTest_onlyReleaseDate...
-    Copying MetaDataScreenshotTest_onlyRuntime...
-    Copying MovieDetailsScreenshotTest_default...
-    Copying MoviePosterScreenshotTest_default...
-    Copying MoviePosterScreenshotTest_nullPosterUrlImpliesLoading...
-    Copying OverviewTextScreenshotTest_default...
-    Copying OverviewTextScreenshotTest_longText...
-    Copying PrimaryTitleScreenshotTest_default...
-    Copying PrimaryTitleScreenshotTest_longText...
-    Copying SecondaryTitleScreenshotTest_default...
-    Copying SecondaryTitleScreenshotTest_longText...
-
-  Ready
-
-> Task :FlixSample:screenshotRecord
-
-------------------------------------------------------------
-Run the screenshot tests and record a new baseline
-------------------------------------------------------------
-
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 8.0.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-See https://docs.gradle.org/7.5/userguide/command_line_interface.html#sec:command_line_warnings
-
-BUILD SUCCESSFUL in 20s
-180 actionable tasks: 13 executed, 167 up-to-date
 ```
 
 ### screenshotPull
@@ -281,7 +76,6 @@ Copy images from the remote directory on your emulator to your local `androidTes
 ```shell-session
 $ ./gradlew FlixSample:screenshotPull
 
-
 > Task :FlixSample:screenshotPull
 
 ------------------------------------------------------------
@@ -291,40 +85,11 @@ Pull screenshots from the device and wait for all files to be committed to disk
   Pulling screenshots:
 
   Source               = ./app_images/screenshots
-  Destination          = /Users/admin/android-testify/Samples/Flix/src/androidTest/assets/
+  Destination          = src/androidTest/assets/
 
-  20 images to be pulled
-    Copying CastMemberScreenshotTest_default...
-    Copying ComposableScreenshotTest_default...
-    Copying CreditStripScreenshotTest_default...
-    Copying CreditStripScreenshotTest_emptyCreditStrip...
-    Copying CreditStripScreenshotTest_longCreditStrip...
-    Copying GenreStripScreenshotTest_default...
-    Copying GenreStripScreenshotTest_lotsOfGenres...
-    Copying MetaDataScreenshotTest_default...
-    Copying MetaDataScreenshotTest_onlyCertification...
-    Copying MetaDataScreenshotTest_onlyReleaseDate...
-    Copying MetaDataScreenshotTest_onlyRuntime...
-    Copying MovieDetailsScreenshotTest_default...
-    Copying MoviePosterScreenshotTest_default...
-    Copying MoviePosterScreenshotTest_nullPosterUrlImpliesLoading...
-    Copying OverviewTextScreenshotTest_default...
-    Copying OverviewTextScreenshotTest_longText...
-    Copying PrimaryTitleScreenshotTest_default...
-    Copying PrimaryTitleScreenshotTest_longText...
-    Copying SecondaryTitleScreenshotTest_default...
-    Copying SecondaryTitleScreenshotTest_longText...
+    Copying InstrumentedTestModuleExampleTest_default...
 
   Ready
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 8.0.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-See https://docs.gradle.org/7.5/userguide/command_line_interface.html#sec:command_line_warnings
-
-BUILD SUCCESSFUL in 4s
-1 actionable task: 1 executed
 ```
 
 ### screenshotClear
@@ -334,43 +99,14 @@ Clear any baseline images that may be remaining on your emulator.
 ```shell-session
 $ ./gradlew FlixSample:screenshotClear
 
-
 > Task :FlixSample:screenshotClear
 
 ------------------------------------------------------------
 Remove any existing screenshot test images from the device
 ------------------------------------------------------------
 
-  20 images to be deleted:
-    x CastMemberScreenshotTest_default
-    x ComposableScreenshotTest_default
-    x CreditStripScreenshotTest_default
-    x CreditStripScreenshotTest_emptyCreditStrip
-    x CreditStripScreenshotTest_longCreditStrip
-    x GenreStripScreenshotTest_default
-    x GenreStripScreenshotTest_lotsOfGenres
-    x MetaDataScreenshotTest_default
-    x MetaDataScreenshotTest_onlyCertification
-    x MetaDataScreenshotTest_onlyReleaseDate
-    x MetaDataScreenshotTest_onlyRuntime
-    x MovieDetailsScreenshotTest_default
-    x MoviePosterScreenshotTest_default
-    x MoviePosterScreenshotTest_nullPosterUrlImpliesLoading
-    x OverviewTextScreenshotTest_default
-    x OverviewTextScreenshotTest_longText
-    x PrimaryTitleScreenshotTest_default
-    x PrimaryTitleScreenshotTest_longText
-    x SecondaryTitleScreenshotTest_default
-    x SecondaryTitleScreenshotTest_longText
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 8.0.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-See https://docs.gradle.org/7.5/userguide/command_line_interface.html#sec:command_line_warnings
-
-BUILD SUCCESSFUL in 1s
-1 actionable task: 1 executed
+  1 images to be deleted:
+    x InstrumentedTestModuleExampleTest_default
 ```
 
 ## Report Tasks
@@ -430,10 +166,12 @@ Displays the locale currently set on the device
 $ ./gradlew FlixSample:deviceLocale
 
 > Task :FlixSample:deviceLocale
+
 ------------------------------------------------------------
-Displays the locale currently set on the device
+Displays the device locale.
 ------------------------------------------------------------
-  Locale               = en_US
+
+  Current Locale       = en_US
 ```
 
 ### deviceTimeZone
@@ -444,9 +182,11 @@ Displays the time zone currently set on the device.
 $ ./gradlew FlixSample:deviceTimeZone
 
 > Task :FlixSample:deviceTimeZone
+
 ------------------------------------------------------------
 Displays the time zone currently set on the device
 ------------------------------------------------------------
+
   Time zone            = America/Toronto
 ```
 
@@ -458,26 +198,28 @@ Disables the soft keyboard on the device. The soft keyboard can interfere with y
 $ ./gradlew FlixSample:disableSoftKeyboard
 
 > Task :FlixSample:disableSoftKeyboard
+
 ------------------------------------------------------------
 Disables the soft keyboard on the device
 ------------------------------------------------------------
-  Success
 
+  Success
 ```
 
 ### disableStylusInput
 
 Disables stylus input on the device. The stylus input method can disrupt screenshots of text input fields, so it's good to turn it off.
 
-```console
-~/: ./gradlew FlixSample:disableStylusInput
+```shell-session
+$ ./gradlew FlixSample:disableStylusInput
 
 > Task :FlixSample:disableStylusInput
+
 ------------------------------------------------------------
 Disables stylus input on the device
 ------------------------------------------------------------
-  Success
 
+  Success
 ```
 
 ### hidePasswords
@@ -488,9 +230,11 @@ Hides passwords fully on the device.
 $ ./gradlew FlixSample:hidePasswords
 
 > Task :FlixSample:hidePasswords
+
 ------------------------------------------------------------
 Hides passwords fully on the device
 ------------------------------------------------------------
+
   Success
 ```
 
@@ -502,9 +246,11 @@ Displays the connected devices.
 $ ./gradlew FlixSample:testifyDevices
 
 > Task :FlixSample:testifyDevices
+
 ------------------------------------------------------------
 Displays Testify devices
 ------------------------------------------------------------
+
   Connected devices    = 1
 ------------------------------------------------------------
   -Pdevice=0           = emulator-5554
@@ -520,11 +266,13 @@ Displays the Testify output key for the current device. Testify uses the key as 
 $ ./gradlew FlixSample:testifyKey
 
 > Task :FlixSample:testifyKey
+
 ------------------------------------------------------------
 Displays the Testify output key for the current device
 ------------------------------------------------------------
-  Format: {api_version}-{width_in_pixels}x{height_in_pixels}@{dpi}-{language}
-  key                  = 21-768x1280@320dp-en_US
+
+  Format: {api_version}-{width_in_pixels}x{height_in_pixels}@{dpi}_{locale}
+  key                  = 37-1080x2220@440dp-en_US
 ```
 
 ### testifySettings
@@ -540,9 +288,10 @@ $ ./gradlew FlixSample:testifySettings
 Displays the Testify gradle extension settings
 ------------------------------------------------------------
 
-  baselineSourceDir      = /Users/admin/android-testify/Samples/Flix/src/androidTest/assets
+  baselineSourceDir      = src/androidTest/assets
   installAndroidTestTask = installDebugAndroidTest
   installTask            = installDebug
+  isRecordMode           = false
   moduleName             = FlixSample
   outputFileNameFormat   = null
   pullWaitTime           = 0
@@ -554,17 +303,7 @@ Displays the Testify gradle extension settings
   testRunner             = androidx.test.runner.AndroidJUnitRunner
   useSdCard              = false
   useTestStorage         = false
-  isRecordMode           = false
   user                   = 0
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 8.0.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-See https://docs.gradle.org/7.5/userguide/command_line_interface.html#sec:command_line_warnings
-
-BUILD SUCCESSFUL in 845ms
-1 actionable task: 1 executed
 ```
 
 ### testifyVersion
@@ -575,10 +314,12 @@ Displays the Testify plugin version
 $ ./gradlew FlixSample:testifyVersion
 
 > Task :FlixSample:testifyVersion
+
 ------------------------------------------------------------
 Displays the Testify plugin version
 ------------------------------------------------------------
+
   Vendor               = ndtp
   Title                = Testify
-  Version              = 1.0.0-beta3
+  Version              = 6.0.0
 ```

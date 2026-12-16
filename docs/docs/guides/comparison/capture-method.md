@@ -47,22 +47,7 @@ Or, you can specify one of the provided methods from the `dev.testify.core.proce
 - `::pixelCopyCapture`: PixelCopy
 
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-@ScreenshotInstrumentation
-@Test
-fun testDefault() {
-    rule
-        .configure {
-            captureMethod = ::canvasCapture
-        }
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -77,6 +62,21 @@ fun testDefault() {
             }
             .assertSame()
     }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@ScreenshotInstrumentation
+@Test
+fun testDefault() {
+    rule
+        .configure {
+            captureMethod = ::canvasCapture
+        }
+        .assertSame()
 }
 ```
 

@@ -1,0 +1,49 @@
+---
+sidebar_label: "Upgrade to 4, 5 and 6"
+description: "What to change in your project when you upgrade to Testify 4.0, 5.0 and 6.0."
+---
+
+# Upgrade to Testify 4, 5 and 6
+
+This page lists what you need to change in your project for each major Testify release since 3.x. Upgrade one major version at a time, and work through each section in order, from your current version to the newest. For every change in a release, see the [changelog](changelog.md).
+
+Upgrading from 1.x? Start with [Migrate to Testify 2](migrate-to-2.md).
+
+## From 3.x to 4.0
+
+Testify 4.0 moved to current Android and Kotlin toolchains. Your app's build needs to match:
+
+| Setting | Testify 4.0 needs |
+|---|---|
+| Kotlin | 2.2 or newer |
+| Java | 21. Set `sourceCompatibility`, `targetCompatibility` and the Kotlin `jvmTarget` to 21. |
+| `compileSdk` and `targetSdk` | 35 or higher |
+| `minSdk` | 26 or higher |
+| Compose | BOM 2025.08.01 (Compose 1.9.0) or newer, if you use `testify-compose` |
+
+With Kotlin 2, the Compose compiler is a Kotlin Gradle plugin, `org.jetbrains.kotlin.plugin.compose`, at the same version as Kotlin. Apply it to modules that use Compose.
+
+There are no API changes in 4.0: your tests compile and run as they are.
+
+## From 4.x to 5.0
+
+Testify 5.0 supports Android Gradle Plugin 9. Your tests don't change, and most projects need no build changes either.
+
+- **Upgrade to 5.0.2 or later**, not 5.0.0. 5.0.1 fixes a crash when the plugin runs with AGP 9, and 5.0.2 stops the plugin from adding a deprecated `android {}` accessor to your project.
+- **Product flavors with their own `applicationId`:** the plugin works out the test package from `defaultConfig.applicationId` and the debug build type's `applicationIdSuffix`. If your flavors change the application ID, set `applicationPackageId` and `testPackageId` in the `testify` block. See [Use build types and flavors](../guides/project-setup/build-types-and-flavors.md).
+
+## From 5.x to 6.0
+
+Testify 6.0 moves general-purpose helpers out of the core library into a new artifact, `dev.testify:testify-ktx`. The core `testify` library depends on it, so you don't need to add it.
+
+Most tests need no changes. Update your code if it uses any of these:
+
+| If your code uses | Change it to |
+|---|---|
+| `dev.testify.internal.extensions.cyan` | `dev.testify.extensions.cyan` |
+| `findAnnotation` from Java | `AnnotationExtensionsKtx.findAnnotation` |
+| `instrumentationPrintln` or `getModuleName` from Java | `InstrumentationRegistryExtensionsKt.instrumentationPrintln` and `InstrumentationRegistryExtensionsKt.getModuleName`, in `dev.testify.extensions` |
+
+`TestInstrumentationRegistry.instrumentationPrintln()` and `TestInstrumentationRegistry.getModuleName()` still work, and call the new functions.
+
+Two functions that were internal are now public, in `testify-ktx`: `Context.updateLocale(locale)` and `getMetaDataBundle(context)`.

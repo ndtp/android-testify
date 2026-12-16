@@ -36,31 +36,7 @@ You can customize the algorithm used to compare the captured bitmap against the 
 
 In this example, we build a very simple `ComporeMethod`, `ignoreDifferences()`, which will ignore all differences found in your images.
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-@ScreenshotInstrumentation
-@Test
-fun ignoreDifferences() {
-
-    /**
-     * Define a simple comparison method that ignores all differences between the bitmaps by always returning true
-     */
-    fun ignoreDifferences(baselineBitmap: Bitmap, currentBitmap: Bitmap) = true
-
-    rule
-        .setViewModifications {
-            // Set background to a random color
-            val color = "#${Integer.toHexString(Random.nextInt(0, 16581375)).padStart(6, '0')}"
-            it.setBackgroundColor(Color.parseColor(color))
-        }
-        .configure { compareMethod = ::ignoreDifferences }
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -84,6 +60,30 @@ fun ignoreDifferences() {
             .configure { compareMethod = ::ignoreDifferences }
             .assertSame()
     }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@ScreenshotInstrumentation
+@Test
+fun ignoreDifferences() {
+
+    /**
+     * Define a simple comparison method that ignores all differences between the bitmaps by always returning true
+     */
+    fun ignoreDifferences(baselineBitmap: Bitmap, currentBitmap: Bitmap) = true
+
+    rule
+        .setViewModifications {
+            // Set background to a random color
+            val color = "#${Integer.toHexString(Random.nextInt(0, 16581375)).padStart(6, '0')}"
+            it.setBackgroundColor(Color.parseColor(color))
+        }
+        .configure { compareMethod = ::ignoreDifferences }
+        .assertSame()
 }
 ```
 

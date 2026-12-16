@@ -1,30 +1,57 @@
 ---
-description: "Write your first screenshot test with ScreenshotScenarioRule or ScreenshotRule."
+description: "Write your first screenshot test, for Jetpack Compose or Views, with a Testify scenario rule."
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Write a test
 
-Testify provides two main entrypoints as JUnit4 [`TestRule`](https://junit.org/junit4/javadoc/4.12/org/junit/rules/TestRule.html) subclasses.
+In this step you'll write a screenshot test for one screen of your app. A Testify test is an ordinary instrumented test with a Testify rule: it launches the screen, and `assertSame()` captures a screenshot and compares it with the baseline.
 
-The classic implementation of Testify uses `ScreenshotRule`. While starting in Testify 2.1.0, you have access to the newer `ScreenshotScenarioRule`. Both rules provide similar functionality.
+Create the test in your app's `src/androidTest` source set, and choose the tab for your UI toolkit:
 
-## ScreenshotScenarioRule
+<Tabs groupId="toolkit">
+<TabItem value="compose" label="Jetpack Compose">
 
-As [ActivityTestRule is deprecated](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule), the Android SDK now recommends the usage of [`ActivityScenario`](https://developer.android.com/reference/androidx/test/core/app/ActivityScenario) as the modern alternative. Testify provides `ScreenshotScenarioRule` which works in conjunction with `ActivityScenario` to easily add screenshot tests to scenario-based UI tests.
+Compose tests use the [Compose extension](../extensions/compose/1-setup.md). Add `dev.testify:testify-compose` to your `androidTestImplementation` dependencies and declare its `ComposableTestActivity` in your debug manifest, as described in [Set up testify-compose](../extensions/compose/1-setup.md).
 
-`ScreenshotScenarioRule` is more flexible than the older `ScreenshotRule` as it no longer requires you to couple the rule's instantiation with a specific Activity subclass. This allows the flexibility of testing multiple different activities in the same test class.
-
-Screenshot test integration with `ActivityScenario` is achieved via the `withScenario()` function. An active instance of a scenario must be provided to Testify prior to calling `assertSame()`. Typically, this is done by passing the scenario instance returned by [`ActivityScenario.launch`](https://developer.android.com/reference/androidx/test/core/app/ActivityScenario#launch(java.lang.Class%3CA%3E)) to the `ScreenshotScenarioRule` instance within a `use {}` block.
-
-:::tip
-
-To enable [Android Studio Plugin](../reference/ide-plugin.md) integration with your tests, each test method should be annotated with the `@ScreenshotInstrumentation` annotation.
-
-:::
-
-```kotlin
-import androidx.test.core.app.launchActivity
-import dev.testify.MainActivity
+```kotlin title="src/androidTest/java/com/example/GreetingScreenshotTest.kt"
+import androidx.compose.material3.Text
 import dev.testify.annotation.ScreenshotInstrumentation
+import dev.testify.compose.scenario.ComposableScreenshotScenarioRule
+import dev.testify.compose.scenario.launchComposableTestActivity
+import org.junit.Rule
+import org.junit.Test
+
+class GreetingScreenshotTest {
+
+    @get:Rule val rule = ComposableScreenshotScenarioRule()
+
+    @ScreenshotInstrumentation
+    @Test
+    fun default() {
+        launchComposableTestActivity().use { scenario ->
+            rule
+                .withScenario(scenario)
+                .setCompose {
+                    Text(text = "Hello, Testify!")
+                }
+                .assertSame()
+        }
+    }
+}
+```
+
+`setCompose { }` renders your composable in `ComposableTestActivity`, and the screenshot is cropped to the composable's bounds. See [Test a composable](../extensions/compose/2-test.md) for more.
+
+</TabItem>
+<TabItem value="views" label="Views">
+
+```kotlin title="src/androidTest/java/com/example/MainActivityScreenshotTest.kt"
+import androidx.test.core.app.launchActivity
+import dev.testify.annotation.ScreenshotInstrumentation
+import dev.testify.scenario.ScreenshotScenarioRule
 import org.junit.Rule
 import org.junit.Test
 
@@ -42,22 +69,30 @@ class MainActivityScreenshotTest {
 }
 ```
 
-## ScreenshotRule
+`launchActivity` starts the activity with [`ActivityScenario`](https://developer.android.com/reference/androidx/test/core/app/ActivityScenario), and `withScenario()` hands it to Testify. Because the activity isn't tied to the rule, one test class can test several activities.
 
-:::caution
+</TabItem>
+</Tabs>
 
-[ActivityTestRule is deprecated](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule)
+## How the test works
 
-Use **androidx.test.core.app.ActivityScenario** instead with [**ScreenshotScenarioRule**](#screenshotscenariorule).
+- **`@ScreenshotInstrumentation`** marks the test as a screenshot test. The Testify Gradle tasks and the [Android Studio plugin](../reference/ide-plugin.md) use it to find your screenshot tests.
+- **The rule** launches nothing itself. You launch the screen with `launchActivity` or `launchComposableTestActivity`, inside `use { }` so the activity closes when the test ends, and pass the scenario to `withScenario()`.
+- **`assertSame()`** waits for the screen to finish drawing, captures it and compares it with the baseline for this test and device. Call it last.
+
+Each test method gets its own baseline, named after the test class and method, for example `MainActivityScreenshotTest_default.png`.
+
+There's no baseline yet, so the test fails if you run it now. You'll record one in the [next step](record-a-baseline.md).
+
+## Older tests: ScreenshotRule
+
+:::caution Older API
+
+`ScreenshotRule` is built on [`ActivityTestRule`](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule), which Android has deprecated. Use `ScreenshotScenarioRule` for new tests. `ScreenshotRule` is still supported for existing tests.
 
 :::
 
-
-`ScreenshotRule` is a subclass of Android's [`ActivityTestRule`](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule.html). The testing framework launches the activity under test before each test method annotated with [`@Test`](https://junit.org/junit4/javadoc/latest/org/junit/Test.html) and before any method annotated with [`@Before`](http://junit.sourceforge.net/javadoc/org/junit/Before.html). 
-
-Each screenshot test method must be annotated with the `@ScreenshotInstrumentation` annotation.
-
-Within your test method, you can configure the `Activity` as needed and call `assertSame()` to capture and validate your UI. The framework handles shutting down the activity after the test finishes and all methods annotated with [`@After`](http://junit.sourceforge.net/javadoc/org/junit/After.html) are run.
+`ScreenshotRule` launches the activity you pass it before each test, and closes it afterwards:
 
 ```kotlin
 @RunWith(AndroidJUnit4::class)
@@ -73,9 +108,4 @@ class MainActivityScreenshotTest {
 }
 ```
 
-## Jetpack Compose
-
-Using Jetpack Compose in your application? Check out the [Jetpack Compose Extension for Android Testify](/docs/category/jetpack-compose)
-
----
-
+The Compose extension's equivalent is `ComposableScreenshotRule`. Throughout these docs, examples show the scenario rule first and `ScreenshotRule` in a second tab.

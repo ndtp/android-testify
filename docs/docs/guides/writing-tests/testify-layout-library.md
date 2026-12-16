@@ -20,24 +20,7 @@ This annotation parameter is provided to allow for loading of resources from Lib
 
 :::
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-class MainActivityScreenshotTest {
-
-    @get:Rule var rule = ScreenshotRule(MainActivity::class.java)
-
-    @TestifyLayout(layoutResName = "dev.testify.sample:layout/view_client_details")
-    @ScreenshotInstrumentation
-    @Test
-    fun default() {
-        rule.assertSame()
-    }
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -54,6 +37,23 @@ class MainActivityScreenshotTest {
                 .withScenario(scenario)
                 .assertSame()
         }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+class MainActivityScreenshotTest {
+
+    @get:Rule var rule = ScreenshotRule(MainActivity::class.java)
+
+    @TestifyLayout(layoutResName = "dev.testify.sample:layout/view_client_details")
+    @ScreenshotInstrumentation
+    @Test
+    fun default() {
+        rule.assertSame()
     }
 }
 ```

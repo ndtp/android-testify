@@ -36,32 +36,7 @@ Setting only the install tasks isn't enough. Testify runs the tests with `adb sh
 
 For example, for an app with a `googleMock` product flavor tested on its `debug` build type:
 
-<Tabs>
-<TabItem value="groovy" label="build.gradle">
-
-```groovy
-android {
-    defaultConfig {
-        applicationId "com.example.app"
-    }
-    flavorDimensions = ["backend"]
-    productFlavors {
-        googleMock {
-            dimension "backend"
-            applicationIdSuffix ".mock"
-        }
-    }
-}
-
-testify {
-    installTask "installGoogleMockDebug"
-    installAndroidTestTask "installGoogleMockDebugAndroidTest"
-    applicationPackageId "com.example.app.mock"
-    testPackageId "com.example.app.mock.test"
-}
-```
-
-</TabItem>
+<Tabs groupId="gradle-dsl">
 <TabItem value="kotlin" label="build.gradle.kts">
 
 ```kotlin
@@ -83,6 +58,31 @@ testify {
     installAndroidTestTask = "installGoogleMockDebugAndroidTest"
     applicationPackageId = "com.example.app.mock"
     testPackageId = "com.example.app.mock.test"
+}
+```
+
+</TabItem>
+<TabItem value="groovy" label="build.gradle">
+
+```groovy
+android {
+    defaultConfig {
+        applicationId "com.example.app"
+    }
+    flavorDimensions = ["backend"]
+    productFlavors {
+        googleMock {
+            dimension "backend"
+            applicationIdSuffix ".mock"
+        }
+    }
+}
+
+testify {
+    installTask "installGoogleMockDebug"
+    installAndroidTestTask "installGoogleMockDebugAndroidTest"
+    applicationPackageId "com.example.app.mock"
+    testPackageId "com.example.app.mock.test"
 }
 ```
 

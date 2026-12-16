@@ -11,23 +11,7 @@ For these cases, you can use the `setScreenshotViewProvider` to specify which `V
 
 Using `setScreenshotViewProvider`, you must return a `View` reference which will be used by Testify to narrow the bitmap to only that View.
 
-<Tabs>
-<TabItem value="test" label="ScreenshotRule">
-
-```kotlin
-@TestifyLayout(R.layout.view_client_details)
-@ScreenshotInstrumentation
-@Test
-fun default() {
-    rule
-        .setScreenshotViewProvider {
-            it.findViewById(R.id.info_card)
-        }
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -43,6 +27,22 @@ fun default() {
             }
             .assertSame()
     }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@TestifyLayout(R.layout.view_client_details)
+@ScreenshotInstrumentation
+@Test
+fun default() {
+    rule
+        .setScreenshotViewProvider {
+            it.findViewById(R.id.info_card)
+        }
+        .assertSame()
 }
 ```
 

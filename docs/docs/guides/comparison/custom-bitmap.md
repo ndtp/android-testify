@@ -41,41 +41,7 @@ In this example, we add the wordmark _Testify_ and the test name to the bottom o
 | <img width="200" src="https://github.com/ndtp/android-testify/blob/main/Samples/Legacy/src/androidTest/assets/screenshots/37-1080x2220@440dp-en_US/ScreenshotRuleExampleTests_captureMethodExample.png?raw=true"/> |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-@ScreenshotInstrumentation
-@Test
-fun captureMethodExample() {
-    rule
-        .configure {
-            captureMethod = { activity, targetView ->
-                /* Return a Bitmap */
-                createBitmapFromDrawingCache(activity, targetView).apply {
-                    /* Wrap the Bitmap in a Canvas so we can draw on it */
-                    Canvas(this).apply {
-                        /* Add a wordmark to the captured image */
-                        val textPaint = Paint().apply {
-                            color = Color.BLACK
-                            textSize = 50f
-                            isAntiAlias = true
-                        }
-                        this.drawText(
-                            "<<Testify ${getInstrumentation().testDescription.methodName}>>",
-                            50f,
-                            2000f,
-                            textPaint
-                        )
-                    }
-                }
-            }
-        }
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -110,6 +76,40 @@ fun captureMethodExample() {
             }
             .assertSame()
     }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@ScreenshotInstrumentation
+@Test
+fun captureMethodExample() {
+    rule
+        .configure {
+            captureMethod = { activity, targetView ->
+                /* Return a Bitmap */
+                createBitmapFromDrawingCache(activity, targetView).apply {
+                    /* Wrap the Bitmap in a Canvas so we can draw on it */
+                    Canvas(this).apply {
+                        /* Add a wordmark to the captured image */
+                        val textPaint = Paint().apply {
+                            color = Color.BLACK
+                            textSize = 50f
+                            isAntiAlias = true
+                        }
+                        this.drawText(
+                            "<<Testify ${getInstrumentation().testDescription.methodName}>>",
+                            50f,
+                            2000f,
+                            textPaint
+                        )
+                    }
+                }
+            }
+        }
+        .assertSame()
 }
 ```
 

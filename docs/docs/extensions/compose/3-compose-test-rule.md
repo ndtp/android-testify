@@ -19,35 +19,7 @@ You have access to the `ComposeRule` instance through the `setComposeActions()` 
 
 ### Example
 
-<Tabs>
-<TabItem value="test" label="ComposableScreenshotRule">
-
-```kotlin
-class ComposableScreenshotTest {
-    @get:Rule
-    val rule = ComposableScreenshotRule(composeTestRule = createAndroidComposeRule(ComposableTestActivity::class.java))
-
-    @ScreenshotInstrumentation
-    @Test
-    fun default() {
-        rule
-            .setCompose {
-                var text by remember { mutableStateOf("") }
-                TextField(
-                    value = text,
-                    onValueChange = { text = it },
-                    modifier = Modifier.testTag("field")
-                )
-            }
-            .setComposeActions { composeTestRule ->
-                composeTestRule.onNodeWithTag("field").performTextInput("testify")
-            }
-            .assertSame()
-    }
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ComposableScreenshotScenarioRule">
 
 ```kotlin
@@ -74,6 +46,34 @@ class ComposableScreenshotTest {
                 }
                 .assertSame()
         }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ComposableScreenshotRule">
+
+```kotlin
+class ComposableScreenshotTest {
+    @get:Rule
+    val rule = ComposableScreenshotRule(composeTestRule = createAndroidComposeRule(ComposableTestActivity::class.java))
+
+    @ScreenshotInstrumentation
+    @Test
+    fun default() {
+        rule
+            .setCompose {
+                var text by remember { mutableStateOf("") }
+                TextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    modifier = Modifier.testTag("field")
+                )
+            }
+            .setComposeActions { composeTestRule ->
+                composeTestRule.onNodeWithTag("field").performTextInput("testify")
+            }
+            .assertSame()
     }
 }
 ```

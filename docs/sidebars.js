@@ -95,6 +95,7 @@ const sidebars = {
     ]),
     category('Releases', 'releases', 'Release notes, migration guides and how Testify is versioned.', [
       'releases/changelog',
+      'releases/upgrade',
       'releases/versioning',
       'releases/migrate-to-2',
       category('Older changelogs', 'older-changelogs', 'Release notes for Testify 2.0.0 and the 1.x releases.', [

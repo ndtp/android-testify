@@ -15,25 +15,7 @@ Exclusions switch Testify to a pixel-by-pixel comparison, which is slower than t
 
 :::
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-@ScreenshotInstrumentation
-@Test
-fun default() {
-    rule
-        .configure {
-            defineExclusionRects { rootView, exclusionRects ->
-                val card = rootView.findViewById<View>(R.id.info_card)
-                exclusionRects.add(card.boundingBox)
-            }
-        }
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -51,6 +33,24 @@ fun default() {
             }
             .assertSame()
     }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@ScreenshotInstrumentation
+@Test
+fun default() {
+    rule
+        .configure {
+            defineExclusionRects { rootView, exclusionRects ->
+                val card = rootView.findViewById<View>(R.id.info_card)
+                exclusionRects.add(card.boundingBox)
+            }
+        }
+        .assertSame()
 }
 ```
 

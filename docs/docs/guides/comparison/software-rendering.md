@@ -16,20 +16,7 @@ Please read more about [Hardware acceleration](https://developer.android.com/gui
 The software rendering pipeline on Android does not produce the same results as the default hardware rendering and can omit shadows, elevation and other advanced features. If you're having difficulty with flaky or inconsistent rendering, it is recommended that you consider the options presented in [Accounting for platform differences](/blog/platform-differences).
 :::
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-@ScreenshotInstrumentation
-@Test
-fun default() {
-    rule
-        .setUseSoftwareRenderer(true)
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -44,6 +31,19 @@ fun default() {
             }
             .assertSame()
     }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@ScreenshotInstrumentation
+@Test
+fun default() {
+    rule
+        .setUseSoftwareRenderer(true)
+        .assertSame()
 }
 ```
 

@@ -15,29 +15,7 @@ When using `ComposableScreenshotRule`, you can invoke the `setLocale()` method t
 
 ### Example
 
-<Tabs>
-<TabItem value="test" label="ComposableScreenshotRule">
-
-```kotlin
-
-    // In the res/values/strings.xml file
-    // <string name="example">A short example</string>
-
-    // In the res/values-fr/strings.xml file
-    // <string name="example">Un petit exemple</string>
-
-    @ScreenshotInstrumentation
-    @Test
-    fun localeFrance() {
-        rule
-            .setCompose {
-                Text(stringResource(R.string.example))
-            }
-            .setLocale(Locale.FRANCE)
-            .assertSame()
-    }
-```
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ComposableScreenshotScenarioRule">
 
 
@@ -65,6 +43,28 @@ When using `ComposableScreenshotRule`, you can invoke the `setLocale()` method t
 ```
 
 </TabItem>
+<TabItem value="rule" label="ComposableScreenshotRule">
+
+```kotlin
+
+    // In the res/values/strings.xml file
+    // <string name="example">A short example</string>
+
+    // In the res/values-fr/strings.xml file
+    // <string name="example">Un petit exemple</string>
+
+    @ScreenshotInstrumentation
+    @Test
+    fun localeFrance() {
+        rule
+            .setCompose {
+                Text(stringResource(R.string.example))
+            }
+            .setLocale(Locale.FRANCE)
+            .assertSame()
+    }
+```
+</TabItem>
 </Tabs>
 
 
@@ -76,27 +76,7 @@ See [Font size and display size](https://support.google.com/accessibility/androi
 
 To modify the font scale in a single test, use the `setFontScale()` method.
 
-<Tabs>
-<TabItem value="test" label="ComposableScreenshotRule">
-
-
-```kotlin
-    @ScreenshotInstrumentation
-    @Test
-    fun largeFontScale() {
-        rule
-            .setCompose {
-                Text(
-                    text = "Test",
-                    fontSize = 16.sp
-                )
-            }
-            .setFontScale(3.0f)
-            .assertSame()
-    }
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ComposableScreenshotScenarioRule">
 
 ```kotlin
@@ -115,6 +95,26 @@ To modify the font scale in a single test, use the `setFontScale()` method.
                 .setFontScale(3.0f)
                 .assertSame()
         }
+    }
+```
+
+</TabItem>
+<TabItem value="rule" label="ComposableScreenshotRule">
+
+
+```kotlin
+    @ScreenshotInstrumentation
+    @Test
+    fun largeFontScale() {
+        rule
+            .setCompose {
+                Text(
+                    text = "Test",
+                    fontSize = 16.sp
+                )
+            }
+            .setFontScale(3.0f)
+            .assertSame()
     }
 ```
 

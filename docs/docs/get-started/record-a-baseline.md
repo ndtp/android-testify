@@ -81,7 +81,7 @@ A test in record mode never fails. Remember to turn record mode off again once y
 
 Set `isRecordMode` in the `configure { }` block of the test you want to record:
 
-<Tabs>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -127,21 +127,21 @@ fun default() {
 
 Enable record mode in the `testify` block of your module's build file. Testify applies this setting when the test APK is built, so it also works when you run tests from Android Studio. The Groovy and Kotlin DSLs spell the property differently:
 
-<Tabs>
-<TabItem value="groovy" label="build.gradle">
-
-```groovy
-testify {
-    recordMode = true
-}
-```
-
-</TabItem>
+<Tabs groupId="gradle-dsl">
 <TabItem value="kotlin" label="build.gradle.kts">
 
 ```kotlin
 testify {
     isRecordMode = true
+}
+```
+
+</TabItem>
+<TabItem value="groovy" label="build.gradle">
+
+```groovy
+testify {
+    recordMode = true
 }
 ```
 

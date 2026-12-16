@@ -15,20 +15,7 @@ You may use Android Studio's [Layout Inspector <OpenNew/>](https://developer.and
 Do not enable this permanently on your tests as it will dramatically increase your test runtime.
 :::
 
-<Tabs>
-<TabItem value="rule" label="ScreenshotRule">
-
-```kotlin
-@ScreenshotInstrumentation
-@Test
-fun testDefault() {
-    rule
-        .configure { pauseForInspection = true }
-        .assertSame()
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -41,6 +28,19 @@ fun testDefault() {
             .configure { pauseForInspection = true }
             .assertSame()
     }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+@ScreenshotInstrumentation
+@Test
+fun testDefault() {
+    rule
+        .configure { pauseForInspection = true }
+        .assertSame()
 }
 ```
 

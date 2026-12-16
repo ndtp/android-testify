@@ -3,12 +3,53 @@ sidebar_label: "Overview"
 description: "Android Testify adds screenshot tests to your Android instrumentation tests, for Views and Jetpack Compose, to catch visual regressions."
 ---
 
-# Android Screenshot Testing
+# Android screenshot testing
 
-## Testify
+This page explains what Testify does and how a screenshot test works, so you know what you'll set up in [Get started](/docs/category/get-started).
 
-Expand your test coverage by including the View layer. Testify allows you to easily set up a variety of screenshot tests in your application. Capturing a screenshot of your view gives you a new tool for monitoring the quality of your UI experience. It's also an easy way to review changes to your UI. Once you've established a comprehensive set of screenshots for your application, you can use them as a "visual dictionary". In this case, a picture really is worth a thousand words; it's easy to catch unintended changes in your view rendering by watching for differences in your captured images.
+Testify adds screenshots to your Android instrumentation tests. A test captures a screen of your app, for Views or Jetpack Compose, and compares it with a baseline image you recorded earlier. When the UI changes, the test fails and shows you where.
 
-Testify screenshot tests are built on top of [Android Instrumentation tests](https://developer.android.com/training/testing/unit-testing/instrumented-unit-tests) and so integrate seamlessly with your existing test suites. You can run tests and capture screenshots from within Android Studio or using the Gradle command-line tools. Testify also works well with most Continuous Integration services. 
+## How it works
 
-You can easily capture screenshots with different resolutions, orientations, API versions and languages by simply configuring different emulators. Testify natively supports grouping screenshot tests by device characteristics. Testify captures a bitmap of your specified View after all layout and draw calls have completed so you know that you're capturing an authentic rendering representative of what your users will see in your final product.
+```mermaid
+flowchart LR
+    T["Your test calls<br/>assertSame()"] --> C["Testify captures<br/>the screen"]
+    C --> RM{"Record<br/>mode?"}
+    RM -- Yes --> R["Keep the capture<br/>as the new baseline"]
+    RM -- No --> B{"Baseline<br/>exists?"}
+    B -- No --> N["Test fails: no baseline"]
+    B -- Yes --> M{"Matches the<br/>baseline?"}
+    M -- Yes --> P["Test passes"]
+    M -- No --> F["Test fails, and keeps<br/>the capture"]
+```
+
+1. **Write a test.** A Testify test is an ordinary instrumented test with a Testify rule. It launches a screen and calls `assertSame()`.
+2. **Record a baseline.** The first time, run the tests with the `screenshotRecord` task. Testify runs them in record mode and copies each screenshot into your project as a baseline, in one folder per device configuration.
+3. **Verify.** On every later run, Testify compares the new screenshot with its baseline. If they differ, the test fails, and you can pull the new screenshot, and a diff image if you [turn diffs on](get-started/review-a-failure.md#diagnosing-differences), to see what changed.
+
+For example, this test's baseline (left) no longer matches: the name, the avatar and the "client since" year changed. The diff (right) marks every changed pixel in red.
+
+<div style={{display: 'flex', gap: '1.5rem', flexWrap: 'wrap', margin: '1.5rem 0'}}>
+  <figure style={{margin: 0}}>
+    <img src={require('@site/static/img/home/baseline.png').default} width="216" alt="The baseline: a client details screen from the Testify sample app." />
+    <figcaption>Baseline</figcaption>
+  </figure>
+  <figure style={{margin: 0}}>
+    <img src={require('@site/static/img/home/diff.png').default} width="216" alt="The diff: changed pixels in red, unchanged pixels in black." />
+    <figcaption>Diff</figcaption>
+  </figure>
+</div>
+
+## Where Testify runs
+
+Testify tests are [instrumented tests](https://developer.android.com/training/testing/instrumented-tests), so they run on an emulator or device, with the same rendering as your app. You can run them:
+
+- from the command line, with the [Testify Gradle tasks](reference/gradle-tasks.md)
+- from Android Studio, with the built-in test runner or the [Testify plugin](reference/ide-plugin.md)
+- on CI, including [Gradle Managed Devices](guides/ci-and-devices/gmd.md). See [Run screenshot tests on CI](guides/ci-and-devices/continuous-integration.md).
+
+Baselines are grouped by device configuration: API level, screen size, density and locale. Record and verify on the same emulator settings, and you can keep baselines for several configurations side by side.
+
+## Next steps
+
+Start with [Install Testify](get-started/install.md), which also lists the requirements. The [Get started](/docs/category/get-started) tutorial then takes you from an empty project to your first failing test.

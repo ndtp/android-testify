@@ -68,32 +68,7 @@ Testify works with a test-only module without a `testify` block. The plugin find
 1. Create a module for your screenshot tests, for example `screenshots`, and include it in `settings.gradle`.
 2. In the module's build file, apply `com.android.test` and `dev.testify`. Set a `namespace` and a `compileSdk`, point `targetProjectPath` at your app module, and set a test runner:
 
-    <Tabs>
-    <TabItem value="groovy" label="build.gradle">
-
-    ```groovy
-    plugins {
-        id 'com.android.test'
-        id 'dev.testify'
-    }
-
-    android {
-        namespace 'com.example.screenshots'
-        compileSdk 36
-        targetProjectPath ':app'
-
-        defaultConfig {
-            testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
-        }
-    }
-
-    dependencies {
-        implementation 'androidx.test:rules:1.7.0'
-        implementation 'androidx.test:core-ktx:1.7.0'
-    }
-    ```
-
-    </TabItem>
+    <Tabs groupId="gradle-dsl">
     <TabItem value="kotlin" label="build.gradle.kts">
 
     ```kotlin
@@ -115,6 +90,31 @@ Testify works with a test-only module without a `testify` block. The plugin find
     dependencies {
         implementation("androidx.test:rules:1.7.0")
         implementation("androidx.test:core-ktx:1.7.0")
+    }
+    ```
+
+    </TabItem>
+    <TabItem value="groovy" label="build.gradle">
+
+    ```groovy
+    plugins {
+        id 'com.android.test'
+        id 'dev.testify'
+    }
+
+    android {
+        namespace 'com.example.screenshots'
+        compileSdk 36
+        targetProjectPath ':app'
+
+        defaultConfig {
+            testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        }
+    }
+
+    dependencies {
+        implementation 'androidx.test:rules:1.7.0'
+        implementation 'androidx.test:core-ktx:1.7.0'
     }
     ```
 
