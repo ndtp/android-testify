@@ -14,7 +14,7 @@ The three standard capture methods available are:
 2. **Canvas**: Render the view (and all of its children) to a given Canvas, using [View.draw](https://developer.android.com/reference/android/view/View#draw(android.graphics.Canvas))
 3. **PixelCopy**: Use Android's recommended [PixelCopy](https://developer.android.com/reference/android/view/PixelCopy) API to capture the full screen, including elevation.
 
-:::caution
+:::warning
 
 For legacy compatibility reasons, `DrawingCache` mode is the default Testify capture method.
 The default will change to `PixelCopy` in a future release.

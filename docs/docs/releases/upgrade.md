@@ -36,6 +36,8 @@ Testify 5.0 supports Android Gradle Plugin 9. Your tests don't change, and most 
 
 Testify 6.0 moves general-purpose helpers out of the core library into a new artifact, `dev.testify:testify-ktx`. The core `testify` library depends on it, so you don't need to add it.
 
+`testify-ktx` depends on `androidx.core` 1.17.0, so your app needs `compileSdk` 36 or higher. With 35, the build fails at `checkDebugAndroidTestAarMetadata`.
+
 Most tests need no changes. Update your code if it uses any of these:
 
 | If your code uses | Change it to |

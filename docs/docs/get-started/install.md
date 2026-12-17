@@ -15,7 +15,7 @@ Add the Testify Gradle plugin to your app module. The plugin adds the Testify li
 | | Testify 6.0.0 |
 |---|---|
 | `minSdk` | 26 or higher |
-| `compileSdk` | 35 or higher |
+| `compileSdk` | 36 or higher |
 | Java | 21. Set your app's Java and Kotlin JVM targets to 21. |
 | Kotlin | 2.2 or newer |
 | Android Gradle Plugin | Built with 8.13. AGP 9 is supported since Testify 5.0.0. |

@@ -11,7 +11,7 @@ The `TestifyLayout` annotation allows you to specify a layout resource to be aut
 Unfortunately [`R`](https://developer.android.com/reference/android/R) fields are not constants in Android library projects and R.layout resource IDs cannot be used as annotations parameters.
 Instead, you can specify a fully qualified resource name of the form "package:type/entry" as the `layoutResName` argument on `TestifyLayout`.
 
-:::caution
+:::warning
 
 Use of this parameter is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `@TestifyLayout(layoutId = R.foo.bar)`) than by name (e.g. `@TestifyLayout(layoutResName = "package:foo/bar")`).
 

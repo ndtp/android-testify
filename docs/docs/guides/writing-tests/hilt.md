@@ -187,7 +187,7 @@ The `FlixHilt` sample module follows these steps exactly, and runs on CI:
 
 It is a module of its own, and that is the one decision worth copying.
 
-:::caution
+:::warning
 
 `testInstrumentationRunner` is set per module, so pointing an existing module at a Hilt runner
 replaces its `Application` for **every** test in that module, Hilt or not.

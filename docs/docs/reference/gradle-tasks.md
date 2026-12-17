@@ -4,7 +4,7 @@ description: "Every task the Testify Gradle plugin adds, what it does and how to
 ---
 # Gradle tasks reference
 
-This page lists every task the Testify Gradle Plugin adds to your app module, with real output from Testify 6.0.0. Use these tasks to run, record and manage screenshot tests, and to prepare the device they run on. For step-by-step tasks, see the [Guides](/docs/category/guides).
+This page lists every task the Testify Gradle Plugin adds to your app module, with real output from the Flix sample. Use these tasks to run, record and manage screenshot tests, and to prepare the device they run on. For step-by-step tasks, see the [Guides](/docs/category/guides).
 
 ## Configuration
 

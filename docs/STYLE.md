@@ -46,7 +46,7 @@ The changelog and the migration guides record names as they were, so the termino
 
 - **Console output is real and short (checked: at most 40 lines).** Copy it from a real run with the current release, and keep only the lines that matter. Start commands with `$ `.
 - Show the Kotlin DSL first. When a page shows a build file, show Groovy too, in tabs. Add a version catalog tab where readers declare a dependency.
-- Use the current release's version in snippets.
+- **Snippets install the current release (checked):** the version in `TESTIFY_VERSION` in `docusaurus.config.js`. The release notes and upgrade guides under `releases/` can name older versions.
 
 ## Tabs (checked)
 
@@ -75,7 +75,7 @@ Use them sparingly: at most one per section.
 |---|---|
 | `:::tip` | A shortcut or a better way to do something |
 | `:::note` | Background the reader can skip |
-| `:::caution` | Something that makes tests fail, flaky or slow |
+| `:::warning` | Something that makes tests fail, flaky or slow. Not `:::caution`, which Docusaurus is removing |
 | `:::danger` | Something that loses work, such as overwriting baselines |
 
 ## Images

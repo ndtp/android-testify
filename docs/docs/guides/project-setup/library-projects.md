@@ -124,7 +124,7 @@ Testify works with a test-only module without a `testify` block. The plugin find
 
 3. Add your screenshot tests to `src/main/java` or `src/main/kotlin`. A test-only module has no `androidTest` source set; its main sources are its tests.
 
-:::caution Use a unique namespace
+:::warning Use a unique namespace
 
 Don't use your app's application ID followed by `.test` as the namespace. Android already uses that ID for your app module's own test APK, and the two APKs replace each other when they're installed.
 

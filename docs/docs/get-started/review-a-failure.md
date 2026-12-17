@@ -51,7 +51,7 @@ Each pixel in the diff image is one of four colors:
 - <Swatch color="#FFFF00">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</Swatch> **Yellow:** different, but within the `exactness` tolerance
 - <Swatch color="#FF0000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</Swatch> **Red:** different, and outside the tolerance
 
-:::caution
+:::warning
 
 Yellow and red pixels only appear when `exactness` is set. Without it, every pixel outside an exclusion region is drawn in black, even the ones that changed. To see the changed pixels in red while keeping the comparison as strict as possible, set `exactness = 1.0f` while you investigate.
 

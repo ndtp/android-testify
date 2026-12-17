@@ -88,7 +88,7 @@ const sidebars = {
         'extensions/fullscreen/test',
       ]),
     ]),
-    category('Reference', 'reference', 'Settings, Gradle tasks and the Android Studio plugin.', [
+    category('Reference', 'reference', 'Settings and annotations, Gradle tasks and the Android Studio plugin.', [
       'reference/settings',
       'reference/gradle-tasks',
       'reference/ide-plugin',

@@ -19,7 +19,6 @@
   --ifm-color-primary-light: #7d61a3;
   --ifm-color-primary-lighter: #8569a8;
   --ifm-color-primary-lightest: #9a84b8;
-  --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
@@ -31,6 +30,10 @@ html[data-theme='dark'] {
   --ifm-color-primary-light: #a78dbc;
   --ifm-color-primary-lighter: #ac93c0;
   --ifm-color-primary-lightest: #baa6cb;
+  /* The current sidebar item and breadcrumb sit on a light overlay, so use a
+     lighter shade there to keep them above 4.5:1. */
+  --ifm-menu-color-active: var(--ifm-color-primary-light);
+  --ifm-breadcrumb-color-active: var(--ifm-color-primary-light);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
@@ -60,7 +63,6 @@ html[data-theme='dark'] {
 .theme-doc-markdown > ul,
 .theme-doc-markdown > ol,
 .theme-doc-markdown > blockquote,
-.theme-doc-markdown > h1,
 .theme-doc-markdown > h2,
 .theme-doc-markdown > h3,
 .theme-doc-markdown > h4,

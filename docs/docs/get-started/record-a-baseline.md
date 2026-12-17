@@ -71,7 +71,7 @@ $ ./gradlew app:screenshotPull
 
 Sometimes you can't use the `screenshotRecord` task. For example, you might be running tests from Android Studio, on a [Gradle Managed Device](../guides/ci-and-devices/gmd.md), or from a CI script. In those cases, turn on record mode in one of these ways.
 
-:::caution
+:::warning
 
 A test in record mode never fails. Remember to turn record mode off again once you've recorded your baselines.
 

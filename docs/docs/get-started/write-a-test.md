@@ -86,7 +86,7 @@ There's no baseline yet, so the test fails if you run it now. You'll record one 
 
 ## Older tests: ScreenshotRule
 
-:::caution Older API
+:::warning Older API
 
 `ScreenshotRule` is built on [`ActivityTestRule`](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule), which Android has deprecated. Use `ScreenshotScenarioRule` for new tests. `ScreenshotRule` is still supported for existing tests.
 

@@ -16,6 +16,8 @@ description: Every version of the Android Testify documentation, and where to re
 
 These versions are no longer published on this site. Their documentation is still available as Markdown on GitHub.
 
+{/* The 404 page lists these versions too, in src/theme/NotFound/Content/index.js. */}
+
 | Version | Documentation | Release |
 |---|---|---|
 | 4.0.0 | [Docs on GitHub](https://github.com/ndtp/android-testify/tree/a0456e8d1900634e4ed551d86a275386e72ca6f8/docs/versioned_docs/version-4.0.0) | [Tag](https://github.com/ndtp/android-testify/tree/4.0.0) |

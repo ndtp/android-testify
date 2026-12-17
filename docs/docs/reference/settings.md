@@ -46,12 +46,14 @@ Every Testify rule has a `configure { }` block for per-test settings. You can al
 
 ### Annotations
 
+All four are in the `dev.testify.annotation` package.
+
 | Annotation | Applies to | Description |
 |---|---|---|
-| `@ScreenshotInstrumentation` | Test method or class | Marks a screenshot test. The Gradle plugin only runs tests with this annotation. |
-| `@BitmapComparisonExactness(exactness = 0.95f)` | Test method | Sets `exactness` for the test, unless `exactness` is also set in `configure { }`. |
+| `@ScreenshotInstrumentation` | Test method or class | Marks a screenshot test. The Gradle plugin only runs tests with this annotation. See [Write a test](../get-started/write-a-test.md). |
+| `@BitmapComparisonExactness(exactness = 0.95f)` | Test method | Sets `exactness` for the test, unless `exactness` is also set in `configure { }`. See [Set a matching tolerance](../guides/comparison/tolerance.md). |
 | `@TestifyLayout(layoutId = R.layout.…)` or `@TestifyLayout(layoutResName = "…")` | Test method | A layout to inflate into the test harness activity. See [Set the layout resource in code](../guides/writing-tests/layout-resource.md). |
-| `@IgnoreScreenshot(ignoreAlways = true)` or `@IgnoreScreenshot(orientationToIgnore = …)` | Test method | Skip the test, always or only in the given orientation. |
+| `@IgnoreScreenshot(ignoreAlways = true)` or `@IgnoreScreenshot(orientationToIgnore = …)` | Test method | Skip the test, always or only in the given orientation. JUnit reports it as skipped. See [Change the screen orientation](../guides/device-configuration/orientation.md). |
 
 ## In the build file
 

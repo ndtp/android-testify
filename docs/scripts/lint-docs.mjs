@@ -35,7 +35,19 @@ const RULES = {
   'link-text': 'link text says where the link goes',
   'image-alt': 'every image has alt text',
   admonition: `admonitions are ${ADMONITIONS.join(', ')}`,
+  version: 'snippets install the version in TESTIFY_VERSION',
 };
+
+// The release the docs describe, from docusaurus.config.js.
+const TESTIFY_VERSION = fs.readFileSync(path.join(SITE, 'docusaurus.config.js'), 'utf8').match(/const TESTIFY_VERSION = '([^']+)'/)[1];
+// Ways a snippet names the Testify version to install.
+const VERSION_PATTERNS = [
+  /\bdev\.testify:[\w-]+:(\d+\.\d+\.\d+[\w.-]*)/g,
+  /\bid\s*\(?\s*["']dev\.testify["']\s*\)?\s+version\s+["'](\d+\.\d+\.\d+[\w.-]*)["']/g,
+  /^\s*testify\s*=\s*["'](\d+\.\d+\.\d+[\w.-]*)["']/g,
+];
+// Release notes and upgrade guides name old versions on purpose.
+const VERSION_EXEMPT = /^releases\//;
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -106,6 +118,17 @@ function lintFile(file) {
     if (b.lang && CONSOLE_LANGS.includes(b.lang) && b.lines.length > MAX_CONSOLE_LINES && !/changelog/.test(rel)) {
       report(b.line, 'console', `${b.lines.length} lines of output; keep the lines that matter, at most ${MAX_CONSOLE_LINES}`);
     }
+  }
+
+  // Versions in snippets
+  if (!VERSION_EXEMPT.test(rel)) {
+    lines.forEach((text, i) => {
+      for (const re of VERSION_PATTERNS) {
+        for (const m of text.matchAll(re)) {
+          if (m[1] !== TESTIFY_VERSION) report(i + 1, 'version', `${m[1]} isn't the current release, ${TESTIFY_VERSION} (TESTIFY_VERSION in docusaurus.config.js)`);
+        }
+      }
+    });
   }
 
   // Tab sets

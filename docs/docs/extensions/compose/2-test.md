@@ -62,7 +62,7 @@ The helper extension method `launchComposableTestActivity` is provided to simpli
 
 ## ComposableScreenshotRule
 
-:::caution
+:::warning
 
 [ActivityTestRule is deprecated](https://developer.android.com/reference/androidx/test/rule/ActivityTestRule)
 

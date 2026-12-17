@@ -51,8 +51,8 @@ export const PSEUDO_LABEL = /^\s*\*\*[^*]*\b(build\.gradle(\.kts)?|settings\.gra
 // The longest sidebar label, in characters.
 export const MAX_SIDEBAR_LABEL = 32;
 
-// Admonition types to use.
-export const ADMONITIONS = ['note', 'tip', 'caution', 'danger'];
+// Admonition types to use. Docusaurus 3 keeps `caution` only as a legacy alias for `warning`.
+export const ADMONITIONS = ['note', 'tip', 'warning', 'danger'];
 
 // Tab groups: a tab set whose values all belong to one group must use that groupId,
 // in this order.

@@ -6,6 +6,37 @@ const {themes} = require('prism-react-renderer');
 // The version shown in the version menu and in the homepage install snippet.
 const TESTIFY_VERSION = '6.0.0';
 
+const sidebars = require('./sidebars.js');
+
+/**
+ * A top-bar link to a docs section that stays highlighted on every page in the
+ * section, not only on its index. The pattern is built from `sidebars.js`: the
+ * folders of the section's pages and the slugs of its categories.
+ * @param {string} label @param {string} slug
+ */
+function sectionLink(label, slug) {
+  const section = sidebars.docs.find((item) => item.link?.slug === `/category/${slug}`);
+  if (!section) throw new Error(`No sidebar category with slug ${slug}`);
+  const folders = new Set();
+  const slugs = new Set();
+  const walk = (item) => {
+    if (typeof item === 'string') folders.add(item.split('/')[0]);
+    else if (item.type === 'doc') folders.add(item.id.split('/')[0]);
+    else if (item.type === 'category') {
+      if (item.link?.slug) slugs.add(item.link.slug.replace('/category/', ''));
+      item.items.forEach(walk);
+    }
+  };
+  walk(section);
+  const alt = (set) => [...set].join('|');
+  return {
+    to: `/docs/category/${slug}`,
+    label,
+    position: 'left',
+    activeBaseRegex: `/docs/((${alt(folders)})/|category/(${alt(slugs)})$)`,
+  };
+}
+
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.oceanicNext;
 
@@ -151,10 +182,10 @@ const config = {
           src: 'img/logo.svg',
         },
         items: [
-          {to: '/docs/category/get-started', label: 'Get started', position: 'left'},
-          {to: '/docs/category/guides', label: 'Guides', position: 'left'},
-          {to: '/docs/category/extensions', label: 'Extensions', position: 'left'},
-          {to: '/docs/category/reference', label: 'Reference', position: 'left'},
+          sectionLink('Get started', 'get-started'),
+          sectionLink('Guides', 'guides'),
+          sectionLink('Extensions', 'extensions'),
+          sectionLink('Reference', 'reference'),
           {to: 'blog', label: 'Blog', position: 'left'},
           {
             type: 'docsVersionDropdown',

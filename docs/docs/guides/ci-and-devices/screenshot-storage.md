@@ -18,6 +18,9 @@ Best for local development. Files are written on the device to `/data/data/<app 
 
 `screenshotPull` and `screenshotClear` reach this directory through `adb shell run-as`, so the app under test must be a debuggable build, such as the `debug` build type.
 
+{/* The anchor of the old SD card page, which links outside the docs still use. */}
+<a id="configuring-the-gradle-plugin-to-write-to-the-sdcard"></a>
+
 ## 2. SD card
 
 Some CI environments don't allow Testify to write to, or read from, the app data directory. In those environments, write screenshots to the device's external storage instead. 
@@ -78,7 +81,7 @@ In this mode, Testify still writes each image to the app data directory first. I
 If you enable both `useSdCard` and `useTestStorage`, the SD card is used.
 :::
 
-:::caution
+:::warning
 `screenshotPull` only works with a connected device or emulator. On a Gradle Managed Device, `screenshotPull` is not supported.
 :::
 

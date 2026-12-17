@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Some content can't be made stable: a clock, an advertisement, a randomly chosen image. You can define _exclusion rects_, regions of the screen which Testify ignores when comparing images. All pixels in these rectangles are ignored, and only the pixels outside them are compared.
 
-:::caution
+:::warning
 
 Exclusions switch Testify to a pixel-by-pixel comparison, which is slower than the default and needs more memory. See [Choose how screenshots are compared](how-comparison-works.md).
 
