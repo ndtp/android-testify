@@ -6,6 +6,7 @@ import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import {useLocation} from '@docusaurus/router';
 import Heading from '@theme/Heading';
 
@@ -15,7 +16,10 @@ const REMOVED_VERSIONS = ['4.0.0', '3.2.3', '2.0.0', '2.0.0-alpha01', '1.2.0-alp
 export default function NotFoundContent({className}) {
   const {pathname} = useLocation();
   const docsRoot = useBaseUrl('/docs/');
-  const removed = REMOVED_VERSIONS.find((v) => pathname.startsWith(`${docsRoot}${v}/`) || pathname === `${docsRoot}${v}`);
+  // Every missing path is served the same prebuilt 404.html, so match the path only
+  // after hydration: the first client render must match the server's.
+  const isBrowser = useIsBrowser();
+  const removed = isBrowser && REMOVED_VERSIONS.find((v) => pathname.startsWith(`${docsRoot}${v}/`) || pathname === `${docsRoot}${v}`);
 
   return (
     <main className={clsx('container margin-vert--xl', className)}>
