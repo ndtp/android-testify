@@ -1,0 +1,239 @@
+{
+  "docs": [
+    "intro",
+    {
+      "type": "category",
+      "label": "Get started",
+      "collapsed": false,
+      "link": {
+        "type": "generated-index",
+        "slug": "/category/get-started",
+        "description": "Install Testify, write a test, record a baseline and review a failure."
+      },
+      "items": [
+        "get-started/install",
+        "get-started/emulator",
+        "get-started/write-a-test",
+        "get-started/record-a-baseline",
+        "get-started/review-a-failure"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Guides",
+      "collapsed": true,
+      "link": {
+        "type": "generated-index",
+        "slug": "/category/guides",
+        "description": "How to do specific things with Testify, grouped by task."
+      },
+      "items": [
+        {
+          "type": "category",
+          "label": "Writing tests",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/writing-tests",
+            "description": "Choose what to capture and set up the screen before Testify takes the screenshot."
+          },
+          "items": [
+            "guides/writing-tests/view-provider",
+            "guides/writing-tests/layout-resource",
+            "guides/writing-tests/testify-layout-library",
+            "guides/writing-tests/intents",
+            "guides/writing-tests/keyboard-focus",
+            "guides/writing-tests/dialogs-menus-popups",
+            "guides/writing-tests/espresso",
+            "guides/writing-tests/hilt",
+            "guides/writing-tests/java"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Device configuration",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/device-configuration",
+            "description": "Run a test in another locale, font scale or orientation."
+          },
+          "items": [
+            "guides/device-configuration/locale",
+            "guides/device-configuration/font-scale",
+            "guides/device-configuration/orientation"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Comparison and capture",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/comparison",
+            "description": "Control how screenshots are captured and how they are compared with their baselines."
+          },
+          "items": [
+            "guides/comparison/how-comparison-works",
+            "guides/comparison/tolerance",
+            "guides/comparison/exclude-regions",
+            "guides/comparison/custom-compare",
+            "guides/comparison/capture-method",
+            "guides/comparison/custom-bitmap",
+            "guides/comparison/software-rendering"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Project setup",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/project-setup",
+            "description": "Use Testify with library modules, test-only modules, build variants and multi-user devices."
+          },
+          "items": [
+            "guides/project-setup/library-projects",
+            "guides/project-setup/build-types-and-flavors",
+            "guides/project-setup/multi-user"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "CI and devices",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/ci-and-devices",
+            "description": "Run screenshot tests on CI and on Gradle Managed Devices, and choose where screenshots are stored."
+          },
+          "items": [
+            "guides/ci-and-devices/continuous-integration",
+            "guides/ci-and-devices/gmd",
+            "guides/ci-and-devices/screenshot-storage"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Troubleshooting",
+      "collapsed": true,
+      "link": {
+        "type": "generated-index",
+        "slug": "/category/troubleshooting",
+        "description": "Find out why a test fails or a screenshot looks wrong."
+      },
+      "items": [
+        "troubleshooting/blank-or-incomplete-screenshots",
+        "troubleshooting/layout-inspector",
+        "troubleshooting/errors"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Extensions",
+      "collapsed": true,
+      "link": {
+        "type": "generated-index",
+        "slug": "/category/extensions",
+        "description": "Optional add-ons and extensions for Android Testify."
+      },
+      "items": [
+        {
+          "type": "category",
+          "label": "Jetpack Compose",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/jetpack-compose",
+            "description": "Create screenshot tests for @Composable functions."
+          },
+          "items": [
+            "extensions/compose/setup",
+            "extensions/compose/test",
+            "extensions/compose/compose-test-rule",
+            "extensions/compose/resource-wrapping"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Accessibility checks",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/accessibility-checks",
+            "description": "Use Testify Accessibility to find common errors that make an app hard to use with accessibility services."
+          },
+          "items": [
+            "extensions/accessibility/overview",
+            "extensions/accessibility/setup",
+            "extensions/accessibility/test"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Fullscreen capture",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/fullscreen-capture-method",
+            "description": "Capture the entire device screen, including system UI, dialogs and menus."
+          },
+          "items": [
+            "extensions/fullscreen/overview",
+            "extensions/fullscreen/setup",
+            "extensions/fullscreen/test"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Reference",
+      "collapsed": true,
+      "link": {
+        "type": "generated-index",
+        "slug": "/category/reference",
+        "description": "Settings and annotations, Gradle tasks and the Android Studio plugin."
+      },
+      "items": [
+        "reference/settings",
+        "reference/gradle-tasks",
+        "reference/ide-plugin"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Releases",
+      "collapsed": true,
+      "link": {
+        "type": "generated-index",
+        "slug": "/category/releases",
+        "description": "Release notes, migration guides and how Testify is versioned."
+      },
+      "items": [
+        "releases/changelog",
+        "releases/upgrade",
+        "releases/versioning",
+        "releases/migrate-to-2",
+        {
+          "type": "category",
+          "label": "Older changelogs",
+          "collapsed": true,
+          "link": {
+            "type": "generated-index",
+            "slug": "/category/older-changelogs",
+            "description": "Release notes for Testify 2.0.0 and the 1.x releases."
+          },
+          "items": [
+            "releases/changelog-2",
+            "releases/changelog-2-pre",
+            "releases/changelog-1-1",
+            "releases/changelog-1-0"
+          ]
+        }
+      ]
+    }
+  ]
+}
