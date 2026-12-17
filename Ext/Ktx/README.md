@@ -21,7 +21,7 @@ Ensure that `mavenCentral()` is available in `dependencyResolutionManagement`.
 **Application build.gradle**
 ```groovy
 dependencies {
-    androidTestImplementation "dev.testify:testify-ktx:6.0.0"
+    androidTestImplementation "dev.testify:testify-ktx:7.0.0"
 }
 ```
 

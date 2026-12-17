@@ -78,7 +78,7 @@ Declare the plugin in your root build file, then apply it in your app module. Yo
 
 ```kotlin title="build.gradle.kts"
 plugins {
-    id("dev.testify") version "6.0.0" apply false
+    id("dev.testify") version "7.0.0" apply false
 }
 ```
 
@@ -98,7 +98,7 @@ dependencies {
 
 ```groovy title="build.gradle"
 plugins {
-    id("dev.testify") version "6.0.0" apply false
+    id("dev.testify") version "7.0.0" apply false
 }
 ```
 

@@ -23,7 +23,7 @@ The Fullscreen Capture Method extension is a separate artifact. Add it to your a
 
 ```kotlin title="app/build.gradle.kts"
 dependencies {
-    androidTestImplementation("dev.testify:testify-fullscreen:6.0.0")
+    androidTestImplementation("dev.testify:testify-fullscreen:7.0.0")
 }
 ```
 
@@ -32,7 +32,7 @@ dependencies {
 
 ```groovy title="app/build.gradle"
 dependencies {
-    androidTestImplementation "dev.testify:testify-fullscreen:6.0.0"
+    androidTestImplementation "dev.testify:testify-fullscreen:7.0.0"
 }
 ```
 

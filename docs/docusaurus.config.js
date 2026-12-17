@@ -4,7 +4,7 @@
 const {themes} = require('prism-react-renderer');
 
 // The version shown in the version menu and in the homepage install snippet.
-const TESTIFY_VERSION = '6.0.0';
+const TESTIFY_VERSION = '7.0.0';
 
 const sidebars = require('./sidebars.js');
 

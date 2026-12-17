@@ -1,6 +1,6 @@
 # Testify Change Log
 
-## Unreleased
+## 7.0.0
 
 > [!CAUTION]
 > **Critical Update Needed:** Check your configuration files. 

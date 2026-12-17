@@ -23,7 +23,7 @@ The Accessibility Checks extension is a separate artifact. Add it to your app mo
 
 ```kotlin title="app/build.gradle.kts"
 dependencies {
-    androidTestImplementation("dev.testify:testify-accessibility:6.0.0")
+    androidTestImplementation("dev.testify:testify-accessibility:7.0.0")
 }
 ```
 
@@ -32,7 +32,7 @@ dependencies {
 
 ```groovy title="app/build.gradle"
 dependencies {
-    androidTestImplementation "dev.testify:testify-accessibility:6.0.0"
+    androidTestImplementation "dev.testify:testify-accessibility:7.0.0"
 }
 ```
 
