@@ -2,11 +2,7 @@
 title: Re-recording the Testify sample baseline images
 description: The Testify samples and library tests are moving from an API 29 emulator to API 37.
 slug: baseline-updates
-authors:
-  - name: Daniel Jette
-    title: Core Contributor to Android Testify
-    url: https://github.com/DanielJette
-    image_url: https://github.com/DanielJette.png
+authors: danieljette
 tags: [samples, api, emulator]
 hide_table_of_contents: false
 ---

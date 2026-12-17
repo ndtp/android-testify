@@ -2,11 +2,7 @@
 title:  Customizing Screenshot Instrumentation Annotation
 description:  Customizing Screenshot Instrumentation Annotation
 slug: custom-annotations
-authors:
-  - name: Daniel Jette
-    title: Core Contributor to Android Testify
-    url: https://github.com/DanielJette
-    image_url: https://github.com/DanielJette.png
+authors: danieljette
 tags: [annotations, customization]
 hide_table_of_contents: false
 ---
@@ -14,6 +10,8 @@ hide_table_of_contents: false
 # Introducing a New Testify Setting: Customizing Screenshot Instrumentation Annotation
 
 Testify is a powerful Android plugin that provides a selection of utility tasks for advanced use cases in screenshot testing. With Testify, developers can easily create, compare, and report screenshots of their app across different devices, locales, and screen sizes.
+
+<!-- truncate -->
 
 In the latest release of Testify, we've added a new setting that allows developers to customize the instrumentation annotation used to identify which test is a screenshot test. This means that the @ScreenshotInstrumentation annotation is no longer a required element in your code.
 

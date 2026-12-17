@@ -1,33 +1,128 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Global styles. The classic theme uses Infima: https://infima.dev
+ *
+ * Every shade of the primary colour is the base colour mixed with black (dark)
+ * or white (light), so they all share one hue. The light-mode base is darker
+ * than the dark-mode one so that links reach WCAG AA contrast (4.5:1) on both
+ * backgrounds: #6f4f99 is 6.45:1 on white, #9d80b5 is 5.07:1 on #1b1b1d.
+ *
+ * The dark rule uses html[data-theme='dark'] rather than [data-theme='dark']:
+ * the CSS minifier can move it above :root, and with equal specificity the
+ * light colours would then win.
  */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #9d80b5;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-    --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #6f4f99;
+  --ifm-color-primary-dark: #64478a;
+  --ifm-color-primary-darker: #5e4382;
+  --ifm-color-primary-darkest: #4e376b;
+  --ifm-color-primary-light: #7d61a3;
+  --ifm-color-primary-lighter: #8569a8;
+  --ifm-color-primary-lightest: #9a84b8;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
+html[data-theme='dark'] {
   --ifm-color-primary: #9d80b5;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary-dark: #8d73a3;
+  --ifm-color-primary-darker: #856d9a;
+  --ifm-color-primary-darkest: #6e5a7f;
+  --ifm-color-primary-light: #a78dbc;
+  --ifm-color-primary-lighter: #ac93c0;
+  --ifm-color-primary-lightest: #baa6cb;
+  /* The current sidebar item and breadcrumb sit on a light overlay, so use a
+     lighter shade there to keep them above 4.5:1. */
+  --ifm-menu-color-active: var(--ifm-color-primary-light);
+  --ifm-breadcrumb-color-active: var(--ifm-color-primary-light);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --prism-background-color: #ff0000;
 }
 
-/* #9d80b5 */
+/* Typography */
+
+:root {
+  --ifm-font-family-monospace: 'JetBrains Mono Variable', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ifm-code-font-size: 90%;
+  --ifm-heading-font-weight: 700;
+  --ifm-h1-font-size: 2.5rem;
+  --ifm-card-border-radius: 0.75rem;
+  --ifm-global-radius: 0.5rem;
+  --ifm-navbar-shadow: none;
+}
+
+/*
+ * Keep prose to about 75 characters a line. A `ch` is the width of a "0", wider
+ * than an average letter, so 58ch holds about 78 characters of body text.
+ * Code, tables, tabs and images keep the full width.
+ */
+.theme-doc-markdown,
+.blog-post-page article .markdown {
+  font-size: 1.0625rem;
+}
+
+.theme-doc-markdown > p,
+.theme-doc-markdown > ul,
+.theme-doc-markdown > ol,
+.theme-doc-markdown > blockquote,
+.theme-doc-markdown > h2,
+.theme-doc-markdown > h3,
+.theme-doc-markdown > h4,
+.theme-doc-markdown .theme-admonition,
+.blog-post-page article .markdown > p {
+  max-width: 58ch;
+}
+
+.theme-doc-markdown h1 {
+  letter-spacing: -0.02em;
+}
+
+/* Navbar: a hairline instead of a shadow */
+.navbar {
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+/* Code blocks: rounded, with a quiet border */
+.theme-code-block {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--ifm-global-radius);
+}
+
+/* Index cards: line icons in the brand colour, and a border that lights up on hover */
+.card.padding--lg {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: none;
+  transition: border-color 0.15s ease;
+}
+
+.card.padding--lg:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.doc-card-icon {
+  color: var(--ifm-color-primary);
+  vertical-align: -4px;
+}
+
+/* Inline code: a lighter chip */
+.markdown code:not(pre code) {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  padding: 0.1rem 0.3rem;
+}
+
+/* External links in docs and blog prose all carry the same arrow icon, set here
+   rather than per link. Links that wrap an image, such as badges, don't. */
+.markdown a[href^='http']:not(:has(img))::after {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.2em;
+  vertical-align: 0.05em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Long identifiers in table cells wrap, so tables fit on a phone instead of scrolling. */
+.markdown table code {
+  overflow-wrap: anywhere;
+}

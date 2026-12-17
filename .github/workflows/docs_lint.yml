@@ -1,0 +1,32 @@
+name: "Docs Style Check"
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/docs_lint.yml"
+      - "docs/docs/**"
+      - "docs/scripts/**"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Checks the docs against docs/STYLE.md. It only reads files: it doesn't build or deploy the site.
+jobs:
+  lint:
+    name: "Check docs style"
+    timeout-minutes: 5
+    runs-on:
+      labels: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check docs style
+        working-directory: docs
+        run: node scripts/lint-docs.mjs

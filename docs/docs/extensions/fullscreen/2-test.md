@@ -1,7 +1,10 @@
+---
+description: "Write a screenshot test that captures the whole device screen, and exclude the system bars."
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Write a full-screen screenshot test
+# Write a full-screen test
 
 In order to capture the full device screen, you must set the capture method on `ScreenshotRule` to `fullscreenCapture()`.
 You can do this with either `setCaptureMethod(::fullscreenCapture)` or the helper extension method `captureFullscreen()`.
@@ -13,32 +16,9 @@ The Fullscreen Capture Method will capture system UI, which can include changes 
 It is frequently desirable to exclude these elements from the comparison. Testify can ignore differences in those elements through the use of the `excludeStatusBar()`, `excludeNavigationBar()`, or `excludeSystemUi()` methods. These are `TestifyConfiguration` extensions, so call them inside `configure { }` rather than chaining them on the rule.
 :::
 
-### Example
+## Example
 
-<Tabs>
-<TabItem value="test" label="ScreenshotRule">
-
-```kotlin
-class FullscreenCaptureTest {
-
-    @get:Rule
-    val rule = ScreenshotRule(MainActivity::class.java)
-
-    @ScreenshotInstrumentation
-    @Test
-    fun fullscreen() {
-        rule
-            .captureFullscreen()        // Set the fullscreen capture method
-            .configure {
-                excludeSystemUi()       // Exclude the navigation bar and status bar areas from the comparison
-            }
-            .setExactness(0.95f)        // Allow a 5% variation in color
-            .assertSame()
-    }
-}
-```
-
-</TabItem>
+<Tabs groupId="rule">
 <TabItem value="scenario" label="ScreenshotScenarioRule">
 
 ```kotlin
@@ -61,6 +41,29 @@ class FullscreenCaptureTest {
                 }
                 .assertSame()
             }
+    }
+}
+```
+
+</TabItem>
+<TabItem value="rule" label="ScreenshotRule">
+
+```kotlin
+class FullscreenCaptureTest {
+
+    @get:Rule
+    val rule = ScreenshotRule(MainActivity::class.java)
+
+    @ScreenshotInstrumentation
+    @Test
+    fun fullscreen() {
+        rule
+            .captureFullscreen()        // Set the fullscreen capture method
+            .configure {
+                excludeSystemUi()       // Exclude the navigation bar and status bar areas from the comparison
+            }
+            .setExactness(0.95f)        // Allow a 5% variation in color
+            .assertSame()
     }
 }
 ```
