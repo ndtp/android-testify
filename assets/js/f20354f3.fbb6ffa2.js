@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkdocs)?globalThis.webpackChunkdocs:globalThis.webpackChunkdocs=[]).push([[934],{71565(e){e.exports=JSON.parse('{"authors":[{"name":"Daniel Jette","title":"Core Contributor to Android Testify","url":"https://github.com/DanielJette","imageURL":"https://github.com/DanielJette.png","key":"danieljette","page":null,"count":7}]}')}}]);
