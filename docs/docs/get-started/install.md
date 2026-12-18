@@ -12,13 +12,13 @@ Add the Testify Gradle plugin to your app module. The plugin adds the Testify li
 
 ## Requirements
 
-| | Testify 6.0.0 |
+| | Testify 7.0.0 |
 |---|---|
 | `minSdk` | 26 or higher |
 | `compileSdk` | 36 or higher |
-| Java | 21. Set your app's Java and Kotlin JVM targets to 21. |
-| Kotlin | 2.2 or newer |
-| Android Gradle Plugin | Built with 8.13. AGP 9 is supported since Testify 5.0.0. |
+| Java | Your app's Java and Kotlin JVM targets don't need to change. If your tests include Java sources, run Gradle with JDK 25. |
+| Kotlin | 2.2.10 or newer |
+| Android Gradle Plugin | 9.x |
 
 Testify runs as an [instrumented test](https://developer.android.com/training/testing/instrumented-tests), so you also need an emulator or device to run the tests on. You'll set one up in the [next step](emulator.md).
 

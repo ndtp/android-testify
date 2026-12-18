@@ -3,15 +3,16 @@
 ## 7.0.0
 
 > [!CAUTION]
-> **Critical Update Needed:** Check your configuration files. 
-> This release uses Java 25 which requires you to update your app to use Java 25.
-> Java 25 also requires Android Gradle Plugin 9.x — the published artifacts are Java 25 bytecode and cannot be consumed by AGP 8.x
+> **Check your build configuration.** This release requires Android Gradle Plugin 9.x and Kotlin 2.2.10 or newer.
+> The published library is Java 25 bytecode. Your app's Java and Kotlin JVM targets don't need to change, but if your
+> instrumented tests include Java sources, Gradle must compile them with JDK 25.
 
 - Upgrade kotlin to 2.3.21, gradle to 9.5.0 and AGP to 9.3.1
 - Upgrade all project files to use Java 25
-    - Java 25 requires you to update your app to use Java 25
-    - Requires Android Gradle Plugin 9.x. The published artifacts are Java 25 bytecode (class file
-      major version 69) and cannot be consumed by AGP 8.x
+    - The published library is Java 25 bytecode (class file major version 69). Kotlin test sources
+      can use it whatever their JVM target. Java test sources must be compiled with JDK 25, since
+      older `javac` versions reject the class files
+    - Requires Android Gradle Plugin 9.x
     - Gradle 9.5.0 is required to build; `kotlinOptions`, `lintOptions`, `packagingOptions` and the
       legacy `libraryVariants` API have been migrated to their AGP 9 replacements
     - **Removed** `ScreenshotScenarioRule.assertSame()` with an `ActivityScenario` context parameter

@@ -9,7 +9,8 @@ description: Every version of the Android Testify documentation, and where to re
 
 | Version | Documentation | Release notes |
 |---|---|---|
-| 6.0.0 | [Read the docs](/docs/intro) | [Changelog](/docs/releases/changelog#600) |
+| 7.0.0 | [Read the docs](/docs/intro) | [Changelog](/docs/releases/changelog#700) |
+| 6.0.0 | [Read the docs](/docs/6.0.0/intro) | [Changelog](/docs/releases/changelog#600) |
 | 5.0.2 | [Read the docs](/docs/5.0.2/intro) | [Changelog](/docs/releases/changelog#502) |
 
 ## Older versions
