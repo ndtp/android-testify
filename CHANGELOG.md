@@ -1,5 +1,12 @@
 # Testify Change Log
 
+## Unreleased
+
+- Add the `enableDemoMode` and `disableDemoMode` Gradle tasks. `enableDemoMode` puts the device's status
+  bar into System UI demo mode, with the clock at 12:00, full signal and battery, and no notification
+  icons, so screenshots that include the status bar are the same on every run. `disableDemoMode`
+  restores it
+
 ## 7.0.0
 
 > [!CAUTION]

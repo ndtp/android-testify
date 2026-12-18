@@ -43,8 +43,10 @@ import dev.testify.tasks.report.ReportPullTask
 import dev.testify.tasks.report.ReportShowTask
 import dev.testify.tasks.utility.DeviceKeyTask
 import dev.testify.tasks.utility.DevicesTask
+import dev.testify.tasks.utility.DisableDemoModeTask
 import dev.testify.tasks.utility.DisableSoftKeyboardTask
 import dev.testify.tasks.utility.DisableStylusTask
+import dev.testify.tasks.utility.EnableDemoModeTask
 import dev.testify.tasks.utility.HidePasswordsTasks
 import dev.testify.tasks.utility.LocaleTask
 import dev.testify.tasks.utility.SettingsTask
@@ -123,8 +125,10 @@ class TestifyPlugin : Plugin<Project> {
     private fun Project.createTasks() {
         registerTask<DeviceKeyTask>(DeviceKeyTask.Companion)
         registerTask<DevicesTask>(DevicesTask.Companion)
+        registerTask<DisableDemoModeTask>(DisableDemoModeTask.Companion)
         registerTask<DisableSoftKeyboardTask>(DisableSoftKeyboardTask.Companion)
         registerTask<DisableStylusTask>(DisableStylusTask.Companion)
+        registerTask<EnableDemoModeTask>(EnableDemoModeTask.Companion)
         registerTask<HidePasswordsTasks>(HidePasswordsTasks.Companion)
         registerTask<InternalScreenshotTestRecordTask>(InternalScreenshotTestRecordTask.Companion)
         registerTask<LocaleTask>(LocaleTask.Companion)
