@@ -60,6 +60,8 @@ Testify 7.0 is built with Java 25 and Android Gradle Plugin 9. Your app's build 
 | Kotlin | 2.2.10 or newer |
 | Java | No change to your app's Java or Kotlin JVM targets. The library is Java 25 bytecode, so if your instrumented tests include Java sources, run Gradle with JDK 25: older `javac` versions can't read the library's classes. |
 
+If your build sets a Java toolchain, with `kotlin { jvmToolchain() }` or `java { toolchain { } }`, Gradle compiles Java sources with that JDK instead of the one it runs on, so set the toolchain to 25. Also set your JVM targets in `compileOptions`: with a toolchain of 25 and no `compileOptions`, Kotlin 2.2 fails with `Unknown Kotlin JVM target: 25`.
+
 Update your code if it uses either of these:
 
 | If your code uses | Change it to |

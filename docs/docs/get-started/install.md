@@ -16,7 +16,7 @@ Add the Testify Gradle plugin to your app module. The plugin adds the Testify li
 |---|---|
 | `minSdk` | 26 or higher |
 | `compileSdk` | 36 or higher |
-| Java | Your app's Java and Kotlin JVM targets don't need to change. If your tests include Java sources, run Gradle with JDK 25. |
+| Java | Your app's Java and Kotlin JVM targets don't need to change. If your tests include Java sources, compile them with JDK 25: run Gradle with JDK 25, and if your build sets a Java toolchain, set it to 25 as well. See [Upgrade to Testify 7](../releases/upgrade.md#from-6x-to-70). |
 | Kotlin | 2.2.10 or newer |
 | Android Gradle Plugin | 9.x |
 
