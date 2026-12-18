@@ -200,6 +200,7 @@ data class TestifyConfiguration(
      *
      * Interceptors run in the order they were added, each receiving the previous one's result. They
      * run in record mode too, so a recorded baseline matches what a later comparison will see.
+     * Interceptors run on the test thread, not the main thread.
      *
      * ```kotlin
      * rule

@@ -59,7 +59,7 @@ fun bitmapInterceptor() {
 }
 ```
 
-Interceptors also run in record mode, so the recorded baseline matches what later runs compare.
+Interceptors also run in record mode, so the recorded baseline matches what later runs compare. They run on the test thread, not the main thread.
 
 ## ScreenshotUtility helper functions
 
