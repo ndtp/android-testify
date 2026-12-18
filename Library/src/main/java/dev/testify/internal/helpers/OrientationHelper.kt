@@ -32,9 +32,10 @@ import android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 import android.graphics.Point
 import androidx.annotation.VisibleForTesting
 import androidx.test.espresso.Espresso
-import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
+import dev.testify.ScreenshotLifecycle
+import dev.testify.core.TestifyConfiguration
 import dev.testify.core.exception.UnexpectedOrientationException
 import dev.testify.internal.annotation.ExcludeFromJacocoGeneratedReport
 import java.util.concurrent.CountDownLatch
@@ -43,14 +44,16 @@ import java.util.concurrent.TimeUnit
 /**
  * Helper class for orientation.
  *
- * This class is responsible for changing the orientation of the activity under test.
+ * This class is responsible for changing the orientation of the activity under test. It is a [ScreenshotLifecycle]
+ * observer: `assertSame` subscribes it when [TestifyConfiguration.orientation] is set, and it rotates the activity in
+ * [applyConfiguration], once the activity has launched, and checks the rotation took effect in [beforeScreenshot].
  *
  * @param requestedOrientation The orientation to change to.
  *  The value must be one of [SCREEN_ORIENTATION_LANDSCAPE] or [SCREEN_ORIENTATION_PORTRAIT].
  */
 class OrientationHelper(
-    private var requestedOrientation: Int?
-) {
+    private val requestedOrientation: Int?
+) : ScreenshotLifecycle {
     private lateinit var lifecycleLatch: CountDownLatch
     private lateinit var activityClass: Class<*>
 
@@ -62,14 +65,12 @@ class OrientationHelper(
     }
 
     /**
-     * Change the orientation of the activity under test.
-     * Set the orientation based on how the activity was launched.
+     * Rotate the activity under test, once it has launched, if it is not already in the requested orientation.
      *
-     * If the activity was launched in a different orientation than the requested orientation, perform a rotation.
-     *
+     * @param activity The activity under test.
+     * @param configuration The configuration for the current test.
      */
-    fun afterActivityLaunched() {
-        //
+    override fun applyConfiguration(activity: Activity, configuration: TestifyConfiguration) {
         this.requestedOrientation?.let { requestedOrientation ->
             if (!activity.isRequestedOrientation(requestedOrientation)) {
                 changeOrientation(activity, requestedOrientation)
@@ -78,27 +79,18 @@ class OrientationHelper(
     }
 
     /**
-     * Validate that the activity's orientation matches what was requested
+     * Validate that the activity's orientation matches what was requested, before the screenshot is taken.
+     *
+     * @param activity The activity under test.
+     * @throws UnexpectedOrientationException if the device did not rotate.
      */
-    fun assertOrientation() {
+    override fun beforeScreenshot(activity: Activity) {
         requestedOrientation?.let {
             if (!activity.isRequestedOrientation(it)) {
                 throw UnexpectedOrientationException("Device did not rotate.")
             }
         }
     }
-
-    /**
-     * Reset the helper.
-     */
-    fun afterTestFinished() {
-        requestedOrientation = null
-    }
-
-    private val activity: Activity
-        get() {
-            return getInstrumentation().getActivityProvider<Activity>().getActivity()
-        }
 
     /**
      * Lifecycle callback. Wait for the activity under test to completely resume after configuration change.

@@ -246,18 +246,14 @@ data class TestifyConfiguration(
 
     internal fun afterActivityLaunched(activity: Activity) {
         if (ignoreAnnotation?.isIgnored(activity) == true) throw ScreenshotTestIgnoredException()
-
-        orientationHelper?.afterActivityLaunched()
     }
 
     internal fun beforeScreenshot(rootView: ViewGroup) {
-        orientationHelper?.assertOrientation()
         applyExclusionRects(rootView)
     }
 
     internal fun afterTestFinished() {
         exclusionRects.clear()
-        orientationHelper?.afterTestFinished()
     }
 
     /**

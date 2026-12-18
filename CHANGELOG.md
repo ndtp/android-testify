@@ -1,5 +1,13 @@
 # Testify Change Log
 
+## Unreleased
+
+- `OrientationHelper` is now a `ScreenshotLifecycle` observer. `assertSame` subscribes it when
+  `orientation` is set: it rotates the activity in `applyConfiguration` and checks the rotation in
+  `beforeScreenshot`, using the activity the lifecycle provides
+    - `OrientationHelper.afterActivityLaunched()`, `assertOrientation()` and `afterTestFinished()` are
+      removed. They were internal plumbing, called only by `TestifyConfiguration`
+
 ## 7.0.0
 
 > [!CAUTION]

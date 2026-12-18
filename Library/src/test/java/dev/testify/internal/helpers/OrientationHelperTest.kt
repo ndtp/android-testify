@@ -107,7 +107,7 @@ class OrientationHelperTest {
     @Test
     fun `WHEN activity orientation does not match requested orientation THEN change orientation`() {
         every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns false
-        subject.afterActivityLaunched()
+        subject.applyConfiguration(mockActivity, mockk())
         verify { subject.changeOrientation(mockActivity, SCREEN_ORIENTATION_LANDSCAPE) }
         verify { mockActivity.requestedOrientation = SCREEN_ORIENTATION_LANDSCAPE }
     }
@@ -115,14 +115,30 @@ class OrientationHelperTest {
     @Test
     fun `WHEN activity orientation matches requested orientation THEN do not change orientation`() {
         every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns true
-        subject.afterActivityLaunched()
+        subject.applyConfiguration(mockActivity, mockk())
         verify(exactly = 0) { subject.changeOrientation(mockActivity, SCREEN_ORIENTATION_LANDSCAPE) }
         verify(exactly = 0) { mockActivity.requestedOrientation = SCREEN_ORIENTATION_LANDSCAPE }
     }
 
     @Test(expected = UnexpectedOrientationException::class)
-    fun `WHEN activity is the wrong orientation THEN throw exception`() {
+    fun `WHEN activity is the wrong orientation before the screenshot THEN throw exception`() {
         every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns false
-        subject.assertOrientation()
+        subject.beforeScreenshot(mockActivity)
+    }
+
+    @Test
+    fun `WHEN activity is the requested orientation before the screenshot THEN do not throw`() {
+        every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns true
+        subject.beforeScreenshot(mockActivity)
+    }
+
+    @Test
+    fun `WHEN no orientation is requested THEN neither rotate nor check`() {
+        val unrequested = spyk(OrientationHelper(null))
+
+        unrequested.applyConfiguration(mockActivity, mockk())
+        unrequested.beforeScreenshot(mockActivity)
+
+        verify(exactly = 0) { unrequested.changeOrientation(any(), any()) }
     }
 }

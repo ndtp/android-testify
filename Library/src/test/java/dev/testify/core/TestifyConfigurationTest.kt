@@ -133,7 +133,7 @@ class TestifyConfigurationTest {
         assertThat(subject.orientationHelper).isNotNull()
         subject.applyAnnotations(setOf(IgnoreScreenshot(ignoreAlways = true)))
         subject.afterActivityLaunched(mockk())
-        verify(exactly = 0) { subject.orientationHelper?.afterActivityLaunched() }
+        verify(exactly = 0) { subject.orientationHelper?.applyConfiguration(any(), any()) }
     }
 
     @Test(expected = ScreenshotTestIgnoredException::class)
@@ -147,7 +147,7 @@ class TestifyConfigurationTest {
         assertThat(subject.orientationHelper).isNotNull()
         subject.applyAnnotations(setOf(IgnoreScreenshot(orientationToIgnore = SCREEN_ORIENTATION_LANDSCAPE)))
         subject.afterActivityLaunched(mockk())
-        verify(exactly = 0) { subject.orientationHelper?.afterActivityLaunched() }
+        verify(exactly = 0) { subject.orientationHelper?.applyConfiguration(any(), any()) }
     }
 
     @Test
