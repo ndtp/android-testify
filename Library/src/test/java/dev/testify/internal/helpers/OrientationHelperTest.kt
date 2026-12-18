@@ -109,7 +109,9 @@ class OrientationHelperTest {
 
     @Test(expected = IllegalArgumentException::class)
     fun `WHEN the configuration asks for an unsupported orientation THEN throw`() {
-        subject.applyConfiguration(mockActivity, TestifyConfiguration(orientation = SCREEN_ORIENTATION_UNSPECIFIED))
+        // Set after construction, as configure { } does, so TestifyConfiguration's own check doesn't run.
+        val configuration = TestifyConfiguration().apply { orientation = SCREEN_ORIENTATION_UNSPECIFIED }
+        subject.applyConfiguration(mockActivity, configuration)
     }
 
     @Test
