@@ -1,5 +1,12 @@
 # Testify Change Log
 
+## Unreleased
+
+- Fix `hideTextSuggestions` intermittently leaving the spell checker's underline in screenshots. Adding
+  `TYPE_TEXT_FLAG_NO_SUGGESTIONS` did not always remove the suggestion spans already on the text, and
+  spell-check results requested before the flag was set could arrive afterwards and add them back.
+  The modification now removes existing suggestion spans and removes any added later
+
 ## 7.0.0
 
 > [!CAUTION]
