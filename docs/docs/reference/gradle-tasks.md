@@ -240,7 +240,7 @@ Disables stylus input on the device
 
 ### enableDemoMode
 
-Puts the device's status bar into [demo mode](https://android.googlesource.com/platform/frameworks/base/+/master/packages/SystemUI/docs/demo_mode.md), so it looks the same on every run: the clock shows 12:00, Wi-Fi and mobile signal and the battery are full, and notification icons are hidden. Use it when your screenshots include the status bar, for example with the [fullscreen capture method](../extensions/fullscreen/0-overview.md). Turn demo mode off again with [`disableDemoMode`](#disabledemomode).
+Puts the device's status bar into [demo mode](https://android.googlesource.com/platform/frameworks/base/+/master/packages/SystemUI/docs/demo_mode.md), so it looks the same on every run: the clock shows 12:00, the Wi-Fi signal and the battery are full, and the mobile signal and notification icons are hidden. The mobile icon is hidden rather than shown at full strength, because newer system images keep showing the live mobile signal in demo mode. Use it when your screenshots include the status bar, for example with the [fullscreen capture method](../extensions/fullscreen/0-overview.md). Turn demo mode off again with [`disableDemoMode`](#disabledemomode).
 
 ```shell-session
 $ ./gradlew FlixSample:enableDemoMode

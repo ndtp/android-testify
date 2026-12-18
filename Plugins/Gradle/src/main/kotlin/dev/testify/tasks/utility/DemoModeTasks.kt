@@ -46,7 +46,8 @@ internal fun sendDemoModeCommand(adbService: Provider<AdbService>, command: Stri
 }
 
 /**
- * Put the status bar into demo mode, with a fixed clock, full signal and battery, and no notification icons.
+ * Put the status bar into demo mode, with a fixed clock, full Wi-Fi signal and battery, no mobile signal icon, and no
+ * notification icons.
  *
  * Use it before taking screenshots that include the status bar, such as with the fullscreen capture method, so the
  * status bar is the same on every run. Undo it with [DisableDemoModeTask].
@@ -64,7 +65,9 @@ open class EnableDemoModeTask : TestifyUtilityTask() {
         sendDemoModeCommand(adbServiceProvider, "clock", "hhmm" to "1200")
         sendDemoModeCommand(adbServiceProvider, "battery", "level" to "100", "plugged" to "false")
         sendDemoModeCommand(adbServiceProvider, "network", "wifi" to "show", "level" to "4", "fully" to "true")
-        sendDemoModeCommand(adbServiceProvider, "network", "mobile" to "show", "datatype" to "none", "level" to "4", "fully" to "true")
+        // Hidden, not shown at full strength: newer system images ignore the mobile icon's level and datatype in demo
+        // mode and keep showing the live signal.
+        sendDemoModeCommand(adbServiceProvider, "network", "mobile" to "hide")
         sendDemoModeCommand(adbServiceProvider, "notifications", "visible" to "false")
 
         println("  Success")
