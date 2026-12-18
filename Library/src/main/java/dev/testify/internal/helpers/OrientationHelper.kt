@@ -44,34 +44,39 @@ import java.util.concurrent.TimeUnit
 /**
  * Helper class for orientation.
  *
- * This class is responsible for changing the orientation of the activity under test. It is a [ScreenshotLifecycle]
- * observer: `assertSame` subscribes it when [TestifyConfiguration.orientation] is set, and it rotates the activity in
+ * This class is responsible for changing the orientation of the activity under test to
+ * [TestifyConfiguration.orientation]. It is a [ScreenshotLifecycle] observer: it rotates the activity in
  * [applyConfiguration], once the activity has launched, and checks the rotation took effect in [beforeScreenshot].
  *
- * @param requestedOrientation The orientation to change to.
- *  The value must be one of [SCREEN_ORIENTATION_LANDSCAPE] or [SCREEN_ORIENTATION_PORTRAIT].
+ * Each rule subscribes one instance before any other observer, so every other observer's [applyConfiguration] sees the
+ * activity already rotated.
  */
-class OrientationHelper(
-    private val requestedOrientation: Int?
-) : ScreenshotLifecycle {
+class OrientationHelper : ScreenshotLifecycle {
     private lateinit var lifecycleLatch: CountDownLatch
     private lateinit var activityClass: Class<*>
 
-    init {
-        require(
-            requestedOrientation == null ||
-                requestedOrientation in SCREEN_ORIENTATION_LANDSCAPE..SCREEN_ORIENTATION_PORTRAIT
-        )
-    }
+    /**
+     * The orientation the current test asked for, from [TestifyConfiguration.orientation]. `null` leaves the
+     * orientation alone.
+     */
+    @VisibleForTesting
+    internal var requestedOrientation: Int? = null
+        private set
 
     /**
-     * Rotate the activity under test, once it has launched, if it is not already in the requested orientation.
+     * Rotate the activity under test, once it has launched, if it is not already in the orientation [configuration]
+     * asks for.
      *
      * @param activity The activity under test.
-     * @param configuration The configuration for the current test.
+     * @param configuration The configuration for the current test. Its orientation must be `null`, or one of
+     *  [SCREEN_ORIENTATION_LANDSCAPE] or [SCREEN_ORIENTATION_PORTRAIT].
      */
     override fun applyConfiguration(activity: Activity, configuration: TestifyConfiguration) {
-        this.requestedOrientation?.let { requestedOrientation ->
+        val orientation = configuration.orientation
+        require(orientation == null || orientation in SCREEN_ORIENTATION_LANDSCAPE..SCREEN_ORIENTATION_PORTRAIT)
+        requestedOrientation = orientation
+
+        orientation?.let { requestedOrientation ->
             if (!activity.isRequestedOrientation(requestedOrientation)) {
                 changeOrientation(activity, requestedOrientation)
             }

@@ -86,33 +86,6 @@ internal fun <TActivity : Activity> assertSame(
     activityIntent: Intent?,
     reporter: Reporter?
 ) {
-    // The orientation is applied through the screenshot lifecycle, so it is subscribed for this assertion only.
-    val orientationHelper = configuration.orientationHelper
-    orientationHelper?.let(screenshotLifecycleHost::addScreenshotObserver)
-    try {
-        assertSameObserved(
-            state,
-            configuration,
-            testContext,
-            screenshotLifecycleHost,
-            activityProvider,
-            activityIntent,
-            reporter
-        )
-    } finally {
-        orientationHelper?.let(screenshotLifecycleHost::removeScreenshotObserver)
-    }
-}
-
-private fun <TActivity : Activity> assertSameObserved(
-    state: AssertionState,
-    configuration: TestifyConfiguration,
-    testContext: Context,
-    screenshotLifecycleHost: ScreenshotLifecycleHost,
-    activityProvider: ActivityProvider<TActivity>,
-    activityIntent: Intent?,
-    reporter: Reporter?
-) {
     fun isRecordMode(): Boolean =
         TestInstrumentationRegistry.isRecordMode || configuration.isRecordMode
 

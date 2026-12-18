@@ -34,6 +34,7 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitor
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import com.google.common.truth.Truth.assertThat
+import dev.testify.core.TestifyConfiguration
 import dev.testify.core.exception.UnexpectedOrientationException
 import io.mockk.every
 import io.mockk.just
@@ -70,7 +71,7 @@ class OrientationHelperTest {
         every { any<Instrumentation>().getActivityProvider<Activity>() } returns mockActivityProvider
         every { ActivityLifecycleMonitorRegistry.getInstance() } returns mockActivityLifecycleMonitor
 
-        subject = spyk(OrientationHelper(SCREEN_ORIENTATION_LANDSCAPE))
+        subject = spyk(OrientationHelper())
 
         every { subject.syncUiThread() } just runs
 
@@ -84,30 +85,37 @@ class OrientationHelperTest {
         }
     }
 
+    private val landscape = TestifyConfiguration(orientation = SCREEN_ORIENTATION_LANDSCAPE)
+
     @Test
-    fun `WHEN constructed with null THEN OrientationHelper is valid`() {
-        assertThat(OrientationHelper(null)).isNotNull()
+    fun `WHEN the configuration has no orientation THEN nothing is requested`() {
+        subject.applyConfiguration(mockActivity, TestifyConfiguration())
+        assertThat(subject.requestedOrientation).isNull()
     }
 
     @Test
-    fun `WHEN constructed with SCREEN_ORIENTATION_LANDSCAPE THEN OrientationHelper is valid`() {
-        assertThat(OrientationHelper(SCREEN_ORIENTATION_LANDSCAPE)).isNotNull()
+    fun `WHEN the configuration asks for landscape THEN landscape is requested`() {
+        every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns true
+        subject.applyConfiguration(mockActivity, landscape)
+        assertThat(subject.requestedOrientation).isEqualTo(SCREEN_ORIENTATION_LANDSCAPE)
     }
 
     @Test
-    fun `WHEN constructed with SCREEN_ORIENTATION_PORTRAIT THEN OrientationHelper is valid`() {
-        assertThat(OrientationHelper(SCREEN_ORIENTATION_PORTRAIT)).isNotNull()
+    fun `WHEN the configuration asks for portrait THEN portrait is requested`() {
+        every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_PORTRAIT) } returns true
+        subject.applyConfiguration(mockActivity, TestifyConfiguration(orientation = SCREEN_ORIENTATION_PORTRAIT))
+        assertThat(subject.requestedOrientation).isEqualTo(SCREEN_ORIENTATION_PORTRAIT)
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun `WHEN constructed with unsupported SCREEN_ORIENTATION THEN OrientationHelper is not created`() {
-        OrientationHelper(SCREEN_ORIENTATION_UNSPECIFIED)
+    fun `WHEN the configuration asks for an unsupported orientation THEN throw`() {
+        subject.applyConfiguration(mockActivity, TestifyConfiguration(orientation = SCREEN_ORIENTATION_UNSPECIFIED))
     }
 
     @Test
     fun `WHEN activity orientation does not match requested orientation THEN change orientation`() {
         every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns false
-        subject.applyConfiguration(mockActivity, mockk())
+        subject.applyConfiguration(mockActivity, landscape)
         verify { subject.changeOrientation(mockActivity, SCREEN_ORIENTATION_LANDSCAPE) }
         verify { mockActivity.requestedOrientation = SCREEN_ORIENTATION_LANDSCAPE }
     }
@@ -115,13 +123,16 @@ class OrientationHelperTest {
     @Test
     fun `WHEN activity orientation matches requested orientation THEN do not change orientation`() {
         every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns true
-        subject.applyConfiguration(mockActivity, mockk())
+        subject.applyConfiguration(mockActivity, landscape)
         verify(exactly = 0) { subject.changeOrientation(mockActivity, SCREEN_ORIENTATION_LANDSCAPE) }
         verify(exactly = 0) { mockActivity.requestedOrientation = SCREEN_ORIENTATION_LANDSCAPE }
     }
 
     @Test(expected = UnexpectedOrientationException::class)
     fun `WHEN activity is the wrong orientation before the screenshot THEN throw exception`() {
+        every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns true
+        subject.applyConfiguration(mockActivity, landscape)
+
         every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns false
         subject.beforeScreenshot(mockActivity)
     }
@@ -129,16 +140,16 @@ class OrientationHelperTest {
     @Test
     fun `WHEN activity is the requested orientation before the screenshot THEN do not throw`() {
         every { mockActivity.isRequestedOrientation(SCREEN_ORIENTATION_LANDSCAPE) } returns true
+        subject.applyConfiguration(mockActivity, landscape)
         subject.beforeScreenshot(mockActivity)
     }
 
     @Test
     fun `WHEN no orientation is requested THEN neither rotate nor check`() {
-        val unrequested = spyk(OrientationHelper(null))
+        subject.applyConfiguration(mockActivity, TestifyConfiguration())
+        subject.beforeScreenshot(mockActivity)
 
-        unrequested.applyConfiguration(mockActivity, mockk())
-        unrequested.beforeScreenshot(mockActivity)
-
-        verify(exactly = 0) { unrequested.changeOrientation(any(), any()) }
+        verify(exactly = 0) { subject.changeOrientation(any(), any()) }
+        verify(exactly = 0) { mockActivity.isRequestedOrientation(any()) }
     }
 }
