@@ -1,5 +1,16 @@
 # Testify Change Log
 
+## Unreleased
+
+- `OrientationHelper` is now a `ScreenshotLifecycle` observer. Each rule subscribes it before any
+  other observer. It reads `orientation` from the configuration, rotates the activity in
+  `applyConfiguration` and checks the rotation in `beforeScreenshot`, using the activity the lifecycle
+  provides. Other observers' `applyConfiguration` still sees the rotated activity, and an ignored test
+  is still skipped before any rotation
+    - `OrientationHelper` now has no constructor argument, and `afterActivityLaunched()`,
+      `assertOrientation()` and `afterTestFinished()` are removed. They were internal plumbing, called
+      only by `TestifyConfiguration`
+
 ## 7.0.0
 
 > [!CAUTION]

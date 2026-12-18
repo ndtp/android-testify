@@ -62,6 +62,7 @@ import dev.testify.internal.extensions.isInvokedFromPlugin
 import dev.testify.internal.helpers.ActivityProvider
 import dev.testify.internal.helpers.EspressoActions
 import dev.testify.internal.helpers.EspressoHelper
+import dev.testify.internal.helpers.OrientationHelper
 import dev.testify.internal.helpers.ResourceWrapper
 import dev.testify.internal.helpers.registerActivityProvider
 import dev.testify.report.ReportSession
@@ -207,6 +208,9 @@ open class ScreenshotRule<T : Activity> @JvmOverloads constructor(
         private set
 
     init {
+        // Subscribed before any other observer, so their applyConfiguration sees the activity already rotated.
+        addScreenshotObserver(OrientationHelper())
+
         /**
          * Enable the Reporter if the user has enabled it via the Gradle plugin or the AndroidManifest.
          */

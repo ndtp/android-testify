@@ -60,6 +60,7 @@ import dev.testify.core.processor.compare.sameAsCompare
 import dev.testify.core.processor.diff.HighContrastDiff
 import dev.testify.internal.extensions.TestInstrumentationRegistry
 import dev.testify.internal.helpers.EspressoHelper
+import dev.testify.internal.helpers.OrientationHelper
 import dev.testify.internal.helpers.closeSoftKeyboard
 import dev.testify.internal.helpers.findRootView
 import dev.testify.internal.helpers.isRunningOnUiThread
@@ -71,6 +72,7 @@ import io.mockk.clearAllMocks
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
+import io.mockk.mockkConstructor
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.runs
@@ -78,6 +80,7 @@ import io.mockk.slot
 import io.mockk.spyk
 import io.mockk.unmockkAll
 import io.mockk.verify
+import io.mockk.verifyOrder
 import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -339,6 +342,36 @@ class ScreenshotRuleTest {
         assertNotNull(providedView)
         verify { takeScreenshot(any(), any(), providedView, any()) }
         verifyReporter()
+    }
+
+    @Test
+    fun `WHEN the test is ignored THEN no observer is asked to apply the configuration`() {
+        every { testifyConfiguration.afterActivityLaunched(any()) } throws ScreenshotTestIgnoredException()
+        val lifecycleObserver = mockk<ScreenshotLifecycle>(relaxed = true)
+        subject.addScreenshotObserver(lifecycleObserver)
+
+        try {
+            subject.test()
+        } catch (_: AssumptionViolatedException) {
+            // An ignored test ends as an assumption failure.
+        }
+
+        verify(exactly = 0) { lifecycleObserver.applyConfiguration(any(), any()) }
+    }
+
+    @Test
+    fun `WHEN an observer is subscribed THEN the orientation is applied before its configuration`() {
+        mockkConstructor(OrientationHelper::class)
+        subject = initSubject()
+        val lifecycleObserver = mockk<ScreenshotLifecycle>(relaxed = true)
+        subject.addScreenshotObserver(lifecycleObserver)
+
+        subject.test()
+
+        verifyOrder {
+            anyConstructed<OrientationHelper>().applyConfiguration(any(), any())
+            lifecycleObserver.applyConfiguration(any(), any())
+        }
     }
 
     @Test
