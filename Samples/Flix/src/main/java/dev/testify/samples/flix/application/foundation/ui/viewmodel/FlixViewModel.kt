@@ -44,6 +44,11 @@ import kotlinx.coroutines.launch
  *
  * It holds the [ScreenState] that a screen renders, and collects a use case's results into it, so a
  * new screen's view model only has to say how to map those results.
+ *
+ * `FlixLibrary` has a base view model of its own, `dev.testify.samples.flix.ui.base.BaseViewModel`. That one is
+ * event-stream MVI over `BaseState`, `BaseEvent` and `BaseEffect`, and `CastDetailViewModel` uses it. The app's screens
+ * render a [ScreenState] and send system actions on a separate flow, which `BaseViewModel` has no place for, so a new
+ * app screen extends this class.
  */
 abstract class FlixViewModel : ViewModel() {
 
