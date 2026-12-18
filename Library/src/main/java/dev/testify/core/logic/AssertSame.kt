@@ -174,7 +174,8 @@ internal fun <TActivity : Activity> assertSame(
         baselineBitmap = loadBaselineBitmapForComparison(
             testContext = testContext,
             targetContext = activity,
-            testName = description.name
+            // The baseline was recorded under the same name as the capture.
+            testName = outputFileName
         ) ?: throw ScreenshotBaselineNotDefinedException(
             moduleName = TestInstrumentationRegistry.getModuleName(),
             testName = description.name,

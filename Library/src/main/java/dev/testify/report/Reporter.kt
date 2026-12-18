@@ -31,11 +31,11 @@ import androidx.annotation.VisibleForTesting
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.testify.ScreenshotRule
 import dev.testify.TestDescription
-import dev.testify.core.DEFAULT_NAME_FORMAT
 import dev.testify.core.DeviceStringFormatter
 import dev.testify.core.formatDeviceString
 import dev.testify.core.getDeviceDescription
 import dev.testify.internal.annotation.ExcludeFromJacocoGeneratedReport
+import dev.testify.internal.extensions.TestInstrumentationRegistry
 import dev.testify.output.Destination
 import dev.testify.output.PNG_EXTENSION
 import dev.testify.output.getDestination
@@ -193,7 +193,7 @@ internal open class Reporter protected constructor(
                 this,
                 testDescription.nameComponents
             ),
-            DEFAULT_NAME_FORMAT
+            TestInstrumentationRegistry.getOutputFileNameFormat()
         )
 
     /**
