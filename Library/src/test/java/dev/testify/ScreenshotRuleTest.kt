@@ -67,6 +67,7 @@ import dev.testify.output.DataDirectoryDestination
 import dev.testify.output.DataDirectoryDestinationNotFoundException
 import dev.testify.output.getDestination
 import dev.testify.report.Reporter
+import dev.testify.saveBitmapToDestination
 import io.mockk.clearAllMocks
 import io.mockk.every
 import io.mockk.just
@@ -134,6 +135,7 @@ class ScreenshotRuleTest {
         mockkStatic(::deleteBitmap)
         mockkStatic(::getDeviceDimensions)
         mockkStatic(::loadBaselineBitmapForComparison)
+        mockkStatic(::saveBitmapToDestination)
         mockkStatic(::loadBitmapFromFile)
         mockkStatic(::sameAsCompare)
         mockkStatic(::takeScreenshot)
@@ -437,6 +439,36 @@ class ScreenshotRuleTest {
             .test()
         verify { pauseForInspection() }
         verifyReporter()
+    }
+
+    private fun assertInterceptorApplied(recordMode: Boolean) {
+        every { saveBitmapToDestination(any(), any(), any()) } returns true
+        val interceptedBitmap = mockk<Bitmap>(relaxed = true)
+        val received = mutableListOf<Bitmap>()
+
+        subject
+            .configure {
+                isRecordMode = recordMode
+                addBitmapInterceptor { bitmap ->
+                    received.add(bitmap)
+                    interceptedBitmap
+                }
+            }
+            .test()
+
+        assertThat(received).hasSize(1)
+        verify { saveBitmapToDestination(any(), interceptedBitmap, any()) }
+    }
+
+    @Test
+    fun `WHEN a bitmap interceptor is added THEN assertSame saves what it returns`() {
+        assertInterceptorApplied(recordMode = false)
+    }
+
+    @Test
+    fun `WHEN a bitmap interceptor is added AND isRecordMode THEN assertSame saves what it returns`() {
+        every { loadBaselineBitmapForComparison(any(), any(), any()) } returns null
+        assertInterceptorApplied(recordMode = true)
     }
 
     @Test

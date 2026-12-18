@@ -30,6 +30,7 @@ import android.graphics.Bitmap
 import android.view.View
 import androidx.annotation.VisibleForTesting
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.testify.BitmapInterceptor
 import dev.testify.TestifyFeatures
 import dev.testify.core.DEFAULT_FOLDER_FORMAT
 import dev.testify.core.DeviceStringFormatter
@@ -55,6 +56,8 @@ import dev.testify.internal.helpers.isRunningOnUiThread
 import dev.testify.internal.helpers.outputFileName
 import dev.testify.loadBaselineBitmapForComparison
 import dev.testify.output.getDestination
+import dev.testify.preferredBitmapOptions
+import dev.testify.saveBitmapToDestination
 import dev.testify.report.Reporter
 import dev.testify.testDescription
 import org.junit.Assert
@@ -130,6 +133,13 @@ internal fun <TActivity : Activity> assertSame(
             screenshotView,
             configuration.captureMethod ?: ::createBitmapFromDrawingCache
         ) ?: throw FailedToCaptureBitmapException()
+
+        currentBitmap = applyBitmapInterceptors(
+            activity = activity,
+            outputFileName = outputFileName,
+            bitmap = currentBitmap,
+            interceptors = configuration.bitmapInterceptors
+        )
 
         screenshotLifecycleHost.notifyObservers { it.afterScreenshot(activity, currentBitmap) }
 
@@ -226,6 +236,31 @@ internal fun <TActivity : Activity> assertSame(
 }
 
 private const val LAYOUT_INSPECTION_TIME_MS = 60000L
+
+/**
+ * Pass [bitmap] through each of [interceptors] in turn, and replace the saved capture with the result.
+ *
+ * This runs after the capture rather than inside it, because the capture runs on the main thread
+ * with a timeout, and an interceptor may be slow. The result is saved over the capture and read back,
+ * so it is the bitmap that is recorded or compared, decoded the same way as an unintercepted capture.
+ *
+ * @return [bitmap] itself when there are no interceptors, otherwise the reloaded result.
+ */
+@VisibleForTesting
+internal fun applyBitmapInterceptors(
+    activity: Activity,
+    outputFileName: String,
+    bitmap: Bitmap,
+    interceptors: List<BitmapInterceptor>
+): Bitmap {
+    if (interceptors.isEmpty()) return bitmap
+
+    val intercepted = interceptors.fold(bitmap) { current, interceptor -> interceptor(current) }
+
+    val destination = getDestination(activity, outputFileName)
+    saveBitmapToDestination(activity, intercepted, destination)
+    return destination.loadBitmap(preferredBitmapOptions) ?: throw FailedToCaptureBitmapException()
+}
 
 @VisibleForTesting
 internal fun pauseForInspection() =

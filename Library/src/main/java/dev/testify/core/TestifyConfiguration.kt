@@ -36,6 +36,7 @@ import androidx.annotation.IdRes
 import androidx.annotation.UiThread
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
+import dev.testify.BitmapInterceptor
 import dev.testify.CaptureMethod
 import dev.testify.CompareMethod
 import dev.testify.annotation.BitmapComparisonExactness
@@ -180,6 +181,41 @@ data class TestifyConfiguration(
             orientation == null ||
                 orientation in ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE..ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         )
+    }
+
+    private val _bitmapInterceptors = mutableListOf<BitmapInterceptor>()
+
+    /**
+     * The interceptors that receive the captured bitmap before it is saved and compared, in the order
+     * they were added.
+     *
+     * @see addBitmapInterceptor
+     */
+    val bitmapInterceptors: List<BitmapInterceptor>
+        get() = _bitmapInterceptors.toList()
+
+    /**
+     * Add an interceptor that receives the captured bitmap before it is saved and compared, and
+     * returns the bitmap to use in its place.
+     *
+     * Interceptors run in the order they were added, each receiving the previous one's result. They
+     * run in record mode too, so a recorded baseline matches what a later comparison will see.
+     * Interceptors run on the test thread, not the main thread.
+     *
+     * ```kotlin
+     * rule
+     *     .configure {
+     *         addBitmapInterceptor { bitmap ->
+     *             Log.d("Testify", "Captured ${bitmap.width}x${bitmap.height}")
+     *             bitmap
+     *         }
+     *     }
+     *     .assertSame()
+     * ```
+     */
+    fun addBitmapInterceptor(interceptor: BitmapInterceptor): TestifyConfiguration {
+        _bitmapInterceptors.add(interceptor)
+        return this
     }
 
     /**

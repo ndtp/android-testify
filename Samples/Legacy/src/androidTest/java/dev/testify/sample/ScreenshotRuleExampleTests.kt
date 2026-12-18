@@ -33,6 +33,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.typeText
@@ -425,6 +426,41 @@ class ScreenshotRuleExampleTests {
                             2000f,
                             textPaint
                         )
+                    }
+                }
+            }
+            .assertSame()
+    }
+
+    /**
+     * Demonstrates how to intercept the captured bitmap without replacing the capture method.
+     *
+     * Interceptors run in order, each receiving the previous one's result. The returned bitmap is
+     * the one that is recorded and compared.
+     */
+    @TestifyLayout(R.layout.view_client_details)
+    @ScreenshotInstrumentation
+    @Test
+    fun bitmapInterceptor() {
+        rule
+            .setViewModifications { harnessRoot ->
+                rule.activity.getViewState(name = "John Doe").let {
+                    harnessRoot.clientDetailsView.render(it)
+                    rule.activity.title = it.name
+                }
+            }
+            .configure {
+                // Observe the capture, and return it unchanged
+                addBitmapInterceptor { bitmap ->
+                    Log.d("Testify", "Captured ${bitmap.width}x${bitmap.height}")
+                    bitmap
+                }
+                // Obscure the phone numbers
+                addBitmapInterceptor { bitmap ->
+                    val position = Rect()
+                    rule.activity.findViewById<View>(R.id.phone).getGlobalVisibleRect(position)
+                    bitmap.copy(Bitmap.Config.ARGB_8888, true).apply {
+                        Canvas(this).drawRect(position, Paint().apply { color = Color.BLACK })
                     }
                 }
             }
