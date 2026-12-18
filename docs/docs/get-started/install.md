@@ -118,7 +118,7 @@ dependencies {
 
 ```toml title="gradle/libs.versions.toml"
 [versions]
-testify = "6.0.0"
+testify = "7.0.0"
 androidxTest = "1.7.0"
 
 [libraries]
