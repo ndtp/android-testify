@@ -5,6 +5,99 @@ description: "What changed in each Testify release from 3.0.0 onwards: new featu
 
 # Changelog
 
+## 7.0.0
+
+:::warning[Check your build configuration]
+
+This release requires Android Gradle Plugin 9.x and Kotlin 2.2.10 or newer. The published library is Java 25 bytecode. Your app's Java and Kotlin JVM targets don't need to change, but if your instrumented tests include Java sources, Gradle must compile them with JDK 25. See [Upgrade to Testify 7](upgrade.md#from-6x-to-70).
+
+:::
+
+- Upgrade kotlin to 2.3.21, gradle to 9.5.0 and AGP to 9.3.1
+- Upgrade all project files to use Java 25
+    - The published library is Java 25 bytecode (class file major version 69). Kotlin test sources
+      can use it whatever their JVM target. Java test sources must be compiled with JDK 25, since
+      older `javac` versions reject the class files
+    - Requires Android Gradle Plugin 9.x
+    - Gradle 9.5.0 is required to build; `kotlinOptions`, `lintOptions`, `packagingOptions` and the
+      legacy `libraryVariants` API have been migrated to their AGP 9 replacements
+    - **Removed** `ScreenshotScenarioRule.assertSame()` with an `ActivityScenario` context parameter
+      (JVM name `assertSameContext`). Kotlin 2.3 makes it ambiguous with the no-arg `assertSame()`
+      at any call site where an `ActivityScenario` is an implicit receiver, such as inside
+      `ActivityScenario.test { }`, so it could no longer be called. Set the scenario explicitly
+      instead: `rule.withScenario(scenario).assertSame()`
+- Fix `RootViewWithoutFocusException` being intermittently thrown by `Espresso.closeSoftKeyboard()`
+    - **Breaking:** `dev.testify.internal.helpers.closeSoftKeyboard()` now requires an `Activity` parameter
+- Fix `ClassCastException` when passing `-PshardCount` and `-PshardIndex` to `screenshotTest` or `screenshotRecord`
+- Add support for test-only modules. The plugin can now be applied to a `com.android.test` module;
+  previously it failed with `Gradle project must contain an 'android' closure`
+    - `applicationPackageId` and `testPackageId` are both inferred: the application under test comes
+      from `targetProjectPath`, and the test package is the module's own namespace
+    - `screenshotTest` and `screenshotRecord` also depend on the target project's install task, so
+      the application under test is installed and not merely assumed to be present
+    - `baselineSourceDir` defaults to `src/main/assets` for a test module, since a `com.android.test`
+      module has no `androidTest` source set — its tests are its `main` sources
+    - The Testify library is added as an `implementation` dependency rather than
+      `androidTestImplementation` for the same reason
+    - See the new `Samples/Flix/FlixTest` module for a worked example
+- `screenshotTest` and `screenshotRecord` now fail when `am instrument` did not run the tests at all
+  — an uninstalled application under test, for example. Previously the task reported success having
+  run nothing
+    - The check is that the output carries a JUnit summary, `OK (n tests)` or `FAILURES!!!`. A run
+      that executed always produces one, so this does not depend on recognising the ways
+      instrumentation can fail to start
+    - A recording run still never fails because a screenshot differs, but it does now fail if
+      nothing ran
+    - The plugin also reads the instrumentation's standard error, which it previously discarded
+- Fix `screenshotTest` and `screenshotRecord` silently skipping the APK install for a module whose
+  `moduleName` is not its full Gradle path — a nested module such as `:feature:login`, or any module
+  in an included build. The install tasks are now resolved within their own project rather than by
+  rebuilding a path from `moduleName`, so they are found whatever `moduleName` is set to
+    - An `installTask` or `installAndroidTestTask` that you set yourself and that names a
+      non-existent task now fails `screenshotTest` and `screenshotRecord` with a message naming the
+      setting, rather than being ignored. The failure is reported when the task runs, so the rest of
+      the build still configures
+- `moduleName` now defaults to the module's full Gradle path, such as `feature:login`, rather than
+  its name alone. The Gradle commands that failure messages suggest, such as
+  `./gradlew feature:login:screenshotPull`, now work for nested modules and modules in an included
+  build without setting `moduleName`
+    - A module that is the root project now gets an empty `moduleName`, so its suggested commands
+      read `./gradlew :screenshotPull`. Previously they named the root project, which Gradle can't
+      resolve as a project path
+- Record mode no longer compares against the baseline. The baseline is not loaded, and every test
+  writes its capture, so `screenshotRecord` refreshes every baseline it covers
+    - Previously a capture that differed from the baseline but fell inside the `exactness` tolerance
+      was treated as a match and discarded, so the baseline could never be refreshed
+    - `exactness`, exclusion rects and a custom `compareMethod` no longer apply while recording. A
+      test whose rendering varies between runs shows as modified after every recording run, including
+      variation inside an excluded region, such as the status bar clock in a test that calls
+      `excludeSystemUi()`. Narrow a run with `-PtestClass` / `-PtestName`
+    - `screenshotPull` after a recording run now returns every image the run covered
+    - `GenerateDiffs` no longer produces diffs during a recording run, since there is no comparison
+- An `exactness` of `0.0` now skips the comparison. The baseline is not loaded and the test passes,
+  logging "Skipping comparison" instead
+    - Tests at `exactness = 0.0` no longer fail when the captured image changes size, when no device
+      has a recorded baseline, or when a pixel's color changes by a Delta E above 100 (for example,
+      black to white)
+    - `exactness = 0.0` takes precedence over a custom `compareMethod`, which is not called
+    - `assertExpectedDevice` still runs first, so a test whose baseline exists only for another
+      device still fails with `UnexpectedDeviceException`
+- Fix the `./gradlew app::screenshotPull` double colon in failure messages. `getModuleName()` appended
+  a `:` to the name read from the `moduleName` instrumentation argument, while every message that
+  consumes it adds its own separator. Runs started from Android Studio were unaffected, because the
+  manifest-placeholder fallback never appended one — so the same failure printed a different command
+  depending on how the test was launched
+- **Removed** the `useLocale` Gradle project property. It was declared but never read, and was typed
+  `Boolean`, so `-PuseLocale=en_CA` evaluated to `false` and could never have worked. Set the locale
+  per test with `TestifyConfiguration.locale` instead
+- Fix `baseline_image` in `report.yml` naming a file that does not exist. The path was built from the
+  test method name alone, while baselines are stored as `<Class>_<method>.png` — the same entry's
+  `test_image` already used the correct name
+- Fix duplicate `baseline_image` / `test_image` keys in `report.yml` when a test calls `assertSame()`
+  more than once, which produced invalid YAML
+
+---
+
 ## 6.0.0
 
 - [#269](https://github.com/ndtp/android-testify/pull/269) `dev.testify.internal.extensions.cyan` moved to `dev.testify.extensions.cyan`

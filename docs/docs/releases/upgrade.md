@@ -1,9 +1,9 @@
 ---
-sidebar_label: "Upgrade to 4, 5 and 6"
-description: "What to change in your project when you upgrade to Testify 4.0, 5.0 and 6.0."
+sidebar_label: "Upgrade to 4, 5, 6 and 7"
+description: "What to change in your project when you upgrade to Testify 4.0, 5.0, 6.0 and 7.0."
 ---
 
-# Upgrade to Testify 4, 5 and 6
+# Upgrade to Testify 4, 5, 6 and 7
 
 This page lists what you need to change in your project for each major Testify release since 3.x. Upgrade one major version at a time, and work through each section in order, from your current version to the newest. For every change in a release, see the [changelog](changelog.md).
 
@@ -49,3 +49,29 @@ Most tests need no changes. Update your code if it uses any of these:
 `TestInstrumentationRegistry.instrumentationPrintln()` and `TestInstrumentationRegistry.getModuleName()` still work, and call the new functions.
 
 Two functions that were internal are now public, in `testify-ktx`: `Context.updateLocale(locale)` and `getMetaDataBundle(context)`.
+
+## From 6.x to 7.0
+
+Testify 7.0 is built with Java 25 and Android Gradle Plugin 9. Your app's build needs:
+
+| Setting | Testify 7.0 needs |
+|---|---|
+| Android Gradle Plugin | 9.x |
+| Kotlin | 2.2.10 or newer |
+| Java | No change to your app's Java or Kotlin JVM targets. The library is Java 25 bytecode, so if your instrumented tests include Java sources, run Gradle with JDK 25: older `javac` versions can't read the library's classes. |
+
+If your build sets a Java toolchain, with `kotlin { jvmToolchain() }` or `java { toolchain { } }`, Gradle compiles Java sources with that JDK instead of the one it runs on, so set the toolchain to 25. Also set your JVM targets in `compileOptions`: with a toolchain of 25 and no `compileOptions`, Kotlin 2.2 fails with `Unknown Kotlin JVM target: 25`.
+
+Update your code if it uses either of these:
+
+| If your code uses | Change it to |
+|---|---|
+| `ScreenshotScenarioRule.assertSame()` with an `ActivityScenario` context parameter, such as inside `ActivityScenario.test { }` | `rule.withScenario(scenario).assertSame()` |
+| `dev.testify.internal.helpers.closeSoftKeyboard()` | `closeSoftKeyboard(activity)`: it now takes the `Activity` |
+
+The `useLocale` Gradle property is removed. It never had an effect. Set the locale for each test with `TestifyConfiguration.locale` instead.
+
+Two behaviours change:
+
+- **Record mode no longer compares.** `screenshotRecord` writes every capture as the new baseline, even one that matches the old baseline within `exactness`. Expect a recording run to touch more files than before.
+- **`moduleName` defaults to the module's full Gradle path,** such as `feature:login`. If you set `moduleName` yourself, nothing changes.
