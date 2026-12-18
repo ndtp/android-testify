@@ -157,3 +157,22 @@ fun findBaselineImageFiles(
         .filter { file -> isBaselineImageName(file.name, baselineImageName) }
         .sortedBy { it.path }
 }
+
+/**
+ * The item in [candidates] whose path is nearest to [fromPath]: the one sharing the most leading directories with
+ * it, then the first in path order.
+ *
+ * A project can hold several baselines with the same name. The Testify and Paparazzi samples render the same
+ * composables, so `CastMemberScreenshotTest_default.png` exists in both, and a project with more than one Testify
+ * module can repeat a test class name. The copy nearest the test is the one recorded from it, because each module
+ * keeps its baselines inside its own directory. Ordering by path breaks a tie, such as the same baseline in more
+ * than one device folder of one module, so the choice is the same every time.
+ */
+fun <T> nearestByPath(fromPath: String, candidates: Collection<T>, pathOf: (T) -> String): T? {
+    val fromSegments = fromPath.split('/')
+    return candidates
+        .sortedBy(pathOf)
+        .maxByOrNull { candidate ->
+            pathOf(candidate).split('/').zip(fromSegments).takeWhile { (a, b) -> a == b }.size
+        }
+}

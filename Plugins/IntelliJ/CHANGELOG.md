@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+- Fixed "Go To Baseline Image", "Reveal" and "Delete" choosing the wrong file when more than one
+  baseline has the same name, such as a Testify and a Paparazzi test of the same class. They now
+  pick the baseline nearest the test, which is the one in the test's own module.
+
 ## [6.1.1]
 
 - Raise minimum supported Android Studio version to Quail 4 2026.1.4 Patch 1
