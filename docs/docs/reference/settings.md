@@ -95,6 +95,11 @@ For example, `n` names a test's screenshot after its method alone, such as `defa
 
 Changing the format renames every screenshot, so re-record your baselines after you change it. The plugin passes the format to the tests as the `outputFileNameFormat` [instrumentation argument](#instrumentation-arguments). Tests run from Android Studio don't get it, and use `c_n`, unless you also set it in `testInstrumentationRunnerArguments`.
 
+Two things still use `c_n` whatever the format:
+
+- **The Android Studio plugin.** Its Go To Baseline Image, Reveal and Delete commands look for `Class_method.png`, so they don't find baselines named by a custom format.
+- **The Accessibility extension.** Its JSON baselines are always named `Class_method.json`.
+
 To see the values the plugin will use, including inferred ones, run `./gradlew app:testifySettings`.
 
 ## On the command line

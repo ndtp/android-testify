@@ -142,7 +142,8 @@ internal fun <TActivity : Activity> assertSame(
         assertExpectedDevice(
             targetContext = activity,
             assetManager = testContext.assets,
-            testName = description.name,
+            // Baselines recorded on other devices carry the same name as the capture.
+            testName = outputFileName,
             isRecordMode = isRecordMode
         )
 
@@ -178,7 +179,7 @@ internal fun <TActivity : Activity> assertSame(
             testName = outputFileName
         ) ?: throw ScreenshotBaselineNotDefinedException(
             moduleName = TestInstrumentationRegistry.getModuleName(),
-            testName = description.name,
+            testName = outputFileName,
             testClass = description.fullyQualifiedTestName,
             deviceKey = formatDeviceString(
                 DeviceStringFormatter(

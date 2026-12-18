@@ -31,11 +31,9 @@ import androidx.annotation.VisibleForTesting
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.testify.ScreenshotRule
 import dev.testify.TestDescription
-import dev.testify.core.DeviceStringFormatter
-import dev.testify.core.formatDeviceString
 import dev.testify.core.getDeviceDescription
 import dev.testify.internal.annotation.ExcludeFromJacocoGeneratedReport
-import dev.testify.internal.extensions.TestInstrumentationRegistry
+import dev.testify.internal.helpers.outputFileName
 import dev.testify.output.Destination
 import dev.testify.output.PNG_EXTENSION
 import dev.testify.output.getDestination
@@ -173,27 +171,17 @@ internal open class Reporter protected constructor(
         append("".padStart(indent)).appendLine(value)
 
     /**
-     * Get the path to the baseline image
+     * Get the path to the baseline image.
+     *
+     * The baseline is loaded under the same name the capture is saved under, which follows the
+     * `outputFileNameFormat` instrumentation argument.
      */
     @VisibleForTesting
     internal open fun getBaselinePath(): String =
         getFileRelativeToRoot(
             subpath = getDeviceDescription(context),
-            fileName = testDescription.name,
+            fileName = context.outputFileName(testDescription),
             extension = PNG_EXTENSION
-        )
-
-    /**
-     * Get the path to the output image
-     */
-    @get:ExcludeFromJacocoGeneratedReport
-    private val Context.fileName: String
-        get() = formatDeviceString(
-            DeviceStringFormatter(
-                this,
-                testDescription.nameComponents
-            ),
-            TestInstrumentationRegistry.getOutputFileNameFormat()
         )
 
     /**
@@ -202,7 +190,7 @@ internal open class Reporter protected constructor(
     @ExcludeFromJacocoGeneratedReport
     @VisibleForTesting
     internal open fun getOutputPath(): String =
-        getDestination(context, context.fileName).description
+        getDestination(context, context.outputFileName(testDescription)).description
 
     /**
      * Get the arguments passed to the test
