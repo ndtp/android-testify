@@ -9,7 +9,7 @@ The Testify plugin for Android Studio lets you run screenshot tests, record base
 
 Testify tests are instrumented tests, so Android Studio can already run them. The plugin adds Testify's own commands next to each test marked with `@ScreenshotInstrumentation`, and runs the matching [Gradle tasks](gradle-tasks.md) for you.
 
-The plugin works with [Paparazzi](https://github.com/cashapp/paparazzi) tests too. It adds the same commands to each `@Test` method in a class that holds a Paparazzi rule, and runs Paparazzi's record and verify tasks. See [the announcement](/blog/paparazzi) for how the two compare.
+The plugin works with [Paparazzi](https://github.com/cashapp/paparazzi) tests too. Each `@Test` method in a class that holds a Paparazzi rule gets the same commands, except removing images from the device. For these tests, the commands run Paparazzi's verify and record tasks, and Pull moves failed snapshots from `build/paparazzi/failures` into `src/test/snapshots/images`. See [the announcement](/blog/paparazzi) for how the two compare.
 
 The current plugin, 6.1.1, works with Android Studio 2025.2 to 2026.2 (IntelliJ Platform builds 252 to 262). Install it from the JetBrains Marketplace.
 
