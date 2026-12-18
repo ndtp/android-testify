@@ -1,5 +1,12 @@
 # Testify Change Log
 
+## Unreleased
+
+- Add bitmap interceptors. `TestifyConfiguration.addBitmapInterceptor { bitmap -> … }` receives the
+  captured bitmap before it is saved and compared, and returns the bitmap to use in its place, so a
+  test can log, inspect or modify the capture without replacing its capture method. Interceptors run
+  in the order they were added, and in record mode too
+
 ## 7.0.0
 
 > [!CAUTION]

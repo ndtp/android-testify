@@ -24,6 +24,43 @@ Testify provides [3 built-in capture methods](capture-method.md) as well as a [F
 
 Within the body of the `CaptureMethod`, you can use any mechanism you'd like to create or modify the `Bitmap`. The only requirement is that you return a valid `Bitmap`. Testify provides a variety of useful helper functions, classes and extension methods that you can use to build your own capture method.
 
+## Intercept the captured bitmap
+
+To observe or change the capture without replacing how it's taken, add a bitmap interceptor. An interceptor receives the captured `Bitmap` and returns the bitmap to record and compare. Return it unchanged to log or inspect it, or return a new bitmap to change it.
+
+```kotlin
+typealias BitmapInterceptor = (bitmap: Bitmap) -> Bitmap
+```
+
+Add interceptors with `addBitmapInterceptor` in `configure`. They run in the order you add them, each receiving the previous one's result, and they work with any capture method:
+
+```kotlin
+@TestifyLayout(R.layout.view_client_details)
+@ScreenshotInstrumentation
+@Test
+fun bitmapInterceptor() {
+    rule
+        .configure {
+            // Observe the capture, and return it unchanged
+            addBitmapInterceptor { bitmap ->
+                Log.d("Testify", "Captured ${bitmap.width}x${bitmap.height}")
+                bitmap
+            }
+            // Obscure the phone numbers
+            addBitmapInterceptor { bitmap ->
+                val position = Rect()
+                rule.activity.findViewById<View>(R.id.phone).getGlobalVisibleRect(position)
+                bitmap.copy(Bitmap.Config.ARGB_8888, true).apply {
+                    Canvas(this).drawRect(position, Paint().apply { color = Color.BLACK })
+                }
+            }
+        }
+        .assertSame()
+}
+```
+
+Interceptors also run in record mode, so the recorded baseline matches what later runs compare.
+
 ## ScreenshotUtility helper functions
 
 - **createBitmapFromActivity**: Capture a `Bitmap` from the given `Activity` and save it to the screenshots directory.
