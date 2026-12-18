@@ -159,14 +159,39 @@ fun findBaselineImageFiles(
 }
 
 /**
+ * The items in [candidates] that belong to the Gradle project at [testProjectDirectory], the directory of the
+ * project holding the test.
+ *
+ * A baseline is only ever recorded into its own test's Gradle project, so a same-named file anywhere else belongs to
+ * another test: the Testify and Paparazzi samples render the same composables, so `CastMemberScreenshotTest_default.png`
+ * exists in both, and two Testify modules can repeat a test class name. Returning another project's file would let
+ * "Delete" remove another test's baseline, so a test with no baseline of its own must resolve to nothing.
+ *
+ * Projects are compared by directory, not by IDE module: a test and its baseline can belong to different source set
+ * modules of the same Gradle project. A nested project, such as `Samples/Flix/FlixLibrary` inside `Samples/Flix`, has
+ * a directory of its own, so it is excluded even though its files sit under the outer project's directory.
+ *
+ * When [testProjectDirectory] is `null`, because the test's Gradle project can't be determined, nothing can be
+ * excluded and every candidate is returned.
+ */
+fun <T> inTestProject(
+    testProjectDirectory: String?,
+    candidates: Collection<T>,
+    projectDirectoryOf: (T) -> String?
+): List<T> =
+    if (testProjectDirectory == null) {
+        candidates.toList()
+    } else {
+        candidates.filter { projectDirectoryOf(it) == testProjectDirectory }
+    }
+
+/**
  * The item in [candidates] whose path is nearest to [fromPath]: the one sharing the most leading directories with
  * it, then the first in path order.
  *
- * A project can hold several baselines with the same name. The Testify and Paparazzi samples render the same
- * composables, so `CastMemberScreenshotTest_default.png` exists in both, and a project with more than one Testify
- * module can repeat a test class name. The copy nearest the test is the one recorded from it, because each module
- * keeps its baselines inside its own directory. Ordering by path breaks a tie, such as the same baseline in more
- * than one device folder of one module, so the choice is the same every time.
+ * Applied after [inTestProject], this chooses between baselines of one test, such as the same baseline in more than
+ * one device folder, or a Testify and a package-prefixed name. Ordering by path breaks a tie, so the choice is the
+ * same every time.
  */
 fun <T> nearestByPath(fromPath: String, candidates: Collection<T>, pathOf: (T) -> String): T? {
     val fromSegments = fromPath.split('/')

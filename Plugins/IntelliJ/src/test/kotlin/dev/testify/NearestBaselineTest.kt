@@ -28,8 +28,8 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
- * Covers [nearestByPath], which decides which of several same-named baselines "Go to image" opens, and which
- * "Delete" removes.
+ * Covers [inTestProject] and [nearestByPath], which together decide which of several same-named baselines "Go to
+ * image" opens, and which "Delete" removes.
  */
 class NearestBaselineTest {
 
@@ -92,4 +92,54 @@ class NearestBaselineTest {
     fun `an unknown test path still resolves, by path order`() {
         assertEquals(flixBaseline, nearest("", paparazziBaseline, flixBaseline))
     }
+
+    // region inTestProject
+
+    private val flixDir = "/repo/Samples/Flix"
+    private val paparazziDir = "/repo/Samples/Paparazzi"
+    private val flixLibraryDir = "/repo/Samples/Flix/FlixLibrary"
+
+    private fun projectOf(path: String) = listOf(flixLibraryDir, flixDir, paparazziDir).firstOrNull { path.startsWith("$it/") }
+
+    private fun own(testProjectDirectory: String?, vararg candidates: String) =
+        inTestProject(testProjectDirectory, candidates.toList(), ::projectOf)
+
+    /**
+     * The dangerous case: once a test's own baseline is gone, another project's file of the same name must not
+     * take its place, or "Delete" would remove it next.
+     */
+    @Test
+    fun `a test with no baseline in its own project resolves to nothing`() {
+        assertEquals(emptyList<String>(), own(paparazziDir, flixBaseline))
+    }
+
+    @Test
+    fun `only the test's own project's baselines are kept`() {
+        assertEquals(listOf(paparazziBaseline), own(paparazziDir, flixBaseline, paparazziBaseline))
+        assertEquals(listOf(flixBaseline), own(flixDir, flixBaseline, paparazziBaseline))
+    }
+
+    /**
+     * A nested project's files sit under the outer project's directory, so only comparing project directories,
+     * not path prefixes, keeps them apart.
+     */
+    @Test
+    fun `a nested project's baseline is not the outer project's`() {
+        val nestedBaseline = "$flixLibraryDir/src/androidTest/assets/screenshots/37/CastMemberScreenshotTest_default.png"
+
+        assertEquals(emptyList<String>(), own(flixDir, nestedBaseline))
+        assertEquals(listOf(nestedBaseline), own(flixLibraryDir, nestedBaseline, flixBaseline))
+    }
+
+    @Test
+    fun `a candidate whose project is unknown is not the test's`() {
+        assertEquals(emptyList<String>(), own(flixDir, "/elsewhere/CastMemberScreenshotTest_default.png"))
+    }
+
+    @Test
+    fun `when the test's project is unknown every candidate is kept`() {
+        assertEquals(listOf(flixBaseline, paparazziBaseline), own(null, flixBaseline, paparazziBaseline))
+    }
+
+    // endregion
 }

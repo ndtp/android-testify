@@ -26,8 +26,11 @@ package dev.testify.actions.utility
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
+import com.intellij.openapi.externalSystem.util.ExternalSystemApiUtil
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.fileEditor.OpenFileDescriptor
+import com.intellij.openapi.module.Module
+import com.intellij.openapi.module.ModuleUtilCore
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.psi.PsiElement
@@ -39,6 +42,7 @@ import dev.testify.TestFlavor
 import dev.testify.baselineImageName
 import dev.testify.findBaselineImageFiles
 import dev.testify.getVirtualFile
+import dev.testify.inTestProject
 import dev.testify.nearestByPath
 import org.jetbrains.kotlin.psi.KtFile
 
@@ -65,19 +69,19 @@ abstract class BaseUtilityAction : AnAction() {
     }
 
     /**
-     * The baseline image for [baselineImageName], preferring the one nearest [currentFile].
+     * The baseline image for [baselineImageName] in [currentFile]'s own Gradle project, or `null` if it has none.
      *
      * Both flavours name their baselines predictably — Testify as `Class_method.png`, Paparazzi as
      * the same with the package prefixed — so both candidates are exact names the filename index can
      * answer directly. That matters because this runs in `update()`: [findBaselineImageFiles] has to
      * enumerate every image in the scope, which in an Android project means every drawable.
      *
-     * A project can hold more than one file with either name: the Testify and Paparazzi samples
-     * share class names, and two Testify modules can too. Every exact match in the project is
-     * collected, and [nearestByPath] picks the one closest to the test, which is the one in the test's
-     * own module. Searching the module's content scope first was not enough: the Paparazzi baselines
-     * sit outside any source root, so that search missed them, and the project-wide search that
-     * followed returned the first `Class_method.png` it found, which could be another module's.
+     * The search covers the whole project, because the Paparazzi baselines sit outside any source
+     * root and so outside the module's content scope. A project can hold more than one file with
+     * either name, though: the Testify and Paparazzi samples share class names, and two Testify
+     * modules can too. [inTestProject] keeps only the files in the test's own Gradle project, so a
+     * test with no baseline of its own resolves to nothing rather than to another test's, and
+     * "Reveal" and "Delete" are disabled for it. [nearestByPath] then picks between what's left.
      *
      * [findBaselineImageFiles] remains the last resort, for the layouts neither name shape covers —
      * a nested test class, which Paparazzi flattens as `Outer_Inner`, or a custom `SnapshotHandler`.
@@ -87,6 +91,7 @@ abstract class BaseUtilityAction : AnAction() {
         val project = currentFile.project
         val projectScope = GlobalSearchScope.projectScope(project)
         val testFilePath = currentFile.virtualFile?.path.orEmpty()
+        val testProjectDirectory = ModuleUtilCore.findModuleForPsiElement(currentFile)?.gradleProjectDirectory()
 
         val packageName = (currentFile as? KtFile)?.packageFqName?.asString().orEmpty()
         val candidateNames = if (packageName.isEmpty()) {
@@ -95,11 +100,19 @@ abstract class BaseUtilityAction : AnAction() {
             listOf(baselineImageName, "${packageName}_$baselineImageName")
         }
 
-        val exactMatches = candidateNames.flatMap { name -> FilenameIndex.getVirtualFilesByName(name, projectScope) }
-        nearestByPath(testFilePath, exactMatches) { it.path }?.let { return it }
+        fun ownBaseline(candidates: Collection<VirtualFile>): VirtualFile? {
+            val own = inTestProject(testProjectDirectory, candidates) { file ->
+                ModuleUtilCore.findModuleForFile(file, project)?.gradleProjectDirectory()
+            }
+            return nearestByPath(testFilePath, own) { it.path }
+        }
 
-        return nearestByPath(testFilePath, findBaselineImageFiles(baselineImageName, projectScope)) { it.path }
+        val exactMatches = candidateNames.flatMap { name -> FilenameIndex.getVirtualFilesByName(name, projectScope) }
+        return ownBaseline(exactMatches) ?: ownBaseline(findBaselineImageFiles(baselineImageName, projectScope))
     }
+
+    /** The directory of the Gradle project this module belongs to, shared by all of its source set modules. */
+    private fun Module.gradleProjectDirectory(): String? = ExternalSystemApiUtil.getExternalProjectPath(this)
 
     protected fun isBaselineInProject(anchorElement: PsiElement): Boolean =
         (findBaselineImage(anchorElement.containingFile, anchorElement.baselineImageName) != null)
