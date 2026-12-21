@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(globalThis.webpackChunkdocs)?globalThis.webpackChunkdocs:globalThis.webpackChunkdocs=[]).push([[1408],{246(a){a.exports=JSON.parse('{"metadata":{"permalink":"/android-testify/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":7,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
