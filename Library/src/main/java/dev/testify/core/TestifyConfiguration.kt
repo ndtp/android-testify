@@ -44,7 +44,6 @@ import dev.testify.annotation.findAnnotation
 import dev.testify.core.exception.ScreenshotTestIgnoredException
 import dev.testify.core.processor.compare.FuzzyCompare
 import dev.testify.core.processor.compare.sameAsCompare
-import dev.testify.internal.helpers.OrientationHelper
 import dev.testify.internal.helpers.ResourceWrapper
 import dev.testify.internal.helpers.WrappedFontScale
 import dev.testify.internal.helpers.WrappedLocale
@@ -189,10 +188,6 @@ data class TestifyConfiguration(
         get() = exactness != null
 
     @VisibleForTesting
-    internal val orientationHelper: OrientationHelper?
-        get() = orientation?.let { OrientationHelper(it) }
-
-    @VisibleForTesting
     internal var ignoreAnnotation: IgnoreScreenshot? = null
 
     /**
@@ -246,18 +241,14 @@ data class TestifyConfiguration(
 
     internal fun afterActivityLaunched(activity: Activity) {
         if (ignoreAnnotation?.isIgnored(activity) == true) throw ScreenshotTestIgnoredException()
-
-        orientationHelper?.afterActivityLaunched()
     }
 
     internal fun beforeScreenshot(rootView: ViewGroup) {
-        orientationHelper?.assertOrientation()
         applyExclusionRects(rootView)
     }
 
     internal fun afterTestFinished() {
         exclusionRects.clear()
-        orientationHelper?.afterTestFinished()
     }
 
     /**
