@@ -503,6 +503,20 @@ Displays the time zone currently set on the device
   Time zone            = America/Toronto
 ```
 
+### disableDemoMode
+
+Takes the device's status bar out of demo mode, so it shows the real time, signal, battery and notifications again. Run it after `enableDemoMode`.
+
+```console
+~/: ./gradlew FlixSample:disableDemoMode
+
+> Task :FlixSample:disableDemoMode
+------------------------------------------------------------
+Takes the device's status bar out of demo mode
+------------------------------------------------------------
+  Success
+```
+
 ### disableSoftKeyboard
 
 Disables the soft keyboard on the device. The soft keyboard can interfere with your screenshots, so it's good to turn it off.
@@ -531,6 +545,20 @@ Disables stylus input on the device
 ------------------------------------------------------------
   Success
 
+```
+
+### enableDemoMode
+
+Puts the device's status bar into demo mode, so it looks the same on every run: the clock shows 12:00, the Wi-Fi signal and the battery are full, and the mobile signal and notification icons are hidden. Use it when your screenshots include the status bar, such as with the fullscreen capture method. Turn demo mode off again with `disableDemoMode`.
+
+```console
+~/: ./gradlew FlixSample:enableDemoMode
+
+> Task :FlixSample:enableDemoMode
+------------------------------------------------------------
+Puts the device's status bar into demo mode, so it shows the same state every time
+------------------------------------------------------------
+  Success
 ```
 
 ### hidePasswords

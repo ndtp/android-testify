@@ -92,6 +92,9 @@ class ConfigurationCacheTest {
         strings = [
             "deviceLocale, true",
             "deviceTimeZone, true",
+            // enableDemoMode first, so the device is left out of demo mode
+            "enableDemoMode, true",
+            "disableDemoMode, true",
             "disableSoftKeyboard, true",
             "disableStylusInput, true",
             "hidePasswords, true",

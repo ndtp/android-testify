@@ -70,3 +70,9 @@ class FullscreenCaptureTest {
 
 </TabItem>
 </Tabs>
+
+:::tip
+
+To compare the status bar instead of excluding it, run the [`enableDemoMode`](../../reference/gradle-tasks.md#enabledemomode) task before your tests. It fixes the clock, Wi-Fi and battery icons, and hides the mobile signal and notification icons, so the status bar is the same on every run.
+
+:::
