@@ -67,6 +67,7 @@ Settings in the `testify { }` block apply to every test in the module.
 | `installAndroidTestTask` | Inferred, usually `installDebugAndroidTest`. None in a test-only module | The task name that installs the test APK. |
 | `testRunner` | Your `testInstrumentationRunner` | The instrumentation runner class. |
 | `moduleName` | The module's Gradle path, such as `feature:login` | The module name used in suggested commands. |
+| `outputFileNameFormat` | `c_n`, such as `MainActivityTest_default` | The file name for each screenshot, without `.png`. See [Screenshot file names](#screenshot-file-names). |
 | `baselineSourceDir` | Your `androidTest` assets directory, or your `main` assets directory in a test-only module | Where baselines are stored in your project. |
 | `useSdCard` | `false` | Write screenshots to the device's SD card. See [Choose where screenshots are stored](../guides/ci-and-devices/screenshot-storage.md#2-sd-card). |
 | `useTestStorage` | `false` | Copy screenshots into AndroidX Test Storage. See [Use Gradle Managed Devices](../guides/ci-and-devices/gmd.md). |
@@ -77,7 +78,27 @@ Settings in the `testify { }` block apply to every test in the module.
 | `pullWaitTime` | `0` | Milliseconds to wait after pulling files from the device. |
 | `rootDestinationDirectory` | Set automatically | The directory on the device that `screenshotPull` and `screenshotClear` read from. |
 
-The build file also accepts `outputFileNameFormat`, but the library doesn't currently use it ([#199](https://github.com/ndtp/android-testify/issues/199)).
+### Screenshot file names
+
+`outputFileNameFormat` names each screenshot, and its baseline, from these letters. Any other character is copied as is.
+
+| Letter | Replaced with |
+|---|---|
+| `c` | The test class's simple name |
+| `n` | The test method's name |
+| `a` | The Android API level |
+| `w`, `h` | The screen width and height in pixels |
+| `d` | The screen density |
+| `l` | The locale |
+
+For example, `n` names a test's screenshot after its method alone, such as `default.png`. Make sure the format still gives each test in the module a different name.
+
+Changing the format renames every screenshot, so re-record your baselines after you change it. The plugin passes the format to the tests as the `outputFileNameFormat` [instrumentation argument](#instrumentation-arguments). Tests run from Android Studio don't get it, and use `c_n`, unless you also set it in `testInstrumentationRunnerArguments`.
+
+Two things still use `c_n` whatever the format:
+
+- **The Android Studio plugin.** Its Go To Baseline Image, Reveal and Delete commands look for `Class_method.png`, so they don't find baselines named by a custom format.
+- **The Accessibility extension.** Its JSON baselines are always named `Class_method.json`.
 
 To see the values the plugin will use, including inferred ones, run `./gradlew app:testifySettings`.
 
@@ -112,7 +133,7 @@ $ ./gradlew app:screenshotRecord -PtestClass=com.example.MainActivityScreenshotT
 | Variable | Description |
 |---|---|
 | `TESTIFY_USE_SDCARD` | When `true`, `screenshotTest` tells the tests to write to the SD card. `screenshotPull` and `screenshotClear` don't read it, so prefer setting `useSdCard` in the build file. |
-| `TESTIFY_OUTPUT_FORMAT` | Overrides `outputFileNameFormat` for `screenshotTest`. Like that setting, it currently has no effect ([#199](https://github.com/ndtp/android-testify/issues/199)). |
+| `TESTIFY_OUTPUT_FORMAT` | Overrides `outputFileNameFormat` for `screenshotTest` and `screenshotRecord`. |
 
 ## Test runner arguments and manifest tags
 
@@ -128,6 +149,7 @@ Pass these with `adb shell am instrument -e <name> <value>`, or set them in `def
 | `useSdCard` | When `true`, write screenshots to the SD card. |
 | `useTestStorage` | When `true`, copy screenshots into AndroidX Test Storage. |
 | `moduleName` | The module name used in the commands suggested by error messages. |
+| `outputFileNameFormat` | The [screenshot file name format](#screenshot-file-names). Set it in `testInstrumentationRunnerArguments` to name screenshots the same way in Android Studio as with the Gradle tasks. |
 | `annotation` | The screenshot annotation. The Gradle plugin sets this, and Testify then requires every test it runs to have that annotation. |
 
 To run a single class or method outside Gradle, use the standard `class` argument of `AndroidJUnitRunner`, for example `-e class com.example.MainActivityScreenshotTest#default`.

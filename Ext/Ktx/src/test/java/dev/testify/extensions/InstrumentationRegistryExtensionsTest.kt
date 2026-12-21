@@ -92,4 +92,23 @@ class InstrumentationRegistryExtensionsTest {
 
         assertEquals(getModuleName(arguments("app")), getModuleName(arguments(null)))
     }
+
+    private fun formatArgument(format: String?): Bundle = mockk {
+        every { getString("outputFileNameFormat") } returns format
+    }
+
+    @Test
+    fun `WHEN the outputFileNameFormat argument is set THEN it is the format`() {
+        assertEquals("n", getOutputFileNameFormat(formatArgument("n")))
+    }
+
+    @Test
+    fun `WHEN the outputFileNameFormat argument is absent THEN the format is the default`() {
+        assertEquals("c_n", getOutputFileNameFormat(formatArgument(null)))
+    }
+
+    @Test
+    fun `WHEN the outputFileNameFormat argument is blank THEN the format is the default`() {
+        assertEquals("c_n", getOutputFileNameFormat(formatArgument(" ")))
+    }
 }

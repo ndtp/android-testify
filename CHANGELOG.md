@@ -1,5 +1,13 @@
 # Testify Change Log
 
+## Unreleased
+
+- Fix the `outputFileNameFormat` setting having no effect. The plugin passed it to the tests, but the
+  library ignored it and always named screenshots `c_n`. The format now names both the capture and
+  the baseline it is compared with, and the report's baseline path. `TESTIFY_OUTPUT_FORMAT` works the
+  same way
+    - Re-record your baselines if you set `outputFileNameFormat`, since screenshots are now named by it
+
 ## 7.0.0
 
 > [!CAUTION]

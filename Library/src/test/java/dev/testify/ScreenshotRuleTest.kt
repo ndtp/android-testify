@@ -291,6 +291,49 @@ class ScreenshotRuleTest {
         verifyReporter()
     }
 
+    private fun givenOutputFileNameFormat(format: String) {
+        val arguments = mockk<Bundle>(relaxed = true) {
+            every { getString("outputFileNameFormat") } returns format
+        }
+        every { InstrumentationRegistry.getArguments() } returns arguments
+    }
+
+    @Test
+    fun `WHEN no outputFileNameFormat THEN capture, baseline and device check use Class_method`() {
+        subject.test()
+
+        verify { takeScreenshot(any(), "ScreenshotRuleTest_default", any(), any()) }
+        verify { getDestination(any(), "ScreenshotRuleTest_default", any(), any(), any()) }
+        verify { assertExpectedDevice(any(), any(), "ScreenshotRuleTest_default", any()) }
+        verify { loadBaselineBitmapForComparison(any(), any(), "ScreenshotRuleTest_default") }
+    }
+
+    @Test
+    fun `WHEN outputFileNameFormat is set THEN capture, baseline and device check use the formatted name`() {
+        givenOutputFileNameFormat("n-c")
+
+        subject.test()
+
+        verify { takeScreenshot(any(), "default-ScreenshotRuleTest", any(), any()) }
+        verify { getDestination(any(), "default-ScreenshotRuleTest", any(), any(), any()) }
+        verify { assertExpectedDevice(any(), any(), "default-ScreenshotRuleTest", any()) }
+        verify { loadBaselineBitmapForComparison(any(), any(), "default-ScreenshotRuleTest") }
+        verify(exactly = 0) { loadBaselineBitmapForComparison(any(), any(), "ScreenshotRuleTest_default") }
+    }
+
+    @Test
+    fun `WHEN outputFileNameFormat is set AND no baseline THEN the exception names the formatted name`() {
+        givenOutputFileNameFormat("n-c")
+        every { loadBaselineBitmapForComparison(any(), any(), any()) } returns null
+
+        try {
+            subject.test()
+            fail("Expected ScreenshotBaselineNotDefinedException")
+        } catch (e: ScreenshotBaselineNotDefinedException) {
+            assertThat(e.message).contains("could not be found for 'default-ScreenshotRuleTest'")
+        }
+    }
+
     @Test(expected = DataDirectoryDestinationNotFoundException::class)
     fun `WHEN invalid destination THEN throw DataDirectoryDestinationNotFoundException`() {
         every { mockDestination.assureDestination(any()) } returns false

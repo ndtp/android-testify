@@ -66,6 +66,16 @@ object TestInstrumentationRegistry {
      */
     @ExcludeFromJacocoGeneratedReport
     fun getModuleName(): String = dev.testify.extensions.getModuleName(InstrumentationRegistry.getArguments())
+
+    /**
+     * Get the format for screenshot file names, from the "outputFileNameFormat" instrumentation
+     * argument, or `c_n` when it is not set.
+     *
+     * @see dev.testify.extensions.getOutputFileNameFormat
+     */
+    @ExcludeFromJacocoGeneratedReport
+    fun getOutputFileNameFormat(): String =
+        dev.testify.extensions.getOutputFileNameFormat(InstrumentationRegistry.getArguments())
 }
 
 /**

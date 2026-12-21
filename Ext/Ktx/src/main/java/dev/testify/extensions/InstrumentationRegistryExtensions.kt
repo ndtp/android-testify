@@ -26,6 +26,7 @@ package dev.testify.extensions
 import android.app.Instrumentation
 import android.os.Bundle
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.testify.core.DEFAULT_NAME_FORMAT
 import dev.testify.internal.annotation.ExcludeFromJacocoGeneratedReport
 import dev.testify.internal.helpers.ManifestPlaceholder
 import dev.testify.internal.helpers.getMetaDataValue
@@ -65,6 +66,23 @@ fun getModuleName(instrumentationRegistryArguments: Bundle): String {
     }
     return name.ifEmpty { ManifestPlaceholder.Module.getMetaDataValue() ?: "" }
 }
+
+/**
+ * Get the format for screenshot file names.
+ *
+ * The format is read from the "outputFileNameFormat" instrumentation argument, which the Testify
+ * Gradle Plugin passes when `outputFileNameFormat` is set in the `testify` block or
+ * `TESTIFY_OUTPUT_FORMAT` is set in the environment. Without it, or when it is blank, the format is
+ * [DEFAULT_NAME_FORMAT], `c_n`: the test class's simple name and the test method's name.
+ *
+ * @see dev.testify.core.formatDeviceString for the supported tokens.
+ */
+fun getOutputFileNameFormat(instrumentationRegistryArguments: Bundle): String =
+    instrumentationRegistryArguments.getString(OUTPUT_FILE_NAME_FORMAT_ARGUMENT)
+        ?.takeIf { it.isNotBlank() }
+        ?: DEFAULT_NAME_FORMAT
+
+private const val OUTPUT_FILE_NAME_FORMAT_ARGUMENT = "outputFileNameFormat"
 
 private const val ESC_CYAN = "${27.toChar()}[36m"
 private const val ESC_RESET = "${27.toChar()}[0m"

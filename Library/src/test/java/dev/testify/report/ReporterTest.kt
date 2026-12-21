@@ -26,9 +26,12 @@ package dev.testify.report
 
 import android.app.Instrumentation
 import android.content.Context
+import android.os.Bundle
+import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
 import dev.testify.TestDescription
 import dev.testify.core.getDeviceDescription
+import dev.testify.core.getDeviceDimensions
 import dev.testify.output.Destination
 import dev.testify.output.getDestination
 import io.mockk.every
@@ -53,6 +56,7 @@ internal open class ReporterTest {
     private var mockDescription = TestDescription("startTest", mockTestClass)
     private val mockFile: File = mockk()
     private lateinit var reporter: Reporter
+    private val arguments: Bundle = mockk(relaxed = true)
 
     @Before
     fun prepareMocks() {
@@ -84,10 +88,14 @@ internal open class ReporterTest {
 
         mockkStatic(::getDestination)
         mockkStatic(::getDeviceDescription)
+        mockkStatic(::getDeviceDimensions)
+        mockkStatic(InstrumentationRegistry::class)
 
         every { mockInstrumentation.context } returns mockContext
         every { mockFile.exists() } returns true
         every { getDeviceDescription(any()) } returns "device"
+        every { getDeviceDimensions(any()) } returns (1080 to 2220)
+        every { InstrumentationRegistry.getArguments() } returns arguments
         every { getDestination(any(), any(), any(), any(), any()) } returns mockDestination
         every { reporter.finalize() } returns true
     }
@@ -295,10 +303,19 @@ internal open class ReporterTest {
     fun `getBaselinePath() matches the file name the baseline is loaded from`() {
         reporter.startTest(mockDescription)
 
-        // loadBaselineBitmapForComparison() resolves the baseline with TestDescription.name,
-        // which is "<Class>_<method>". The report has to name the same file.
+        // Without an outputFileNameFormat argument, the baseline is loaded as "<Class>_<method>".
+        // The report has to name the same file.
         assertEquals("screenshots/device/${mockDescription.name}.png", reporter.getBaselinePath())
         assertEquals("screenshots/device/ReporterTest_startTest.png", reporter.getBaselinePath())
+    }
+
+    @Test
+    fun `getBaselinePath() follows the outputFileNameFormat argument`() {
+        every { arguments.getString("outputFileNameFormat") } returns "n-c"
+        reporter.startTest(mockDescription)
+
+        // assertSame() loads the baseline under the formatted name, so the report has to name it too.
+        assertEquals("screenshots/device/startTest-ReporterTest.png", reporter.getBaselinePath())
     }
 
     @Test
