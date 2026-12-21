@@ -9,15 +9,14 @@ hide_table_of_contents: false
 
 # The Testify plugin for Android Studio now runs Paparazzi tests
 
-The Testify plugin for Android Studio works with [Paparazzi](https://github.com/cashapp/paparazzi) tests as well as Testify tests. The gutter icon, the record and verify commands, and the jump between a test and its baseline image all behave the same for both. Version 4.0.0 added Paparazzi support in April. Version 6.0.0, in August, rounded it out: it finds a Paparazzi rule that's wrapped in another rule or inherited from a base class, and Pull moves failed snapshots into place. We never announced it, so this post is the announcement.
-
+The Testify plugin for Android Studio works with [Paparazzi](https://github.com/cashapp/paparazzi) tests as well as Testify tests. The gutter icon, the record and verify commands, and the jump between a test and its baseline image all behave the same for both.
 <!--truncate-->
 
 ---
 
 ## One gutter icon, two engines
 
-Testify and Paparazzi both compare a screenshot against a checked-in baseline image, but they produce that screenshot in very different ways. Testify runs as an instrumented test: it launches your UI on a device or emulator and captures what the device draws. Paparazzi runs as a JVM unit test: it renders your UI with layoutlib, the same renderer Android Studio uses for layout previews, and no device is involved.
+Testify and Paparazzi both compare a screenshot against a checked-in baseline image, but they produce that screenshot in very different ways. Testify runs as an instrumented test: it launches your UI on a device or emulator and captures what the device draws. Paparazzi runs as a JVM unit test: it renders your UI with `layoutlib`, the same renderer Android Studio uses for layout previews, and no device is involved.
 
 The plugin hides that difference in the editor. Open a test class in your `test` source set that holds a Paparazzi rule, and every `@Test` method gets the same gutter icon a `@ScreenshotInstrumentation` method gets. The rule can be declared on the class, wrapped inside another rule, or inherited from a base class. From the icon you can:
 
@@ -72,8 +71,6 @@ The renders match, but the setup and the trade-offs don't.
 **What you can test.** Testify runs your real activities, fragments and Views. It can drive them with Espresso before it captures, and it can change locale, font scale or orientation on the device. Paparazzi renders a composable or a View that you hand it. Anything that only happens on a device, such as a `WebView` or code that depends on the activity lifecycle, is out of reach.
 
 **Setup.** Paparazzi needs no device, so it runs anywhere your unit tests run. That's its biggest advantage, especially on CI, where an emulator is the slowest and least reliable part of the pipeline. Testify needs a device or emulator, and that device has to stay the same between recording and verifying, because Testify records a separate set of baselines for each device configuration. In return, the environment you test against is the one your users run.
-
-Paparazzi has setup costs of its own. Anything that loads asynchronously has to finish before the snapshot is taken. The Flix sample loads images with Coil, and the Paparazzi port had to install a synchronous image loader. Without it, a poster that hasn't loaded yet is recorded as a blank baseline, and that baseline keeps passing. Review re-recorded images before you commit them, whichever engine made them.
 
 **Speed.** Don't assume the JVM is always faster. On one laptop, with warm builds, the Paparazzi suite's 20 snapshot tests took about 26 seconds through Gradle. The 22 Testify tests took about 12 seconds on an emulator that was already running, including installing the APKs. Much of Paparazzi's time here goes on setting up its renderer for each test class, so the gap narrows as a suite grows. Its real saving is not needing an emulator at all, which matters most on CI.
 
